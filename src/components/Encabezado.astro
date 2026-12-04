@@ -8,22 +8,27 @@ const mostrarNombre = !imagenLogo || !config.negocio.logoIncluyeNombre;
 {
   config.esEjemplo && (
     <p class="aviso-ejemplo">
-      <strong>Sitio de demostración.</strong> «{config.negocio.nombre}» es un negocio ficticio; productos, precios y datos de contacto son de ejemplo.
+      <strong>Demostración:</strong>
+      <span class="aviso-ejemplo__corto"> negocio ficticio.</span>
+      <span class="aviso-ejemplo__largo">
+        {' '}
+        «{config.negocio.nombre}» es un negocio ficticio; productos, precios y datos de contacto son de ejemplo.
+      </span>
     </p>
   )
 }
 <header class="encabezado">
   <div class="contenedor encabezado__fila">
-    <a class="marca" href="#inicio" aria-label={`${config.negocio.nombre}, ir al inicio`}>
+    <a class:list={['marca', { 'marca--con-logo': imagenLogo }]} href="#inicio" aria-label={`${config.negocio.nombre}, ir al inicio`}>
       {imagenLogo && <Image src={imagenLogo} alt="" height={40} class="marca__logo" loading="eager" />}
       {mostrarNombre && <span class="marca__nombre">{config.negocio.nombre}</span>}
     </a>
     <nav class="navegacion" aria-label="Secciones">
-      <a href="#productos">{config.productos.titulo}</a>
-      <a href="#nosotros">{config.nosotros.titulo}</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#vitrina">Vitrina</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Horario y dirección</a>
     </nav>
-    <a class="boton boton--chico" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+    <a class="boton boton--claro boton--chico" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
       <Icono nombre="whatsapp" tamano={18} />
       <span>WhatsApp</span>
     </a>

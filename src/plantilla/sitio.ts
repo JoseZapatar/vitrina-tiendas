@@ -54,6 +54,14 @@ for (const [red, enlace] of Object.entries(config.contacto.redes)) {
 }
 
 if (listaProductos.length === 0) error('cliente/productos.ts no tiene productos.');
+if (config.portada.textoBoton.length > 30)
+  avisos.push(`portada.textoBoton tiene ${config.portada.textoBoton.length} caracteres; con más de ~30 se parte en varias líneas en celular.`);
+if (config.contacto.telefono && !/^\d{8,15}$/.test(config.contacto.telefono))
+  error(`contacto.telefono debe tener solo dígitos y el código de país (recibí «${config.contacto.telefono}»).`);
+const sec = config.moneda.secundaria;
+if (sec && !(typeof sec.tasa === 'number' && sec.tasa > 0)) error('moneda.secundaria.tasa debe ser un número mayor que 0.');
+if (listaProductos.length > 0 && listaProductos.length < 4)
+  avisos.push(`Hay solo ${listaProductos.length} producto(s); la vitrina luce mejor con 8 a 15.`);
 if (listaProductos.length > 15) avisos.push(`Hay ${listaProductos.length} productos; el paquete Vitrina contempla hasta 15.`);
 
 const etiquetasValidas: Etiqueta[] = ['nuevo', 'agotado', 'oferta'];
@@ -64,6 +72,25 @@ export const formatoPrecio = (n: number) =>
     minimumFractionDigits: config.moneda.decimales,
     maximumFractionDigits: config.moneda.decimales,
   })}`;
+
+/** Precio aproximado en la moneda secundaria (p. ej. «≈ C$ 1,391»), o undefined. */
+export const formatoSecundario = (n: number) =>
+  sec
+    ? `≈ ${sec.simbolo}${sec.simbolo.length > 1 ? ' ' : ''}${(n * sec.tasa).toLocaleString('en-US', {
+        minimumFractionDigits: sec.decimales,
+        maximumFractionDigits: sec.decimales,
+      })}`
+    : undefined;
+
+/** «50588887777» → «+505 8888 7777» (grupos de 4 tras el código de país conocido). */
+export function formatoTelefono(digitos: string) {
+  const codigos = ['505', '504', '506', '503', '502', '507', '52', '57', '1'];
+  const cc = codigos.find((c) => digitos.startsWith(c) && digitos.length - c.length >= 7) ?? digitos.slice(0, 3);
+  const resto = digitos.slice(cc.length).replace(/(\d{4})(?=\d)/g, '$1 ');
+  return `+${cc} ${resto}`;
+}
+
+export const telefono = config.contacto.telefono ?? config.whatsapp.numero;
 
 export const enlaceWhatsApp = (mensaje: string) =>
   `https://wa.me/${config.whatsapp.numero}?text=${encodeURIComponent(mensaje)}`;
@@ -79,6 +106,8 @@ export const productos = listaProductos.map((p, i) => {
   if (p.etiqueta && !etiquetasValidas.includes(p.etiqueta)) error(`${donde}: etiqueta «${p.etiqueta}» no válida. Usa 'nuevo', 'agotado' u 'oferta'.`);
   if (p.etiqueta === 'oferta' && !(typeof p.precioAntes === 'number' && p.precioAntes > p.precio))
     error(`${donde}: con etiqueta 'oferta' agrega precioAntes, mayor que el precio actual.`);
+  if (p.etiqueta === 'oferta' && p.precioAntes && p.precioAntes > p.precio && 1 - p.precio / p.precioAntes > 0.7)
+    avisos.push(`${donde}: la rebaja es de ${Math.round((1 - p.precio / p.precioAntes) * 100)} %. ¿Seguro que los precios están bien escritos?`);
   if (p.precioAntes !== undefined && p.etiqueta !== 'oferta') avisos.push(`${donde}: tiene precioAntes pero no la etiqueta 'oferta'; no se mostrará tachado.`);
 
   const precio = formatoPrecio(p.precio);
@@ -89,14 +118,46 @@ export const productos = listaProductos.map((p, i) => {
   });
   return {
     ...p,
-    imagen: buscarImagen(p.foto, 'fotos', donde),
+    imagen: p.foto ? buscarImagen(p.foto, 'fotos', donde) : undefined,
     alt: p.fotoAlt ?? p.nombre,
     precioTexto: precio,
+    precioSecundario: formatoSecundario(p.precio),
     precioAntesTexto: p.etiqueta === 'oferta' && p.precioAntes ? formatoPrecio(p.precioAntes) : undefined,
     agotado,
     enlace: enlaceWhatsApp(mensaje),
   };
 });
+
+// ---------- grupos (categorías opcionales) ----------
+export const grupos = (() => {
+  const orden: string[] = [];
+  const mapa = new Map<string, typeof productos>();
+  for (const p of productos) {
+    const c = p.categoria?.trim() || '';
+    if (!mapa.has(c)) {
+      mapa.set(c, []);
+      orden.push(c);
+    }
+    mapa.get(c)!.push(p);
+  }
+  const usaCategorias = orden.some((c) => c !== '');
+  if (usaCategorias && orden.includes('')) avisos.push('Algunos productos no tienen categoria: se agrupan al final como «Otros».');
+  // La pieza destacada: la marcada con destacado (o la primera) va en el tercer lugar de su bandeja,
+  // donde en escritorio ocupa 2×2 y en celular una fila completa después de la primera.
+  const marcados = productos.filter((p) => p.destacado);
+  if (marcados.length > 1) avisos.push('Hay más de un producto con destacado: true; solo se destaca el primero.');
+  const destacado = marcados[0] ?? mapa.get(orden[0])?.[0];
+  if (destacado) {
+    const lista = mapa.get(destacado.categoria?.trim() || '')!;
+    lista.splice(lista.indexOf(destacado), 1);
+    lista.splice(Math.min(2, lista.length), 0, destacado);
+  }
+  return orden.map((c, i) => ({
+    id: c ? `vitrina-${c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || i}` : `vitrina-${i}`,
+    nombre: usaCategorias ? c || 'Otros' : '',
+    productos: mapa.get(c)!.map((p) => ({ ...p, esDestacado: p === destacado })),
+  }));
+})();
 
 // ---------- imágenes generales ----------
 export const imagenPortada = buscarImagen(config.portada.imagen, 'imagenes', 'portada.imagen');
@@ -128,7 +189,7 @@ export function informar() {
     return `  ${r >= min ? '✓' : '✖'} ${nombre.padEnd(36)} ${r.toFixed(2).padStart(5)}:1  (mín. ${min})`;
   });
   console.log(`\n◆ Vitrina — ${config.negocio.nombre}${config.esEjemplo ? ' (EJEMPLO)' : ''}`);
-  console.log(`  Color de marca ${config.marca.color} → botón ${paleta.boton}, títulos ${paleta.marcaTexto}`);
+  console.log(`  Color de marca ${config.marca.color} → terciopelo ${paleta.terciopelo}, botón ${paleta.boton}, placa ${paleta.metal}`);
   console.log('  Contraste (WCAG AA):\n' + filas.join('\n'));
   if (avisos.length) console.warn('\n⚠ Avisos:\n' + avisos.map((a) => `  • ${a}`).join('\n'));
   console.log('');

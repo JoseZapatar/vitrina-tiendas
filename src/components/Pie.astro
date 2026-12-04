@@ -1,36 +1,11 @@
 ---
-import Icono from './Icono.astro';
-import { config, enlaceWhatsApp } from '../plantilla/sitio';
-import type { RedSocial } from '../plantilla/tipos';
-
-const c = config.contacto;
-const nombresRedes: Record<RedSocial, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
-const redes = (Object.keys(nombresRedes) as RedSocial[]).filter((r) => c.redes[r]).map((r) => ({ id: r, nombre: nombresRedes[r], url: c.redes[r]! }));
-const anio = new Date().getFullYear();
+import { config } from '../plantilla/sitio';
 ---
 
 <footer class="pie">
   <div class="contenedor pie__fila">
     <p class="pie__nombre">{config.negocio.nombre}</p>
-    {
-      redes.length > 0 && (
-        <ul class="redes" role="list" aria-label="Redes sociales">
-          {redes.map((r) => (
-            <li>
-              <a href={r.url} target="_blank" rel="noopener" aria-label={`${config.negocio.nombre} en ${r.nombre}`}>
-                <Icono nombre={r.id} tamano={22} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <p class="pie__legal">
-      © {anio} {config.negocio.nombre}{config.esEjemplo && ' · Negocio ficticio, sitio de demostración'}
-    </p>
+    {config.negocio.detalle && <p class="pie__legal">{config.negocio.detalle}</p>}
+    {config.esEjemplo && <p class="pie__legal">Negocio ficticio · sitio de demostración</p>}
   </div>
 </footer>
-
-<a class="whatsapp-flotante" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
-  <Icono nombre="whatsapp" tamano={28} />
-</a>

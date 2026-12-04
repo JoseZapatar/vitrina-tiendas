@@ -1,9 +1,9 @@
 // Combinaciones tipográficas disponibles (fuentes libres, servidas desde el propio sitio:
 // sin Google Fonts, más rápido y compatible con la CSP).
-import bodoni from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2?url';
-import manrope from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
-import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
-import dmSans from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import marcellus from '@fontsource/marcellus/files/marcellus-latin-400-normal.woff2?url';
+import albertSans from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+import youngSerif from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url';
+import hanken from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import bricolage from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url';
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import type { IdFuentes } from './tipos';
@@ -12,7 +12,6 @@ interface Familia {
   nombre: string;
   archivo: string;
   pesos: string;
-  estilo?: 'normal' | 'italic';
 }
 
 export interface Combinacion {
@@ -23,24 +22,24 @@ export interface Combinacion {
 }
 
 export const combinaciones: Record<IdFuentes, Combinacion> = {
-  // Serif de alto contraste + sans geométrica: joyería, óptica, boutique.
+  // Romana grabada, como el rótulo de un joyero, + sans clara: óptica, joyería, boutique.
   elegante: {
-    descripcion: 'Bodoni Moda + Manrope',
-    titulos: { familia: 'Bodoni Moda Variable', respaldo: 'Georgia, serif', peso: 500, tracking: '-0.02em' },
-    texto: { familia: 'Manrope Variable', respaldo: 'system-ui, sans-serif' },
+    descripcion: 'Marcellus + Albert Sans',
+    titulos: { familia: 'Marcellus', respaldo: 'Georgia, serif', peso: 400, tracking: '0.01em' },
+    texto: { familia: 'Albert Sans Variable', respaldo: 'system-ui, sans-serif' },
     archivos: [
-      { nombre: 'Bodoni Moda Variable', archivo: bodoni, pesos: '400 900' },
-      { nombre: 'Manrope Variable', archivo: manrope, pesos: '200 800' },
+      { nombre: 'Marcellus', archivo: marcellus, pesos: '400' },
+      { nombre: 'Albert Sans Variable', archivo: albertSans, pesos: '100 900' },
     ],
   },
-  // Serif suave y cercana + sans amable: accesorios, regalos, artesanía.
+  // Serif robusta y cercana + grotesca amable: accesorios, regalos, artesanía.
   calida: {
-    descripcion: 'Fraunces + DM Sans',
-    titulos: { familia: 'Fraunces Variable', respaldo: 'Georgia, serif', peso: 480, tracking: '-0.02em' },
-    texto: { familia: 'DM Sans Variable', respaldo: 'system-ui, sans-serif' },
+    descripcion: 'Young Serif + Hanken Grotesk',
+    titulos: { familia: 'Young Serif', respaldo: 'Georgia, serif', peso: 400, tracking: '-0.01em' },
+    texto: { familia: 'Hanken Grotesk Variable', respaldo: 'system-ui, sans-serif' },
     archivos: [
-      { nombre: 'Fraunces Variable', archivo: fraunces, pesos: '100 900' },
-      { nombre: 'DM Sans Variable', archivo: dmSans, pesos: '100 1000' },
+      { nombre: 'Young Serif', archivo: youngSerif, pesos: '400' },
+      { nombre: 'Hanken Grotesk Variable', archivo: hanken, pesos: '100 900' },
     ],
   },
   // Grotesca con carácter + sans limpia: tiendas juveniles, accesorios urbanos.

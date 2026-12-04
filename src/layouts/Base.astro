@@ -1,7 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import '../styles/global.css';
-import { config, imagenCompartir, imagenIcono, informar } from '../plantilla/sitio';
+import { config, imagenCompartir, imagenIcono, informar, paleta, telefono } from '../plantilla/sitio';
 import { combinaciones } from '../plantilla/fuentes';
 
 informar(); // valida cliente/ y muestra el informe de contraste al compilar
@@ -26,7 +26,7 @@ const datosEstructurados = {
   description: config.seo.descripcion,
   url: canonica,
   image: absoluta(og.src),
-  telephone: '+' + config.whatsapp.numero,
+  telephone: '+' + telefono,
   address: { '@type': 'PostalAddress', streetAddress: c.direccion },
   sameAs: Object.values(c.redes).filter(Boolean),
 };
@@ -41,7 +41,7 @@ const datosEstructurados = {
     <meta name="description" content={config.seo.descripcion} />
     <link rel="canonical" href={canonica} />
     {config.esEjemplo && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content={config.marca.fondo === 'oscuro' ? '#111111' : config.marca.color} />
+    <meta name="theme-color" content={paleta.terciopeloProfundo} />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={config.idioma.replace('-', '_')} />

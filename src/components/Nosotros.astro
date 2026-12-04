@@ -1,11 +1,28 @@
 ---
 import { Picture } from 'astro:assets';
+import Icono from './Icono.astro';
 import { config, imagenNosotros } from '../plantilla/sitio';
 const { nosotros } = config;
 ---
 
 <section class:list={['seccion', 'nosotros', { 'nosotros--sin-imagen': !imagenNosotros }]} id="nosotros" aria-labelledby="titulo-nosotros">
   <div class="contenedor nosotros__rejilla">
+    <div class="nosotros__texto">
+      <h2 id="titulo-nosotros" class="seccion__titulo">{nosotros.titulo}</h2>
+      {nosotros.parrafos.map((p) => <p>{p}</p>)}
+      {
+        nosotros.destacados && nosotros.destacados.length > 0 && (
+          <ul class="nosotros__destacados" role="list">
+            {nosotros.destacados.map((d) => (
+              <li>
+                <Icono nombre="estrella" tamano={14} />
+                <span>{d}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
     {
       imagenNosotros && (
         <figure class="nosotros__imagen">
@@ -14,15 +31,11 @@ const { nosotros } = config;
             alt={nosotros.imagenAlt ?? ''}
             formats={['avif', 'webp']}
             widths={[360, 540, 720, 960]}
-            sizes="(min-width: 900px) 40vw, 88vw"
+            sizes="(min-width: 900px) 40vw, 92vw"
             loading="lazy"
           />
         </figure>
       )
     }
-    <div class="nosotros__texto">
-      <h2 id="titulo-nosotros" class="seccion__titulo">{nosotros.titulo}</h2>
-      {nosotros.parrafos.map((p) => <p>{p}</p>)}
-    </div>
   </div>
 </section>

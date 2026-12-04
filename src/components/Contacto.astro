@@ -1,43 +1,66 @@
 ---
+// La tarjeta de presentación de la tienda, apoyada sobre el terciopelo.
 import Icono from './Icono.astro';
-import { config, enlaceWhatsApp } from '../plantilla/sitio';
+import { config, enlaceWhatsApp, telefono, formatoTelefono } from '../plantilla/sitio';
+import type { RedSocial } from '../plantilla/tipos';
 
 const c = config.contacto;
 const mapa = c.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion)}`;
+const direccionLarga = c.direccion.length > 70;
+// «a. m.» / «p. m.» nunca se separan de la hora.
+const horas = (t: string) => t.replace(/(\d)\s+([ap])\.\s*m\./g, '$1 $2. m.').replace(/(\d)\s+m\./g, '$1 m.');
+const nombresRedes: Record<RedSocial, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+const redes = (Object.keys(nombresRedes) as RedSocial[]).filter((r) => c.redes[r]).map((r) => ({ id: r, nombre: nombresRedes[r], url: c.redes[r]! }));
 ---
 
 <section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
   <div class="contenedor">
-    <header class="seccion__cabecera">
-      <h2 id="titulo-contacto" class="seccion__titulo">{c.titulo}</h2>
-    </header>
-    <div class="contacto__lugar">
-      <address class="contacto__direccion">{c.direccion}</address>
-      <a class="enlace-flecha" href={mapa} target="_blank" rel="noopener">
-        Cómo llegar en Google Maps <Icono nombre="flecha" tamano={18} />
-      </a>
-    </div>
-    <div class="contacto__rejilla">
-      <div class="contacto__bloque">
-        <h3 class="contacto__subtitulo"><Icono nombre="reloj" tamano={18} /> Horario</h3>
+    <h2 id="titulo-contacto" class="seccion__titulo">{c.titulo}</h2>
+    <div class="tarjeta">
+      <div class="tarjeta__lugar">
+        <address class:list={['tarjeta__direccion', { 'tarjeta__direccion--larga': direccionLarga }]}>{c.direccion}</address>
+        <a class="enlace-flecha" href={mapa} target="_blank" rel="noopener">
+          Cómo llegar en Google Maps <Icono nombre="flecha" tamano={18} />
+        </a>
+      </div>
+      <div class="tarjeta__bloque">
+        <h3 class="tarjeta__subtitulo"><Icono nombre="reloj" tamano={18} /> Horario</h3>
         <dl class="horario">
           {
             c.horario.map((h) => (
               <div>
                 <dt>{h.dias}</dt>
-                <dd>{h.horas}</dd>
+                <dd>{horas(h.horas)}</dd>
               </div>
             ))
           }
         </dl>
       </div>
-      <div class="contacto__bloque">
-        <h3 class="contacto__subtitulo"><Icono nombre="whatsapp" tamano={18} /> Escríbenos</h3>
-        <p>Respondemos por WhatsApp. Cuéntanos qué buscas y te enviamos fotos.</p>
-        <a class="boton" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
-          <Icono nombre="whatsapp" tamano={20} />
-          <span>Abrir WhatsApp</span>
-        </a>
+      <div class="tarjeta__bloque">
+        <h3 class="tarjeta__subtitulo"><Icono nombre="whatsapp" tamano={18} /> Pedidos y consultas</h3>
+        <p>Te respondemos por WhatsApp el mismo día.</p>
+        <div class="tarjeta__acciones">
+          <a class="boton boton--etiqueta" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+            <Icono nombre="whatsapp" tamano={18} />
+            <span>Escribir por WhatsApp</span>
+          </a>
+          <a class="enlace-flecha" href={`tel:+${telefono}`}>
+            <Icono nombre="telefono" tamano={18} /> Llamar al {formatoTelefono(telefono)}
+          </a>
+        </div>
+        {
+          redes.length > 0 && (
+            <ul class="redes" role="list" aria-label="Redes sociales">
+              {redes.map((r) => (
+                <li>
+                  <a href={r.url} target="_blank" rel="noopener" aria-label={`${config.negocio.nombre} en ${r.nombre}`}>
+                    <Icono nombre={r.id} tamano={20} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
     </div>
   </div>

@@ -33,7 +33,7 @@ export default definirConfig({
   marca: {
     color: '#6E2C3A', // vino
     acento: '#C9A35B', // dorado
-    fondo: 'claro',
+    fondo: 'oscuro', // terciopelo: 'oscuro' (profundo) o 'claro' (gamuza clara)
     fuentes: 'elegante', // 'elegante' | 'calida' | 'moderna'
   },
 
@@ -46,18 +46,20 @@ export default definirConfig({
 
   moneda: {
     simbolo: 'US$',
-    decimales: 2,
+    decimales: 0,
+    // Opcional: segundo precio aproximado. La tasa es de EJEMPLO: pon la del día con el cliente.
+    secundaria: { simbolo: 'C$', tasa: 36.6, decimales: 0 },
   },
 
   portada: {
     imagen: 'portada.jpg',
     imagenAlt: 'Lentes de sol de carey, aretes de cuarzo rosa y un anillo de plata sobre fondo arena',
-    textoBoton: 'Escríbenos por WhatsApp',
+    textoBoton: 'Escribir por WhatsApp',
   },
 
   productos: {
-    titulo: 'Catálogo',
-    subtitulo: 'Piezas seleccionadas a mano. Toca «Lo quiero» y te confirmamos disponibilidad al instante.',
+    titulo: 'La vitrina',
+    subtitulo: 'Piezas elegidas a mano. Toca «Lo quiero» y te respondemos por WhatsApp el mismo día.',
   },
 
   nosotros: {

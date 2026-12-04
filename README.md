@@ -12,7 +12,9 @@ Capturas de la página completa: [`celular-completa.png`](docs/capturas/celular-
 
 ## Qué incluye (y qué no)
 
-**Incluye:** portada con nombre, frase y botón de WhatsApp · catálogo de hasta 12–15 productos con foto, nombre, precio y etiqueta opcional (*Nuevo*, *Agotado*, *Oferta* con precio tachado) · botón **«Lo quiero»** que abre WhatsApp con un mensaje que ya trae el producto y el precio (y **«Avísame»** para los agotados) · «Sobre nosotros» · contacto con dirección y enlace a Google Maps, horario y redes (Instagram, Facebook, TikTok: solo las que existan) · SEO básico (title, description, og:image, datos estructurados de negocio local) · favicon · cabeceras de seguridad para Netlify.
+**El diseño:** la página es una vitrina de joyería u óptica vista desde arriba. Todo va sobre un terciopelo en el tono de la marca; cada producto está en un hueco hundido, con su etiqueta blanca colgante (nombre, precio y «Lo quiero»), y el nombre de la tienda va grabado en una placa de metal del color de acento.
+
+**Incluye:** placa con nombre, frase y WhatsApp · la vitrina con hasta 12–15 productos (foto ampliable, nombre, precio, precio aproximado en otra moneda si quieres, insignia opcional *Nuevo* / *Agotado* / *Oferta* con precio tachado y categorías opcionales con accesos rápidos) · botón **«Lo quiero»** que abre WhatsApp con un mensaje que ya trae el producto y el precio (y **«Avísame»** para los agotados) · «Sobre nosotros» · tarjeta de contacto con dirección, enlace a Google Maps, horario, teléfono para llamar y redes (Instagram, Facebook, TikTok: solo las que existan) · SEO básico (title, description, og:image, datos estructurados de negocio local) · favicon · cabeceras de seguridad para Netlify.
 
 **No incluye** (son paquetes más caros): carrito, panel de administración, filtros, buscador, pagos en línea ni una página por producto.
 
@@ -67,11 +69,11 @@ cliente/
 3. En `cliente/imagenes/` pon:
    - `logo.svg` o `logo.png`: aparece arriba a la izquierda.
    - `icono.png`: cuadrado, de 512×512 o más; con él se generan los favicons.
-   - `portada.jpg`: foto principal. Se recorta en forma de arco con proporción 4:5 (vertical), así que deja el producto en el centro.
+   - `portada.jpg`: la pieza destacada. Va dentro de la vitrina, ocupando el ancho de dos productos (16:10 en celular), así que deja el producto en el centro.
    - `nosotros.jpg` (opcional).
 
 **Sobre las fotos:**
-- Las fotos de los productos se muestran en proporción **4:5** (vertical). Si son cuadradas o tienen otra proporción, se recortan desde el centro.
+- Las fotos de los productos se muestran **cuadradas** (como en Instagram). Si tienen otra proporción, se recortan desde el centro. Si un producto todavía no tiene foto, omite `foto` y se muestra un hueco con el ícono y «Foto pronto».
 - Para que el catálogo se vea profesional, usa el **mismo fondo y la misma luz** en todas: un fondo liso claro junto a una ventana funciona muy bien.
 - Puedes subirlas tal como salen del celular (JPG/PNG/WebP): al compilar se reducen y se convierten a AVIF/WebP. Basta con que midan unos 1200 px de ancho.
 
@@ -87,26 +89,28 @@ Cambia cada valor. Los más importantes:
 | `negocio.logo` / `negocio.icono` | Nombres de archivo dentro de `cliente/imagenes/`. Si el logo ya trae el nombre escrito, pon `logoIncluyeNombre: true`. |
 | `seo.titulo` / `seo.descripcion` | Unos 60 y 155 caracteres como máximo. Incluye qué vende y la ciudad. |
 | `marca.color` | Color principal en hex. Si no pones `marca.acento` (segundo color), se calcula uno. |
-| `marca.fondo` | `'claro'` u `'oscuro'`. |
-| `marca.fuentes` | `'elegante'` (Bodoni Moda + Manrope: joyería, óptica), `'calida'` (Fraunces + DM Sans: regalos, artesanía) o `'moderna'` (Bricolage Grotesque + Figtree: accesorios juveniles). |
+| `marca.fondo` | El terciopelo: `'oscuro'` (tono profundo del color de marca, el recomendado) o `'claro'` (gamuza clara). |
+| `marca.fuentes` | `'elegante'` (Marcellus + Albert Sans: joyería, óptica), `'calida'` (Young Serif + Hanken Grotesk: regalos, artesanía) o `'moderna'` (Bricolage Grotesque + Figtree: accesorios juveniles). |
 | `whatsapp.numero` | **Solo dígitos, con código de país**, sin `+` ni espacios. Nicaragua `505`, Honduras `504`, Costa Rica `506`, El Salvador `503`, Guatemala `502`, México `52`. Ej.: `50588887777`. |
 | `whatsapp.mensajeProducto` | Usa `{producto}` y `{precio}`; se reemplazan solos. |
-| `moneda.simbolo` / `moneda.decimales` | `'US$'` con `2`, `'C$'` con `0`, `'L'`, `'Q'`, `'$'`… |
+| `moneda.simbolo` / `moneda.decimales` | `'US$'`, `'C$'`, `'L'`, `'Q'`, `'$'`… Con precios redondos usa `0` decimales (se lee «US$ 38» en vez de «US$ 38.00»). |
+| `moneda.secundaria` | Opcional: segundo precio aproximado, p. ej. `{ simbolo: 'C$', tasa: 36.6, decimales: 0 }` muestra «≈ C$ 1,391» bajo cada precio. Pon la tasa del día con el cliente y actualízala cuando cambie. |
+| `contacto.telefono` | Opcional: número para llamar (solo dígitos con código de país). Si no lo pones, se muestra el de WhatsApp. |
 | `contacto.mapa` | Opcional. En Google Maps: *Compartir → Copiar vínculo*. Si lo dejas vacío, el enlace busca la dirección. |
 | `contacto.redes` | Borra las líneas de las redes que el cliente no tenga. |
 
-**Colores y accesibilidad:** pon el color de marca tal cual. La plantilla calcula toda la paleta (fondos, textos, botones, etiquetas, pie de página) y, si el color no tiene suficiente contraste (por ejemplo, un amarillo o un rosa pastel sobre blanco), lo oscurece o aclara **conservando el tono** hasta cumplir WCAG AA. Cada vez que compilas aparece un informe de contraste:
+**Colores y accesibilidad:** pon el color de marca tal cual. La plantilla calcula toda la paleta (terciopelo, placa de metal, etiquetas, botones, insignias) y, si el color no tiene suficiente contraste (por ejemplo, un amarillo o un rosa pastel sobre blanco), lo oscurece o aclara **conservando el tono** hasta cumplir WCAG AA. Cada vez que compilas aparece un informe de contraste:
 
 ```
 ◆ Vitrina — Casa Lucero (EJEMPLO)
   Color de marca #6E2C3A → botón #6e2c3a, títulos #6e2c3a
   Contraste (WCAG AA):
-  ✓ Texto / fondo                        15.80:1  (mín. 4.5)
+  ✓ Texto / terciopelo                   13.33:1  (mín. 4.5)
   ✓ Texto del botón / botón              10.07:1  (mín. 4.5)
   …
 ```
 
-> El logo es una imagen, así que sus colores no cambian. Si usas `fondo: 'oscuro'`, pide un logo en versión clara.
+> El logo es una imagen, así que sus colores no cambian. Se muestra sobre un círculo blanco en el encabezado, así que funciona la versión normal del logo.
 
 ### 5. Edita `cliente/productos.ts`
 
@@ -114,7 +118,7 @@ Un producto por línea, en el orden en que quieres que aparezcan:
 
 ```ts
 { nombre: 'Aviador dorado polarizado', precio: 45, foto: 'aviador-dorado.jpg' },
-{ nombre: 'Collar de perlas', precio: 42, foto: 'collar.jpg', etiqueta: 'nuevo' },
+{ nombre: 'Collar de perlas', precio: 42, foto: 'collar.jpg', etiqueta: 'nuevo', categoria: 'Joyería' },
 { nombre: 'Clásicos negros', precio: 29, precioAntes: 39, foto: 'negros.jpg', etiqueta: 'oferta' },
 { nombre: 'Lentes deportivos', precio: 35, foto: 'deportivos.jpg', etiqueta: 'agotado' },
 ```
@@ -123,6 +127,8 @@ Un producto por línea, en el orden en que quieres que aparezcan:
 - `etiqueta` (opcional): `'nuevo'`, `'agotado'` u `'oferta'`.
 - Con `'oferta'` es obligatorio `precioAntes`, mayor que el precio: se muestra tachado.
 - Con `'agotado'`, el botón cambia a **«Avísame»** y el mensaje de WhatsApp pregunta cuándo vuelve.
+- `categoria` (opcional): agrupa la vitrina (p. ej. `'Lentes'`, `'Joyería'`) con un título por grupo y accesos rápidos arriba. El orden de los grupos es el de aparición. Si ningún producto la tiene, la vitrina es una sola bandeja.
+- `foto` (opcional): si falta, se muestra un hueco con «Foto pronto».
 - `fotoAlt` (opcional): describe la foto para personas con lector de pantalla. Si no lo pones, se usa el nombre.
 
 ### 6. Pruébalo en tu computadora
@@ -223,5 +229,5 @@ Si en el futuro agregas algo externo (por ejemplo, Google Analytics o un mapa in
 
 ## Licencias
 
-- Tipografías: Bodoni Moda, Manrope, Fraunces, DM Sans, Bricolage Grotesque y Figtree, todas con licencia SIL Open Font License, distribuidas mediante [Fontsource](https://fontsource.org).
-- Imágenes de ejemplo: ilustraciones generadas por `scripts/generar-fotos-ejemplo.mjs`, sin restricciones de uso.
+- Tipografías: Marcellus, Albert Sans, Young Serif, Hanken Grotesk, Bricolage Grotesque y Figtree, todas con licencia SIL Open Font License, distribuidas mediante [Fontsource](https://fontsource.org).
+- Imágenes de ejemplo: ilustraciones generadas por `scripts/generar-fotos-ejemplo.mjs`, sin restricciones de uso (cada archivo lleva su origen en los metadatos).

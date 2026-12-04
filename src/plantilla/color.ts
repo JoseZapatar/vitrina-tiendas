@@ -94,102 +94,101 @@ export function textoSobre(fondo: string, opciones: string[]): string {
 }
 
 export interface Paleta {
-  fondo: string;
-  superficie: string;
-  superficieMarca: string;
-  borde: string;
-  texto: string;
-  textoSuave: string;
-  marca: string;
-  marcaTexto: string;
+  /** Terciopelo: el fondo de toda la página. */
+  terciopelo: string;
+  terciopeloBrillo: string;
+  terciopeloHueco: string;
+  terciopeloProfundo: string;
+  sobreTerciopelo: string;
+  sobreTerciopeloSuave: string;
+  /** Placa metálica (color de acento) y su texto grabado. */
+  metal: string;
+  metalClaro: string;
+  metalOscuro: string;
+  sobreMetal: string;
+  /** Etiquetas colgantes y tarjeta de presentación. */
+  etiqueta: string;
+  tinta: string;
+  tintaSuave: string;
+  precio: string;
+  precioOferta: string;
   boton: string;
   sobreBoton: string;
+  marca: string;
   acento: string;
-  acentoTexto: string;
-  pie: string;
-  sobrePie: string;
-  sobrePieSuave: string;
-  pieAcento: string;
-  etiquetaNuevo: string;
-  sobreEtiquetaNuevo: string;
-  etiquetaOferta: string;
-  sobreEtiquetaOferta: string;
-  etiquetaAgotado: string;
-  sobreEtiquetaAgotado: string;
-  precioOferta: string;
-  aviso: string;
-  sobreAviso: string;
+  insigniaOferta: string;
+  sobreInsigniaOferta: string;
+  insigniaAgotado: string;
+  sobreInsigniaAgotado: string;
 }
 
 export function crearPaleta(marcaHex: string, acentoHex: string | undefined, modo: 'claro' | 'oscuro'): Paleta {
   const marca = marcaHex.toLowerCase();
   const [, Cm, Hm] = aOklch(marca);
-  const tinte = Math.min(Cm, 0.12); // cuánto "color" se cuela en los neutros
-  const acento = (acentoHex ?? oklch(0.75, Math.max(Cm, 0.08), (Hm + 40) % 360)).toLowerCase();
+  const croma = Math.min(Cm, 0.11);
+  const acento = (acentoHex ?? oklch(0.78, 0.1, 80)).toLowerCase();
+  const oscuro = modo === 'oscuro';
 
-  const claro = modo === 'claro';
-  const fondo = claro ? oklch(0.985, tinte * 0.08, Hm) : oklch(0.17, tinte * 0.15, Hm);
-  const superficie = claro ? oklch(0.955, tinte * 0.18, Hm) : oklch(0.22, tinte * 0.2, Hm);
-  const superficieMarca = claro ? oklch(0.935, tinte * 0.2, Hm) : oklch(0.25, tinte * 0.35, Hm);
-  const borde = claro ? oklch(0.87, tinte * 0.2, Hm) : oklch(0.34, tinte * 0.2, Hm);
-  const fondosTexto = [fondo, superficie, superficieMarca];
+  // Terciopelo en el tono de la marca: profundo (oscuro) o gamuza clara.
+  const terciopelo = oscuro ? oklch(0.29, croma * 0.85, Hm) : oklch(0.9, croma * 0.3, Hm);
+  const terciopeloBrillo = oscuro ? oklch(0.36, croma * 0.9, Hm) : oklch(0.95, croma * 0.22, Hm);
+  const terciopeloHueco = oscuro ? oklch(0.23, croma * 0.8, Hm) : oklch(0.85, croma * 0.34, Hm);
+  const terciopeloProfundo = oscuro ? oklch(0.2, croma * 0.7, Hm) : oklch(0.82, croma * 0.36, Hm);
+  const fondosTerciopelo = [terciopelo, terciopeloBrillo, terciopeloHueco, terciopeloProfundo];
 
-  const texto = ajustar(claro ? oklch(0.24, tinte * 0.25, Hm) : oklch(0.95, tinte * 0.08, Hm), fondosTexto, 7);
-  const textoSuave = ajustar(claro ? oklch(0.48, tinte * 0.25, Hm) : oklch(0.76, tinte * 0.15, Hm), fondosTexto, 4.5);
+  const sobreTerciopelo = ajustar(oscuro ? oklch(0.97, croma * 0.12, Hm) : oklch(0.22, croma * 0.4, Hm), fondosTerciopelo, 7);
+  const sobreTerciopeloSuave = ajustar(oscuro ? oklch(0.84, croma * 0.25, Hm) : oklch(0.4, croma * 0.4, Hm), fondosTerciopelo, 4.5);
 
-  // Color de marca para textos y enlaces sobre el fondo (AA 4.5:1).
-  const marcaTexto = ajustar(marca, fondosTexto, 4.5);
-  // Botones: el color de marca si se distingue del fondo (3:1, WCAG 1.4.11);
-  // si no (p. ej. un pastel sobre blanco), una versión más profunda del mismo tono.
-  const boton = ajustar(marca, [fondo, superficie], 3);
-  const sobreBoton = textoSobre(boton, ['#ffffff', claro ? texto : fondo, '#000000']);
+  // Metal de la placa: el acento, separado del terciopelo al menos 3:1.
+  const metal = ajustar(acento, fondosTerciopelo, 3);
+  const [Lmet, Cmet, Hmet] = aOklch(metal);
+  const metalClaro = oklch(Math.min(1, Lmet + 0.07), Cmet * 0.8, Hmet);
+  const metalOscuro = oklch(Math.max(0, Lmet - 0.07), Cmet, Hmet);
+  const sobreMetal = (() => {
+    const candidatos = [oklch(0.2, croma * 0.6, Hm), '#111111', '#ffffff'];
+    return candidatos.find((c) => [metal, metalClaro, metalOscuro].every((f) => contraste(c, f) >= 4.5)) ?? textoSobre(metal, ['#000000', '#ffffff']);
+  })();
 
-  const acentoTexto = ajustar(acento, fondosTexto, 4.5);
+  // Papel de las etiquetas (blanco apenas teñido) y su tinta.
+  const etiqueta = oklch(0.993, croma * 0.04, Hm);
+  const tinta = ajustar(oklch(0.24, croma * 0.35, Hm), [etiqueta], 7);
+  const tintaSuave = ajustar(oklch(0.47, croma * 0.3, Hm), [etiqueta], 4.5);
+  const precio = ajustar(marca, [etiqueta], 4.5);
+  // La oferta se distingue por el precio tachado y su insignia, en los colores de la marca (no rojo de mercado).
+  const precioOferta = precio;
+  const boton = ajustar(marca, [etiqueta], 3);
+  const sobreBoton = textoSobre(boton, ['#ffffff', tinta, '#000000']);
 
-  // Pie de página: versión profunda (o muy clara en modo oscuro) del color de marca.
-  const pie = claro ? oklch(0.27, Math.min(Cm, 0.09), Hm) : oklch(0.12, tinte * 0.2, Hm);
-  const sobrePie = textoSobre(pie, ['#ffffff']);
-  const sobrePieSuave = ajustar(oklch(0.84, Math.min(Cm, 0.06), Hm), [pie], 4.5);
-  const pieAcento = ajustar(acento, [pie], 4.5);
-
-  const etiquetaNuevo = acento;
-  const sobreEtiquetaNuevo = textoSobre(acento, [claro ? texto : '#111111', '#ffffff']);
-  const etiquetaOferta = ajustar(oklch(0.55, 0.19, 27), ['#ffffff'], 4.5); // rojo
-  const sobreEtiquetaOferta = '#ffffff';
-  const etiquetaAgotado = claro ? oklch(0.3, tinte * 0.2, Hm) : oklch(0.88, tinte * 0.1, Hm);
-  const sobreEtiquetaAgotado = textoSobre(etiquetaAgotado, ['#ffffff', '#111111']);
-  const precioOferta = ajustar(claro ? oklch(0.5, 0.19, 27) : oklch(0.75, 0.15, 27), fondosTexto, 4.5);
-
-  const aviso = claro ? texto : oklch(0.9, 0.05, 85);
-  const sobreAviso = textoSobre(aviso, [fondo, '#ffffff', '#000000']);
+  const insigniaOferta = boton;
+  const sobreInsigniaOferta = sobreBoton;
+  const insigniaAgotado = tinta;
+  const sobreInsigniaAgotado = etiqueta;
 
   return {
-    fondo, superficie, superficieMarca, borde, texto, textoSuave, marca, marcaTexto, boton, sobreBoton,
-    acento, acentoTexto, pie, sobrePie, sobrePieSuave, pieAcento, etiquetaNuevo, sobreEtiquetaNuevo,
-    etiquetaOferta, sobreEtiquetaOferta, etiquetaAgotado, sobreEtiquetaAgotado, precioOferta, aviso, sobreAviso,
+    terciopelo, terciopeloBrillo, terciopeloHueco, terciopeloProfundo, sobreTerciopelo, sobreTerciopeloSuave,
+    metal, metalClaro, metalOscuro, sobreMetal, etiqueta, tinta, tintaSuave, precio, precioOferta, boton, sobreBoton,
+    marca, acento, insigniaOferta, sobreInsigniaOferta, insigniaAgotado, sobreInsigniaAgotado,
   };
 }
 
 /** Pares texto/fondo que se usan en la página, para el informe de contraste. */
 export function paresDeContraste(p: Paleta): [string, string, string, number][] {
   return [
-    ['Texto / fondo', p.texto, p.fondo, 4.5],
-    ['Texto / tarjeta', p.texto, p.superficie, 4.5],
-    ['Texto secundario / fondo', p.textoSuave, p.fondo, 4.5],
-    ['Texto secundario / tarjeta', p.textoSuave, p.superficie, 4.5],
-    ['Texto secundario / franja', p.textoSuave, p.superficieMarca, 4.5],
-    ['Marca (títulos y enlaces) / fondo', p.marcaTexto, p.fondo, 4.5],
-    ['Marca / franja', p.marcaTexto, p.superficieMarca, 4.5],
+    ['Texto / terciopelo', p.sobreTerciopelo, p.terciopelo, 4.5],
+    ['Texto / brillo del terciopelo', p.sobreTerciopelo, p.terciopeloBrillo, 4.5],
+    ['Texto secundario / terciopelo', p.sobreTerciopeloSuave, p.terciopelo, 4.5],
+    ['Texto secundario / hueco', p.sobreTerciopeloSuave, p.terciopeloHueco, 4.5],
+    ['Texto secundario / pie', p.sobreTerciopeloSuave, p.terciopeloProfundo, 4.5],
+    ['Placa / terciopelo (no texto)', p.metal, p.terciopelo, 3],
+    ['Grabado / placa (claro)', p.sobreMetal, p.metalClaro, 4.5],
+    ['Grabado / placa (oscuro)', p.sobreMetal, p.metalOscuro, 4.5],
+    ['Tinta / etiqueta', p.tinta, p.etiqueta, 4.5],
+    ['Tinta secundaria / etiqueta', p.tintaSuave, p.etiqueta, 4.5],
+    ['Precio / etiqueta', p.precio, p.etiqueta, 4.5],
+    ['Precio de oferta / etiqueta', p.precioOferta, p.etiqueta, 4.5],
     ['Texto del botón / botón', p.sobreBoton, p.boton, 4.5],
-    ['Botón / fondo (no texto)', p.boton, p.fondo, 3],
-    ['Acento (texto) / fondo', p.acentoTexto, p.fondo, 4.5],
-    ['Etiqueta Nuevo', p.sobreEtiquetaNuevo, p.etiquetaNuevo, 4.5],
-    ['Etiqueta Oferta', p.sobreEtiquetaOferta, p.etiquetaOferta, 4.5],
-    ['Etiqueta Agotado', p.sobreEtiquetaAgotado, p.etiquetaAgotado, 4.5],
-    ['Precio de oferta / tarjeta', p.precioOferta, p.superficie, 4.5],
-    ['Pie: texto', p.sobrePie, p.pie, 4.5],
-    ['Pie: texto secundario', p.sobrePieSuave, p.pie, 4.5],
-    ['Pie: acento', p.pieAcento, p.pie, 4.5],
-    ['Aviso de ejemplo', p.sobreAviso, p.aviso, 4.5],
+    ['Botón / etiqueta (no texto)', p.boton, p.etiqueta, 3],
+    ['Insignia Oferta', p.sobreInsigniaOferta, p.insigniaOferta, 4.5],
+    ['Insignia Agotado', p.sobreInsigniaAgotado, p.insigniaAgotado, 4.5],
   ];
 }

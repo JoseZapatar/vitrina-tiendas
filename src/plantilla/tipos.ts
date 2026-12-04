@@ -43,7 +43,7 @@ export interface ConfigCliente {
     color: string;
     /** Segundo color (detalles y etiqueta «Nuevo»). Opcional. */
     acento?: string;
-    /** 'claro' (fondo casi blanco) u 'oscuro' (fondo casi negro). */
+    /** Terciopelo de la vitrina: 'oscuro' (tono profundo del color de marca) o 'claro' (gamuza clara). */
     fondo: 'claro' | 'oscuro';
     /** Combinación tipográfica: 'elegante' | 'calida' | 'moderna'. */
     fuentes: IdFuentes;
@@ -65,6 +65,13 @@ export interface ConfigCliente {
     simbolo: string;
     /** Decimales a mostrar (0 o 2). */
     decimales: 0 | 2;
+    /** Opcional: segundo precio aproximado en otra moneda (p. ej. córdobas). */
+    secundaria?: {
+      simbolo: string;
+      /** Cuántas unidades de esta moneda equivalen a 1 de la principal. */
+      tasa: number;
+      decimales: 0 | 2;
+    };
   };
 
   portada: {
@@ -96,6 +103,8 @@ export interface ConfigCliente {
     /** Enlace de Google Maps. Opcional: si falta, se busca la dirección. */
     mapa?: string;
     horario: { dias: string; horas: string }[];
+    /** Opcional: teléfono para llamar, solo dígitos con código de país. Si falta, se usa el de WhatsApp. */
+    telefono?: string;
     /** Solo las redes que existan. Pega el enlace completo. */
     redes: Partial<Record<RedSocial, string>>;
   };
@@ -105,11 +114,15 @@ export interface Producto {
   nombre: string;
   /** Número, sin símbolo: 45 o 45.5 */
   precio: number;
-  /** Nombre del archivo dentro de cliente/fotos/ */
-  foto: string;
+  /** Nombre del archivo dentro de cliente/fotos/. Opcional: sin foto se muestra un hueco con el ícono. */
+  foto?: string;
   /** Descripción de la foto para lectores de pantalla. Opcional: por defecto, el nombre. */
   fotoAlt?: string;
   etiqueta?: Etiqueta;
+  /** Opcional: la pieza destacada (más grande en la vitrina). Solo una; si ninguna lo tiene, se destaca la primera. */
+  destacado?: boolean;
+  /** Opcional: agrupa la vitrina (p. ej. 'Lentes', 'Joyería'). Se respeta el orden de aparición. */
+  categoria?: string;
   /** Solo con etiqueta 'oferta': precio anterior (se muestra tachado). */
   precioAntes?: number;
 }
