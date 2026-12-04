@@ -1,0 +1,49 @@
+---
+import { Picture } from 'astro:assets';
+import Icono from './Icono.astro';
+import { config, imagenPortada, enlaceWhatsApp } from '../plantilla/sitio';
+const { negocio, portada, nosotros } = config;
+---
+
+<section class="portada" id="inicio" aria-labelledby="titulo-portada">
+  <div class="contenedor portada__rejilla">
+    <div class="portada__texto">
+      {negocio.antetitulo && <p class="antetitulo">{negocio.antetitulo}</p>}
+      <h1 id="titulo-portada" class="portada__titulo">{negocio.nombre}</h1>
+      <p class="portada__frase">{negocio.frase}</p>
+      <div class="portada__acciones">
+        <a class="boton boton--grande" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+          <Icono nombre="whatsapp" tamano={22} />
+          <span>{portada.textoBoton}</span>
+        </a>
+        <a class="enlace-flecha" href="#productos">
+          Ver {config.productos.titulo.toLowerCase()}
+          <Icono nombre="flecha" tamano={18} />
+        </a>
+      </div>
+    </div>
+    <figure class="portada__imagen">
+      <Picture
+        src={imagenPortada}
+        alt={portada.imagenAlt}
+        formats={['avif', 'webp']}
+        widths={[360, 540, 720, 960, 1200]}
+        sizes="(min-width: 900px) 44vw, 88vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </div>
+  {
+    nosotros.destacados && nosotros.destacados.length > 0 && (
+      <ul class="franja" aria-label="Lo que ofrecemos">
+        {nosotros.destacados.map((d) => (
+          <li>
+            <Icono nombre="estrella" tamano={12} />
+            {d}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

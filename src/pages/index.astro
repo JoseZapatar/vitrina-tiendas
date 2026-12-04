@@ -1,0 +1,23 @@
+---
+// Página única de la Vitrina. No hace falta editar este archivo:
+// todo el contenido sale de la carpeta cliente/.
+import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Portada from '../components/Portada.astro';
+import Productos from '../components/Productos.astro';
+import Nosotros from '../components/Nosotros.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+---
+
+<Base>
+  <a class="saltar" href="#productos">Saltar al catálogo</a>
+  <Encabezado />
+  <main>
+    <Portada />
+    <Productos />
+    <Nosotros />
+    <Contacto />
+  </main>
+  <Pie />
+</Base>

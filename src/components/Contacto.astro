@@ -1,0 +1,45 @@
+---
+import Icono from './Icono.astro';
+import { config, enlaceWhatsApp } from '../plantilla/sitio';
+
+const c = config.contacto;
+const mapa = c.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion)}`;
+---
+
+<section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+  <div class="contenedor">
+    <header class="seccion__cabecera">
+      <h2 id="titulo-contacto" class="seccion__titulo">{c.titulo}</h2>
+    </header>
+    <div class="contacto__rejilla">
+      <div class="contacto__bloque">
+        <h3 class="contacto__subtitulo"><Icono nombre="ubicacion" /> Dirección</h3>
+        <address>{c.direccion}</address>
+        <a class="enlace-flecha" href={mapa} target="_blank" rel="noopener">
+          Cómo llegar en Google Maps <Icono nombre="flecha" tamano={18} />
+        </a>
+      </div>
+      <div class="contacto__bloque">
+        <h3 class="contacto__subtitulo"><Icono nombre="reloj" /> Horario</h3>
+        <dl class="horario">
+          {
+            c.horario.map((h) => (
+              <div>
+                <dt>{h.dias}</dt>
+                <dd>{h.horas}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="contacto__bloque">
+        <h3 class="contacto__subtitulo"><Icono nombre="whatsapp" /> Escríbenos</h3>
+        <p>Respondemos por WhatsApp. Cuéntanos qué buscas y te enviamos fotos.</p>
+        <a class="boton" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+          <Icono nombre="whatsapp" tamano={20} />
+          <span>Abrir WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
