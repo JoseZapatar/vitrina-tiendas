@@ -6,3 +6,6 @@ dist/
 *.log
 .env
 .env.*
+
+# Ajustes locales de Claude Code (incluye los hooks de impeccable)
+.claude/settings.local.json
