@@ -19,6 +19,9 @@ for (const g of grupos) {
   }
 }
 let indice = 0;
+// En escritorio (4 columnas) la pieza destacada ocupa 2×2 solo si con eso la bandeja queda sin huecos
+// (los demás productos + 4 celdas = múltiplo de 4); si no, ocupa 2×1.
+const destacadaAlta = (n: number) => (n + 3) % 4 === 0;
 ---
 
 <section class="vitrina" id="vitrina" aria-labelledby="titulo-vitrina">
@@ -48,7 +51,7 @@ let indice = 0;
               {g.productos.map((p) => {
                 const n = indice++;
                 return (
-                  <li class:list={['hueco', { 'hueco--agotado': p.agotado, 'hueco--destacado': p.esDestacado }]}>
+                  <li class:list={['hueco', { 'hueco--agotado': p.agotado, 'hueco--destacado': p.esDestacado, 'hueco--alto': p.esDestacado && destacadaAlta(g.productos.length) }]}>
                     <div class="hueco__foto">
                       {p.imagen ? (
                         <a

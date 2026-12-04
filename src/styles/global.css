@@ -203,6 +203,11 @@ a {
     padding: 0;
   }
 
+  .boton--claro svg {
+    width: 22px;
+    height: 22px;
+  }
+
   .boton--claro span {
     position: absolute;
     width: 1px;
@@ -491,7 +496,7 @@ a {
 
 @media (min-width: 900px) {
   .placa-zona {
-    padding-block: 1.75rem;
+    padding-block: 1.25rem 1rem;
   }
 
   .placa {
@@ -518,7 +523,7 @@ a {
 
 .vitrina {
   position: relative;
-  padding-block: 0.6rem 4rem;
+  padding-block: 0.4rem 4rem;
   overflow: hidden;
 }
 
@@ -615,7 +620,7 @@ a {
 /* El mostrador: un solo vidrio con su borde de luz alrededor de todas las bandejas. */
 .mostrador {
   margin-inline: -0.5rem;
-  padding: 0.5rem 0.5rem 1.5rem;
+  padding: 0.25rem 0.5rem 1.5rem;
   border-radius: 18px;
   border: 1px solid color-mix(in srgb, var(--sobre-terciopelo) 20%, transparent);
   background: linear-gradient(170deg, color-mix(in srgb, var(--sobre-terciopelo) 6%, transparent), transparent 35%);
@@ -770,7 +775,9 @@ a {
   color: var(--sobre-insignia-agotado);
 }
 
-/* La pieza destacada: un producto real, más grande. Celular: fila completa; tableta y escritorio: 2×2. */
+/* La pieza destacada: un producto real, más grande. Celular: fila completa.
+   Tableta y escritorio: dos huecos de ancho; dos de alto solo si así la bandeja queda completa.
+   La foto llena su hueco (centrada), sin franjas vacías. */
 .hueco--destacado {
   grid-column: 1 / -1;
 }
@@ -778,6 +785,9 @@ a {
 @media (min-width: 720px) {
   .hueco--destacado {
     grid-column: span 2;
+  }
+
+  .hueco--destacado.hueco--alto {
     grid-row: span 2;
   }
 
@@ -789,16 +799,30 @@ a {
   .hueco--destacado .hueco__ampliar {
     display: flex;
     flex: 1;
-    align-items: center;
-    background: var(--terciopelo-hueco);
   }
 
   .hueco--destacado .hueco__ampliar picture {
-    width: 100%;
+    display: flex;
+    flex: 1;
+  }
+
+  .hueco--destacado .hueco__ampliar img {
+    flex: 1;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 50% 55%;
   }
 
   .hueco--destacado .colgante {
     flex: none;
+  }
+
+  /* 2×1: misma altura que las fotos vecinas. */
+  .hueco--destacado:not(.hueco--alto) .hueco__ampliar img {
+    flex: none;
+    height: auto;
+    aspect-ratio: 2 / 1;
   }
 }
 
@@ -821,6 +845,11 @@ a {
 
 .hueco:nth-child(even) .colgante {
   transform: rotate(1.2deg);
+}
+
+/* La primera fila cuelga derecha: así sus botones quedan dentro de la primera pantalla. */
+.bandeja:first-child .hueco:nth-child(-n + 4) .colgante {
+  transform: none;
 }
 
 .hueco:hover .colgante,
@@ -917,12 +946,27 @@ a {
   font-size: 0.9rem;
 }
 
+/* El botón va al pie de la etiqueta: en una misma fila todos quedan alineados. */
 .colgante .boton--etiqueta {
-  margin-top: 0.6rem;
+  margin-top: auto;
 }
 
-.colgante__secundario + .boton--etiqueta {
-  margin-top: 0.5rem;
+.colgante__papel > :nth-last-child(2) {
+  margin-bottom: 0.55rem;
+}
+
+@media (max-width: 719px) {
+  .colgante {
+    width: 94%;
+  }
+
+  .colgante__papel {
+    padding-inline: 0.6rem;
+  }
+
+  .colgante__nombre {
+    font-size: 0.875rem;
+  }
 }
 
 @media (min-width: 720px) {
