@@ -149,7 +149,7 @@ export function crearPaleta(marcaHex: string, acentoHex: string | undefined, mod
   // Pie de página: versión profunda (o muy clara en modo oscuro) del color de marca.
   const pie = claro ? oklch(0.27, Math.min(Cm, 0.09), Hm) : oklch(0.12, tinte * 0.2, Hm);
   const sobrePie = textoSobre(pie, ['#ffffff']);
-  const sobrePieSuave = ajustar(oklch(0.8, tinte * 0.2, Hm), [pie], 4.5);
+  const sobrePieSuave = ajustar(oklch(0.84, Math.min(Cm, 0.06), Hm), [pie], 4.5);
   const pieAcento = ajustar(acento, [pie], 4.5);
 
   const etiquetaNuevo = acento;

@@ -40,12 +40,6 @@ const defs = `
     <stop offset="0" stop-color="#d9fff0"/><stop offset=".45" stop-color="#2e9e72"/>
     <stop offset="1" stop-color="#0b4a34"/>
   </radialGradient>
-  <filter id="grano" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/>
-    <feColorMatrix type="saturate" values="0"/>
-    <feComponentTransfer><feFuncA type="table" tableValues="0 .07"/></feComponentTransfer>
-    <feComposite in2="SourceGraphic" operator="in"/>
-  </filter>
   <filter id="sombra" x="-50%" y="-50%" width="200%" height="200%">
     <feGaussianBlur stdDeviation="28"/>
   </filter>
@@ -54,7 +48,7 @@ const defs = `
   </filter>
 `;
 
-/** Fondo de estudio: pared + piso con degradado, sombra y grano. */
+/** Fondo de estudio: pared + piso con degradado, y sombra. */
 function estudio(pared, piso, contenido, { w = W, h = H, sombraY = 0.7, sombraW = 0.34 } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <defs>${defs}
@@ -73,7 +67,6 @@ function estudio(pared, piso, contenido, { w = W, h = H, sombraY = 0.7, sombraW 
   <rect width="${w}" height="${h}" fill="url(#luz)"/>
   <ellipse cx="${w / 2}" cy="${h * sombraY}" rx="${w * sombraW}" ry="${h * 0.025}" fill="#000" opacity=".28" filter="url(#sombra)"/>
   ${contenido}
-  <rect width="${w}" height="${h}" fill="#888" filter="url(#grano)"/>
 </svg>`;
 }
 

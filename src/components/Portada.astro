@@ -8,7 +8,6 @@ const { negocio, portada, nosotros } = config;
 <section class="portada" id="inicio" aria-labelledby="titulo-portada">
   <div class="contenedor portada__rejilla">
     <div class="portada__texto">
-      {negocio.antetitulo && <p class="antetitulo">{negocio.antetitulo}</p>}
       <h1 id="titulo-portada" class="portada__titulo">{negocio.nombre}</h1>
       <p class="portada__frase">{negocio.frase}</p>
       <div class="portada__acciones">
@@ -21,6 +20,14 @@ const { negocio, portada, nosotros } = config;
           <Icono nombre="flecha" tamano={18} />
         </a>
       </div>
+      {
+        negocio.detalle && (
+          <p class="portada__detalle">
+            <Icono nombre="ubicacion" tamano={18} />
+            {negocio.detalle}
+          </p>
+        )
+      }
     </div>
     <figure class="portada__imagen">
       <Picture

@@ -19,8 +19,8 @@ export interface ConfigCliente {
     nombre: string;
     /** Frase corta bajo el nombre en la portada. */
     frase: string;
-    /** Línea pequeña sobre el nombre, p. ej. «Granada, Nicaragua · Desde 2016». Opcional. */
-    antetitulo?: string;
+    /** Dato corto bajo los botones de la portada, p. ej. «Granada, Nicaragua · Desde 2016». Opcional. */
+    detalle?: string;
     /** Archivo dentro de cliente/imagenes/ (SVG o PNG). Opcional: sin logo se muestra el nombre. */
     logo?: string;
     /** `true` si el logo ya incluye el nombre escrito (entonces no se repite en texto). */

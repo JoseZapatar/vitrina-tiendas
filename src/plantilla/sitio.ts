@@ -1,10 +1,19 @@
 // Carga la configuración del cliente, la valida (con mensajes claros en español),
 // resuelve las fotos y prepara todo lo que usan los componentes.
 import type { ImageMetadata } from 'astro';
-import config from '../../cliente/config';
-import listaProductos from '../../cliente/productos';
+import configCliente from '../../cliente/config';
+import productosCliente from '../../cliente/productos';
+import { configExtrema, productosExtremos, productoUnico } from '../../pruebas/datos-extremos';
 import { crearPaleta, paresDeContraste, contraste } from './color';
 import type { Etiqueta } from './tipos';
+
+// ---------- datos ----------
+// En desarrollo, VITRINA_DATOS=extremo|uno cambia los datos por los de pruebas/ (ver README).
+// Una compilación de producción siempre usa cliente/.
+const modoPrueba = import.meta.env.DEV ? process.env.VITRINA_DATOS : undefined;
+const config = modoPrueba === 'extremo' ? configExtrema : configCliente;
+const listaProductos =
+  modoPrueba === 'extremo' ? productosExtremos : modoPrueba === 'uno' ? productoUnico : productosCliente;
 
 // ---------- imágenes ----------
 const fotos = import.meta.glob<{ default: ImageMetadata }>('/cliente/fotos/*.{jpg,jpeg,png,webp,avif}', { eager: true });

@@ -24,7 +24,7 @@ Capturas de la página completa: [`celular-completa.png`](docs/capturas/celular-
 
 ### 0. Lo que necesitas pedirle al cliente
 
-- [ ] Nombre del negocio, una frase corta y, si quiere, una línea tipo «Ciudad · Desde 2018».
+- [ ] Nombre del negocio, una frase corta y, si quiere, un dato corto tipo «Ciudad · Desde 2018» (va bajo los botones de la portada).
 - [ ] Logo (SVG o PNG con fondo transparente) y un **ícono cuadrado** (PNG de 512×512 o más) para el favicon.
 - [ ] Color de marca (y, si tiene, un segundo color) en hexadecimal, p. ej. `#6E2C3A`. Si no lo sabe, sácalo del logo con cualquier selector de color.
 - [ ] Número de WhatsApp **con código de país**.
@@ -187,6 +187,8 @@ netlify deploy --dir=dist --prod    # publicación final
 | --- | --- |
 | `npm run dev` | Servidor local con recarga automática (<http://localhost:4321>). |
 | `npm run build` | Valida `cliente/`, muestra el informe de contraste y genera el sitio en `dist/`. |
+| `npm run dev:extremo` | Igual que `dev`, pero con datos del peor caso realista (nombres larguísimos, precios de miles, dirección con referencias…) de `pruebas/datos-extremos.ts`. Solo en desarrollo: nunca se publica. |
+| `npm run dev:uno` | Igual que `dev`, con un solo producto. |
 | `npm run probar-csp` | Sirve `dist/` con las mismas cabeceras de `netlify.toml` (<http://localhost:4322>). |
 | `npm run check` | Revisión de tipos (detecta errores en `config.ts` y `productos.ts`). |
 | `npm run capturas` | Toma capturas en celular y escritorio en `docs/capturas/` y revisa la consola en busca de errores de CSP. Requiere Playwright: `npm i -D playwright && npx playwright install chromium`. |
@@ -201,6 +203,8 @@ src/
 ├── pages/tema.css.ts    genera /tema.css con los colores y las fuentes de la marca
 ├── components/          secciones de la página
 ├── layouts/Base.astro   <head>: SEO, og:image, favicons, datos estructurados
+└── …
+pruebas/                 datos del peor caso para probar la plantilla (solo desarrollo)
 ├── plantilla/           validación, paleta accesible, tipografías, enlaces de WhatsApp
 └── styles/global.css    diseño base (usa las variables de tema.css)
 scripts/                 fotos de ejemplo, servidor con CSP, capturas

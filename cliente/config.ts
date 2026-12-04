@@ -18,7 +18,7 @@ export default definirConfig({
   negocio: {
     nombre: 'Casa Lucero',
     frase: 'Lentes y joyería para mirar y brillar todos los días.',
-    antetitulo: 'Granada, Nicaragua · Desde 2016',
+    detalle: 'Granada, Nicaragua · Desde 2016',
     logo: 'logo.svg',
     logoIncluyeNombre: false,
     icono: 'icono.png',
