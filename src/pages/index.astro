@@ -3,19 +3,20 @@
 // todo el contenido sale de la carpeta cliente/.
 import Base from '../layouts/Base.astro';
 import Encabezado from '../components/Encabezado.astro';
-import Portada from '../components/Portada.astro';
-import Productos from '../components/Productos.astro';
+import Fachada from '../components/Fachada.astro';
+import Escaparate from '../components/Escaparate.astro';
 import Nosotros from '../components/Nosotros.astro';
 import Contacto from '../components/Contacto.astro';
 import Pie from '../components/Pie.astro';
 ---
 
 <Base>
-  <a class="saltar" href="#vitrina">Saltar a la vitrina</a>
+  <a class="saltar" href="#escaparate">Saltar al escaparate</a>
   <Encabezado />
+  <div class="riel" data-riel aria-hidden="true"><span class="riel__avance"></span></div>
   <main>
-    <Portada />
-    <Productos />
+    <Fachada />
+    <Escaparate />
     <Nosotros />
     <Contacto />
   </main>

@@ -1,0 +1,77 @@
+---
+// Un producto: foto sobre su repisa, nombre y precio en letras de vinil y «Lo quiero» (enlace real a WhatsApp).
+import { Picture } from 'astro:assets';
+import Icono from './Icono.astro';
+
+interface Props {
+  p: any; // elemento de `productos` (src/plantilla/sitio.ts)
+  ampliar?: string;
+  n: number;
+  nivel?: 'h3' | 'h4';
+}
+const { p, ampliar, n, nivel = 'h3' } = Astro.props;
+const Nombre = nivel;
+const nombresInsignia = { nuevo: 'Nuevo', agotado: 'Agotado', oferta: 'Oferta' } as const;
+---
+
+<li class:list={['producto', { 'producto--agotado': p.agotado, 'producto--destacado': p.esDestacado }]}>
+  <div class="producto__foto">
+    {
+      p.imagen ? (
+        <a class="producto__ampliar" href={ampliar} target="_blank" rel="noopener" aria-label={`Ver foto grande: ${p.nombre}`}>
+          <Picture
+            src={p.imagen}
+            alt={p.alt}
+            formats={['avif', 'webp']}
+            widths={p.esDestacado ? [360, 540, 720, 960] : [240, 360, 480, 640]}
+            sizes={p.esDestacado ? '(min-width: 960px) 240px, 44vw' : '(min-width: 960px) 250px, 44vw'}
+            loading={n < 4 ? 'eager' : 'lazy'}
+            fetchpriority={n < 2 ? 'high' : 'auto'}
+            decoding="async"
+          />
+          <span class="producto__lupa">
+            <Icono nombre="lupa" tamano={18} />
+          </span>
+        </a>
+      ) : (
+        <div class="producto__vacio">
+          <Icono nombre="estrella" tamano={28} />
+          <span>Foto pronto</span>
+        </div>
+      )
+    }
+    {p.etiqueta && <span class={`calcomania calcomania--${p.etiqueta}`}>{nombresInsignia[p.etiqueta as keyof typeof nombresInsignia]}</span>}
+  </div>
+  <div class="producto__datos">
+    <Nombre class="producto__nombre">{p.nombre}</Nombre>
+    <p class="producto__precios">
+      {
+        p.precioAntesTexto ? (
+          <>
+            <span class="precio">
+              <span class="sr-only">Precio de oferta: </span>
+              {p.precioTexto}
+            </span>
+            <del class="precio precio--antes">
+              <span class="sr-only">Antes: </span>
+              {p.precioAntesTexto}
+            </del>
+          </>
+        ) : (
+          <span class="precio">{p.precioTexto}</span>
+        )
+      }
+    </p>
+    {p.precioSecundario && <p class="producto__secundario">{p.precioSecundario}</p>}
+    <a
+      class:list={['pedir', { 'pedir--contorno': p.agotado }]}
+      href={p.enlace}
+      target="_blank"
+      rel="noopener"
+      aria-label={p.agotado ? `Avísame cuando vuelva: ${p.nombre} (abre WhatsApp)` : `Lo quiero: ${p.nombre}, ${p.precioTexto} (abre WhatsApp)`}
+    >
+      <Icono nombre="whatsapp" tamano={17} />
+      <span>{p.agotado ? 'Avísame' : 'Lo quiero'}</span>
+    </a>
+  </div>
+</li>

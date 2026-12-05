@@ -1,0 +1,89 @@
+---
+// La fachada de la tienda: la marquesina con el nombre, pegada al escaparate. La cortina metálica cubre la parte
+// alta del vidrio y sube con el scroll (CSS); sin soporte o con movimiento reducido queda subida. El frente del
+// escaparate lleva la pieza destacada, la puerta con el cartel de «Abierto ahora» y dos piezas más.
+// Sin JS el cartel dice «Horario» y enlaza al horario completo.
+import Icono from './Icono.astro';
+import Producto from './Producto.astro';
+import { config, enlaceWhatsApp, grupos, horarioJson, rotulo, zonaHoraria } from '../plantilla/sitio';
+import { ampliarDe, aviso, contacto, derecha, destacada, hayRepisas, horas, repisas, usaCategorias } from './datos-escaparate';
+const { negocio } = config;
+// El tamaño del rótulo se ajusta a su largo para que nunca ocupe media pantalla.
+const largo = rotulo.length;
+const talla = largo > 40 ? 'rotulo__nombre--xl' : largo > 24 ? 'rotulo__nombre--largo' : largo > 14 ? 'rotulo__nombre--medio' : '';
+// El botón del travesaño se parte en 2-3 líneas si es largo: se reserva el alto del travesaño según su largo.
+const largoBoton = config.portada.textoBoton.length;
+const tallaListon = largoBoton > 90 ? 'fachada--liston-3' : largoBoton > 22 ? 'fachada--liston-2' : '';
+let indice = 0;
+---
+
+<div class:list={['fachada', tallaListon]}>
+  <section class="marquesina" id="inicio" data-seccion aria-labelledby="titulo-fachada">
+    <div class="contenedor">
+      <div class="rotulo">
+        <h1 id="titulo-fachada" class:list={['rotulo__nombre', talla]}>{rotulo}</h1>
+        <p class="rotulo__frase">{negocio.frase}</p>
+        <a class="cartel cartel--dintel" href="#contacto" data-cartel-abierto data-horario={horarioJson} data-zona={zonaHoraria}>
+          <Icono nombre="reloj" tamano={18} />
+          <span data-cartel-texto>Horario</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class:list={['escaparate', 'escaparate--frente', { 'escaparate--sola': !hayRepisas }]} id="escaparate" data-seccion aria-labelledby="titulo-escaparate">
+    <div class="contenedor">
+      <div class:list={['vidrio', 'vidrio--frente', { 'vidrio--sola': !hayRepisas }]}>
+        <div class="caja" aria-hidden="true"></div>
+        <div class="cortina">
+          <div class="cortina__laminas" aria-hidden="true"></div>
+          <div class="cortina__liston">
+            <p class="cortina__rotulo">Pedidos al WhatsApp</p>
+            <a class="cortina__boton" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+              <Icono nombre="whatsapp" tamano={20} />
+              <span>{config.portada.textoBoton}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="frente" id="frente">
+          <ul class="bahia bahia--izquierda" role="list">
+            <Producto p={destacada} ampliar={ampliarDe(destacada)} n={indice++} />
+          </ul>
+          <div class="puerta">
+            <div class="puerta__rotulo" aria-hidden="true">
+              <p class="puerta__titulo">Horario</p>
+              {
+                contacto.horario.slice(0, 2).map((h) => (
+                  <p class="puerta__linea">
+                    <span>{h.dias}</span> {horas(h.horas)}
+                  </p>
+                ))
+              }
+            </div>
+          </div>
+          <ul class="bahia bahia--derecha" role="list">
+            {derecha.map((p) => <Producto p={p} ampliar={ampliarDe(p)} n={indice++} />)}
+            {derecha.length < 2 && <li class="bahia__rotulo">{aviso}</li>}
+          </ul>
+        </div>
+
+        <header class="vidrio__cabecera">
+          <h2 id="titulo-escaparate" class="vidrio__titulo">{config.productos.titulo}</h2>
+          {config.productos.subtitulo && <p class="vidrio__subtitulo">{config.productos.subtitulo}</p>}
+          {
+            usaCategorias && grupos.length > 1 && (
+              <nav class="vidrio__categorias" aria-label="Categorías">
+                {repisas.map((g) => (
+                  <a href={`#${g.resto.length ? g.id : 'frente'}`}>
+                    {g.nombre} <span class="vidrio__cuenta">{g.productos.length}</span>
+                  </a>
+                ))}
+              </nav>
+            )
+          }
+        </header>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,7 +1,8 @@
-/* La Vitrina: un mostrador de vidrio visto desde arriba.
-   Terciopelo en el tono de la marca, huecos hundidos, etiquetas colgantes y una placa grabada.
+/* La cortina de la tienda: la página es la fachada de una tienda de barrio.
+   Pared repellada del tono de la marca, cortina metálica pintada con el color de marca,
+   escaparate de vidrio con marco de aluminio y precios en letras de vinil, acera de concreto.
    Colores y tipografías vienen de /tema.css (generado desde cliente/config.ts):
-   este archivo no se edita por cliente. */
+   este archivo no se edita por cliente y no escribe ningún color de cliente. */
 
 *,
 *::before,
@@ -9,46 +10,61 @@
   box-sizing: border-box;
 }
 
+:root {
+  --alto-encabezado: 3.5rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gutter: 1.25rem;
+  --ancho: 72rem;
+  --separacion: 3.5rem;
+
+  /* Repello: ruido irregular (SVG neutro, sin color de cliente); el tono lo pone la pared de debajo. */
+  --repello: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)' opacity='.22'/%3E%3C/svg%3E");
+
+  /* La cortina: caja arriba, láminas que suben, travesaño abajo. La altura de las láminas es relativa a la pantalla. */
+  --caja: 1.25rem;
+  --liston: 3.75rem;
+  --laminas: clamp(8rem, 22svh, 24rem);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --separacion: 5.5rem;
+    --laminas: clamp(11rem, 28svh, 18rem);
+    --liston: 4rem;
+  }
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  -webkit-tap-highlight-color: transparent;
   accent-color: var(--boton);
   caret-color: var(--boton);
-  scrollbar-color: color-mix(in srgb, var(--sobre-terciopelo-suave) 60%, transparent) var(--terciopelo-profundo);
+  scrollbar-color: var(--marco) var(--pared-sombra);
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
+    scroll-behavior: smooth; /* sin Lenis; con Lenis lo anula lenis.css */
   }
 }
 
 body {
   margin: 0;
-  /* El terciopelo: brillo suave donde pega la luz del mostrador. */
-  background:
-    radial-gradient(120% 60rem at 50% -10rem, var(--terciopelo-brillo), transparent 70%),
-    var(--terciopelo);
-  color: var(--sobre-terciopelo);
+  /* Pared repellada: ruido irregular y fijo (sin animar). */
+  background-color: var(--pared);
+  background-image: var(--repello);
+  background-size: 260px 260px;
+  color: var(--sobre-pared);
   font-family: var(--fuente-texto);
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
-  background: var(--metal);
-  color: var(--sobre-metal);
+  background: var(--cortina);
+  color: var(--sobre-cortina);
 }
 
 img,
@@ -70,8 +86,14 @@ p,
 figure,
 dl,
 dd,
-address {
+address,
+ul {
   margin: 0;
+}
+
+ul[role='list'] {
+  padding: 0;
+  list-style: none;
 }
 
 address {
@@ -80,214 +102,56 @@ address {
 
 a {
   color: inherit;
-  text-underline-offset: 0.28em;
-  text-decoration-thickness: 1px;
+  touch-action: manipulation;
 }
 
 :focus-visible {
-  outline: 3px solid var(--sobre-terciopelo);
+  outline: 3px solid var(--foco);
   outline-offset: 3px;
-  border-radius: 6px;
-}
-
-.colgante :focus-visible,
-.tarjeta :focus-visible {
-  outline-color: var(--boton);
 }
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
-  padding: 0;
   margin: -1px;
+  padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }
 
 .saltar {
   position: absolute;
-  left: 1rem;
-  top: -4rem;
+  top: 0.5rem;
+  left: 0.5rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--etiqueta);
-  color: var(--tinta);
-  font-weight: 600;
-  border-radius: 6px;
+  background: var(--sobre-pared);
+  color: var(--pared);
+  font-weight: 700;
+  transform: translateY(-200%);
 }
 
 .saltar:focus {
-  top: 1rem;
+  transform: none;
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
 }
 
 .contenedor {
-  width: 100%;
-  max-width: 1200px;
+  width: min(100% - var(--gutter) * 2, var(--ancho));
   margin-inline: auto;
-  padding-inline: 1.25rem;
 }
 
-@media (min-width: 720px) {
-  .contenedor {
-    padding-inline: 2rem;
-  }
-}
-
-/* ---------- Botones ---------- */
-
-.boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.7rem 1.3rem;
-  border: 1.5px solid transparent;
-  border-radius: 10px;
-  font-family: var(--fuente-texto);
-  font-size: 0.975rem;
-  font-weight: 650;
-  line-height: 1.2;
-  text-decoration: none;
-  transition:
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.18s ease,
-    filter 0.18s ease;
-}
-
-.boton svg {
-  flex: none;
-}
-
-.boton:hover {
-  transform: translateY(-1px);
-}
-
-.boton:active {
-  transform: translateY(1px);
-  transition-duration: 0.06s;
-}
-
-/* Sobre el terciopelo: botón de metal, como la placa. */
-.boton--metal {
-  background: linear-gradient(180deg, var(--metal-claro), var(--metal) 55%, var(--metal-oscuro));
-  color: var(--sobre-metal);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 6px 16px -8px rgb(0 0 0 / 0.6);
-}
-
-.boton--metal:hover {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    0 10px 20px -8px rgb(0 0 0 / 0.65);
-}
-
-/* Botón secundario del encabezado: contorno sobre el terciopelo. */
-.boton--claro {
-  border-color: color-mix(in srgb, var(--sobre-terciopelo) 45%, transparent);
-  background: transparent;
-  color: var(--sobre-terciopelo);
-}
-
-.boton--claro:hover {
-  border-color: var(--sobre-terciopelo);
-}
-
-@media (max-width: 719px) {
-  .boton--claro {
-    width: 44px;
-    padding: 0;
-  }
-
-  .boton--claro svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .boton--claro span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  /* En celular la placa ya lleva el nombre: el encabezado muestra solo el emblema. */
-  .marca--con-logo .marca__nombre {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-}
-
-.boton--chico {
-  min-height: 44px;
-  padding: 0.45rem 0.95rem;
-  font-size: 0.9rem;
-}
-
-/* Dentro de una etiqueta o de la tarjeta: color de marca. */
-.boton--etiqueta {
-  background: var(--boton);
-  color: var(--sobre-boton);
-}
-
-.boton--etiqueta:hover {
-  filter: brightness(1.1);
-  box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--boton) 70%, transparent);
-}
-
-.boton--contorno {
-  background: transparent;
-  color: var(--precio);
-  border-color: color-mix(in srgb, var(--precio) 50%, transparent);
-}
-
-.boton--contorno:hover {
-  filter: none;
-  box-shadow: none;
-  border-color: var(--precio);
-}
-
-.enlace-suave,
-.enlace-flecha {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  font-weight: 600;
-  text-decoration: underline;
-}
-
-.enlace-suave svg,
-.enlace-flecha svg {
-  flex: none;
-}
-
-.enlace-flecha svg:last-child {
-  transition: transform 0.2s ease;
-}
-
-.enlace-flecha:hover svg:last-child {
-  transform: translateX(3px);
-}
-
-/* ---------- Aviso de ejemplo ---------- */
+/* ---------- Aviso del sitio de ejemplo ---------- */
 
 .aviso-ejemplo {
-  margin: 0;
-  padding: 0.5rem 1.25rem;
-  background: var(--etiqueta);
-  color: var(--tinta);
-  font-size: 0.8125rem;
+  padding: 0.5rem var(--gutter);
+  background: var(--sobre-pared);
+  color: var(--pared);
+  font-size: 0.85rem;
   line-height: 1.4;
   text-align: center;
   text-wrap: pretty;
@@ -307,931 +171,1421 @@ a {
   }
 }
 
-/* ---------- Encabezado ---------- */
+/* ---------- Encabezado: franja delgada ---------- */
 
 .encabezado {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--terciopelo-profundo);
-  /* El borde del vidrio: una línea de luz. */
-  box-shadow:
-    inset 0 -1px 0 color-mix(in srgb, var(--sobre-terciopelo) 22%, transparent),
-    0 8px 20px -14px rgb(0 0 0 / 0.7);
+  height: var(--alto-encabezado);
+  background: var(--pared);
+  border-bottom: 2px solid color-mix(in srgb, var(--sobre-pared) 22%, transparent);
 }
 
 .encabezado__fila {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  min-height: 3.75rem;
+  gap: 0.75rem;
+  height: 100%;
 }
 
 .marca {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 44px;
+  flex: 1 1 auto;
   min-width: 0;
-  margin-right: auto;
+  min-height: 2.75rem;
   text-decoration: none;
 }
 
 .marca__logo {
   flex: none;
   width: auto;
-  height: 2.25rem;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--etiqueta);
+  height: 2rem;
 }
 
 .marca__nombre {
-  font-family: var(--fuente-titulos);
-  font-weight: var(--peso-titulos);
-  font-size: 1.2rem;
-  letter-spacing: var(--tracking-titulos);
-  /* Alto de línea holgado: las tildes de las mayúsculas (Ó, Á) no se recortan. */
-  line-height: 1.35;
-  white-space: nowrap;
+  min-width: 0;
   overflow: hidden;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1;
   text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .navegacion {
   display: none;
 }
 
-@media (min-width: 860px) {
-  .navegacion {
-    display: flex;
-    gap: 1.75rem;
-    margin-right: 0.5rem;
-  }
-
-  .navegacion a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--sobre-terciopelo-suave);
-    font-size: 0.9375rem;
-    font-weight: 550;
-    white-space: nowrap;
-    text-decoration: none;
-    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;
-    transition:
-      background-size 0.25s ease,
-      color 0.2s ease;
-  }
-
-  .navegacion a:hover {
-    color: var(--sobre-terciopelo);
-    background-size: 100% 1px;
-  }
-}
-
-/* ---------- Placa (portada) ---------- */
-
-.placa-zona {
-  padding-block: 0.75rem;
-}
-
-.placa-zona__fila {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.placa {
-  justify-self: start;
-  max-width: 100%;
-  padding: 0.6rem 1.1rem 0.7rem;
-  border-radius: 6px;
-  background: linear-gradient(160deg, var(--metal-claro), var(--metal) 45%, var(--metal-oscuro));
-  color: var(--sobre-metal);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.4),
-    inset 0 -1px 0 rgb(0 0 0 / 0.25),
-    0 14px 28px -16px rgb(0 0 0 / 0.75);
-  animation: placa-llega 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.placa__nombre {
-  font-family: var(--fuente-titulos);
-  font-weight: var(--peso-titulos);
-  font-size: clamp(2.1rem, 10vw, 4.25rem);
-  line-height: 1.12;
-  letter-spacing: var(--tracking-titulos);
-  text-wrap: balance;
-  /* Grabado: luz abajo, sombra arriba. */
-  text-shadow:
-    0 1px 0 rgb(255 255 255 / 0.35),
-    0 -1px 0 rgb(0 0 0 / 0.12);
-}
-
-.placa__nombre--medio {
-  font-size: clamp(1.75rem, 7.4vw, 3.25rem);
-}
-
-.placa__nombre--largo {
-  font-size: clamp(1.45rem, 6vw, 2.5rem);
-}
-
-.placa-zona__texto {
-  display: grid;
-  gap: 0.5rem;
-  justify-items: start;
-}
-
-/* En celular la vitrina empieza justo debajo: el enlace a ella sobra y se reserva el espacio. */
-@media (max-width: 719px) {
-  .placa-zona__acciones .boton--metal {
-    display: none;
-  }
-}
-
-.placa-zona__frase {
-  max-width: 36ch;
-  color: var(--sobre-terciopelo);
-  font-size: clamp(1rem, 4vw, 1.25rem);
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.placa-zona__acciones {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
-}
-
-.enlace-suave {
-  color: var(--sobre-terciopelo);
-}
-
-.placa-zona__detalle {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.5rem;
-  min-height: 44px;
-  color: var(--sobre-terciopelo-suave);
-  font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.placa-zona__detalle svg {
-  flex: none;
-}
-
-.placa-zona__detalle-enlace {
-  text-decoration: underline;
-  text-underline-offset: 0.28em;
-}
-
-@keyframes placa-llega {
-  from {
-    opacity: 0.4;
-  }
-}
-
-@media (min-width: 900px) {
-  .placa-zona {
-    padding-block: 1.25rem 1rem;
-  }
-
-  .placa {
-    padding: 0.85rem 1.4rem 0.95rem;
-  }
-
-  .placa-zona__texto {
-    gap: 0.75rem;
-  }
-
-  /* Escritorio: la placa a la izquierda y el texto a su lado, sobre una misma línea de base. */
-  .placa-zona__fila {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: end;
-    gap: 2.5rem;
-  }
-
-  .placa {
-    max-width: 40rem;
-  }
-}
-
-/* ---------- La vitrina ---------- */
-
-.vitrina {
-  position: relative;
-  padding-block: 0.4rem 4rem;
-  overflow: hidden;
-}
-
-/* El destello del vidrio cruza el mostrador una sola vez al cargar. */
-.vitrina::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto auto -40%;
-  width: 40%;
-  height: 32rem;
-  background: linear-gradient(100deg, transparent, color-mix(in srgb, var(--sobre-terciopelo) 9%, transparent), transparent);
-  transform: skewX(-18deg);
-  pointer-events: none;
-  animation: destello 1.6s 0.2s cubic-bezier(0.45, 0, 0.2, 1) both;
-}
-
-@keyframes destello {
-  from {
-    left: -40%;
-  }
-
-  to {
-    left: 120%;
-  }
-}
-
-.vitrina__cabecera {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.6rem;
-}
-
-.vitrina__subtitulo {
-  grid-column: 1 / -1;
-  grid-row: 2;
-}
-
-.vitrina__titulo,
-.seccion__titulo {
-  font-family: var(--fuente-titulos);
-  font-weight: var(--peso-titulos);
-  font-size: clamp(1.75rem, 6.5vw, 2.75rem);
-  line-height: 1.15;
-  letter-spacing: var(--tracking-titulos);
-  text-wrap: balance;
-}
-
-.vitrina__subtitulo {
-  max-width: 52ch;
-  color: var(--sobre-terciopelo-suave);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-}
-
-.vitrina__categorias {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.5rem;
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.vitrina__categorias a {
+.navegacion a {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0 0.85rem;
-  border: 1px solid color-mix(in srgb, var(--sobre-terciopelo) 35%, transparent);
-  border-radius: 999px;
+  border-bottom: 3px solid transparent;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease;
 }
 
-.vitrina__categorias a:hover {
-  border-color: var(--sobre-terciopelo);
-  background: color-mix(in srgb, var(--sobre-terciopelo) 8%, transparent);
+.navegacion a[aria-current='location'] {
+  border-bottom-color: var(--boton);
 }
 
-.vitrina__cuenta {
-  color: var(--sobre-terciopelo-suave);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
+@media (min-width: 640px) {
+  .navegacion {
+    display: flex;
+    gap: 0.25rem;
+    height: 100%;
+  }
 
-/* El mostrador: un solo vidrio con su borde de luz alrededor de todas las bandejas. */
-.mostrador {
-  margin-inline: -0.5rem;
-  padding: 0.25rem 0.5rem 1.5rem;
-  border-radius: 18px;
-  border: 1px solid color-mix(in srgb, var(--sobre-terciopelo) 20%, transparent);
-  background: linear-gradient(170deg, color-mix(in srgb, var(--sobre-terciopelo) 6%, transparent), transparent 35%);
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 32%, transparent),
-    0 24px 40px -30px rgb(0 0 0 / 0.8);
-}
-
-@media (min-width: 720px) {
-  .mostrador {
-    margin-inline: 0;
-    padding: 1.25rem 1.25rem 2rem;
+  .navegacion a {
+    height: 100%;
+    border-top: 3px solid transparent;
   }
 }
 
-.bandeja + .bandeja {
-  margin-top: 3rem;
+.encabezado__whatsapp,
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.25rem;
+  background: var(--boton);
+  color: var(--sobre-boton);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 120ms var(--ease-out);
 }
 
-.bandeja__titulo {
-  margin-bottom: 0.5rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--sobre-terciopelo) 25%, transparent);
+.encabezado__whatsapp:active,
+.boton:active,
+.cortina__boton:active,
+.pedir:active {
+  transform: scale(0.97);
+}
+
+.boton {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .encabezado__whatsapp:hover,
+  .boton:hover,
+  .enlace-flecha:hover,
+  .placa__enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* ---------- Riel: el perfil de aluminio por el que corre la cortina ---------- */
+/* Una sola línea fija, pegada al borde izquierdo del contenedor (en el margen, sin tocar el contenido). En celular
+   el margen es de solo 1.25rem: el perfil cabe entero en él, con las fichas como remaches sobre el perfil. */
+
+.riel {
+  --perfil: 0.4375rem;
+  position: fixed;
+  inset-block: calc(var(--alto-encabezado) + 2.5rem) 0;
+  inset-inline-start: calc(max(var(--gutter), (100% - var(--ancho)) / 2) - var(--perfil) - 0.25rem);
+  z-index: 40;
+  width: var(--perfil);
+  background: var(--marco);
+  border-inline: 1px solid color-mix(in srgb, var(--sobre-pared) 45%, transparent);
+  pointer-events: none;
+}
+
+.riel__avance {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--boton);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.riel__ficha {
+  position: absolute;
+  inset-inline: -2px;
+  height: 0.9rem;
+  background: var(--marco);
+  border: 2px solid var(--sobre-pared);
+  transform: translateY(-50%);
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.riel__ficha[data-activa] {
+  background: var(--boton);
+  transform: translateY(-50%) scaleY(1.5);
+}
+
+.riel__nombre {
+  display: none;
+}
+
+/* Con margen ancho cada ficha lleva su nombre, en letras de vinil junto al perfil. */
+@media (min-width: 1400px) {
+  .riel__nombre {
+    position: absolute;
+    inset-inline-end: calc(100% + 0.5rem);
+    top: 50%;
+    display: block;
+    padding: 0.15rem 0.45rem;
+    transform: translateY(-50%);
+    color: var(--sobre-pared);
+    font-family: var(--fuente-titulos);
+    font-size: 0.85rem;
+    font-weight: var(--peso-titulos);
+    letter-spacing: var(--tracking-titulos);
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .riel__ficha[data-activa] .riel__nombre {
+    background: var(--boton);
+    color: var(--sobre-boton);
+    transform: translateY(-50%) scaleY(0.667);
+  }
+}
+
+/* ---------- Fachada: marquesina + escaparate ---------- */
+
+.fachada {
+  padding-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .fachada {
+    padding-top: 1.25rem;
+  }
+}
+
+/* La marquesina: el nombre pintado en la pared, a todo el ancho del escaparate y pegado a él. */
+.rotulo {
+  padding: 0.7rem 0.9rem 0.8rem;
+  background: var(--pared-sombra);
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .rotulo {
+    padding: 1rem 2rem 1.1rem;
+  }
+}
+
+.rotulo__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.6rem, 12vw, 4.4rem);
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 0.95;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--precio);
+}
+
+.rotulo__nombre--medio {
+  font-size: clamp(2.2rem, 9.5vw, 3.8rem);
+}
+
+.rotulo__nombre--largo {
+  font-size: clamp(1.9rem, 7.5vw, 3.4rem);
+}
+
+.rotulo__nombre--xl {
+  font-size: clamp(1.45rem, 5vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.rotulo__frase {
+  max-width: 38ch;
+  margin: 0.5rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .rotulo__frase {
+    max-width: 60ch;
+    font-size: 1.2rem;
+  }
+}
+
+/* ---------- Escaparate: el vidrio ahumado con marco de aluminio ---------- */
+
+.escaparate {
+  padding-bottom: var(--separacion);
+}
+
+.vidrio {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  /* Arriba queda el sitio de la caja y del travesaño de la cortina cuando está subida. */
+  padding: calc(var(--caja) + var(--liston) + 0.75rem) 0.75rem 1.25rem;
+  border: 0.6rem solid var(--marco);
+  border-bottom-width: 1.1rem; /* la base del escaparate */
+  background: var(--vidrio);
+  color: var(--vinil);
+  box-shadow: 0 0.9rem 1.1rem -0.7rem color-mix(in srgb, var(--sobre-pared) 55%, transparent);
+}
+
+@media (min-width: 900px) {
+  .vidrio {
+    padding: calc(var(--caja) + var(--liston) + 0.5rem) 2rem 2rem;
+    border-width: 0.8rem;
+    border-bottom-width: 1.5rem;
+  }
+}
+
+/* Reflejo diagonal: un solo pseudo-elemento detrás de los productos, que se desliza con el scroll. */
+.vidrio::before {
+  content: '';
+  position: absolute;
+  inset: -10% -30%;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    color-mix(in srgb, var(--vinil) 7%, transparent) 40% 49%,
+    transparent 49% 53%,
+    color-mix(in srgb, var(--vinil) 4%, transparent) 53% 56%,
+    transparent 56%
+  );
+  pointer-events: none;
+}
+
+.vidrio :focus-visible {
+  outline-color: var(--vinil);
+}
+
+/* La cabecera de la vitrina va bajo las piezas del frente, como encabezado de las repisas: la cortina nunca pasa por ella. */
+.vidrio__cabecera {
+  margin-top: 1.5rem;
+}
+
+.vidrio__titulo,
+.repisa__titulo {
   font-family: var(--fuente-titulos);
   font-weight: var(--peso-titulos);
-  font-size: 1.3rem;
-  line-height: 1.3;
   letter-spacing: var(--tracking-titulos);
-}
-
-.bandeja__huecos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.75rem 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 720px) {
-  .bandeja__huecos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem 1.25rem;
-  }
-}
-
-@media (min-width: 1100px) {
-  .bandeja__huecos {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-flow: row dense;
-  }
-}
-
-/* ---------- Hueco (un producto) ---------- */
-
-.hueco {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.hueco__foto {
-  position: relative;
-  border-radius: 12px;
-  background: var(--terciopelo-hueco);
-  /* Hundido en el terciopelo. */
-  box-shadow:
-    inset 0 3px 10px rgb(0 0 0 / 0.45),
-    0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 14%, transparent);
-  padding: 6px;
-}
-
-.hueco__ampliar {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 8px;
-}
-
-.hueco__ampliar img,
-.hueco__vacio {
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: 8px;
-}
-
-.hueco__ampliar img {
-  object-fit: cover;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hueco__ampliar:hover img {
-  transform: scale(1.03);
-}
-
-.hueco__lupa {
-  position: absolute;
-  right: 0.5rem;
-  bottom: 0.5rem;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--etiqueta) 88%, transparent);
-  color: var(--tinta);
-  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
-}
-
-.hueco__vacio {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 0.5rem;
-  color: var(--sobre-terciopelo-suave);
-  font-size: 0.875rem;
-}
-
-.hueco--agotado .hueco__ampliar img {
-  filter: grayscale(0.85);
-  opacity: 0.65;
-}
-
-.insignia {
-  position: absolute;
-  top: 0.9rem;
-  left: 0.9rem;
-  padding: 0.3rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.2;
-  white-space: nowrap;
-  box-shadow:
-    0 0 0 2px var(--etiqueta),
-    0 3px 8px rgb(0 0 0 / 0.3);
-}
-
-.insignia--nuevo {
-  background: var(--metal);
-  color: var(--sobre-metal);
-}
-
-.insignia--oferta {
-  background: var(--insignia-oferta);
-  color: var(--sobre-insignia-oferta);
-}
-
-.insignia--agotado {
-  background: var(--insignia-agotado);
-  color: var(--sobre-insignia-agotado);
-}
-
-/* La pieza destacada: un producto real, más grande. Celular: fila completa.
-   Tableta y escritorio: dos huecos de ancho; dos de alto solo si así la bandeja queda completa.
-   La foto llena su hueco (centrada), sin franjas vacías. */
-.hueco--destacado {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 720px) {
-  .hueco--destacado {
-    grid-column: span 2;
-  }
-
-  .hueco--destacado.hueco--alto {
-    grid-row: span 2;
-  }
-
-  .hueco--destacado .hueco__foto {
-    display: flex;
-    flex: 1;
-  }
-
-  .hueco--destacado .hueco__ampliar {
-    display: flex;
-    flex: 1;
-  }
-
-  .hueco--destacado .hueco__ampliar picture {
-    display: flex;
-    flex: 1;
-  }
-
-  .hueco--destacado .hueco__ampliar img {
-    flex: 1;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-    object-position: 50% 55%;
-  }
-
-  .hueco--destacado .colgante {
-    flex: none;
-  }
-
-  /* 2×1: misma altura que las fotos vecinas. */
-  .hueco--destacado:not(.hueco--alto) .hueco__ampliar img {
-    flex: none;
-    height: auto;
-    aspect-ratio: 2 / 1;
-  }
-}
-
-/* ---------- Etiqueta colgante ---------- */
-
-/* La etiqueta cuelga de un hilo, más angosta que el hueco, con las esquinas de arriba recortadas
-   y una leve inclinación de reposo; se endereza al pasar el cursor. */
-.colgante {
-  position: relative;
-  display: flex;
-  flex: 1;
-  align-self: center;
-  width: 86%;
-  margin-top: -0.6rem;
-  filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.45));
-  transform: rotate(-1deg);
-  transform-origin: 50% 0;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hueco:nth-child(even) .colgante {
-  transform: rotate(1.2deg);
-}
-
-/* La primera fila cuelga derecha: así sus botones quedan dentro de la primera pantalla. */
-.bandeja:first-child .hueco:nth-child(-n + 4) .colgante {
-  transform: none;
-}
-
-.hueco:hover .colgante,
-.colgante:focus-within {
-  transform: rotate(0deg);
-}
-
-.colgante__papel {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 1rem 0.75rem 0.7rem;
-  background: var(--etiqueta);
-  color: var(--tinta);
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
-}
-
-/* El ojal y el hilo, que sube hasta el borde del hueco. */
-.colgante::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  top: 0.4rem;
-  left: 50%;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin-left: -0.275rem;
-  border-radius: 999px;
-  border: 1.5px solid color-mix(in srgb, var(--tinta) 35%, transparent);
-  background: var(--terciopelo-hueco);
-}
-
-.colgante::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  bottom: calc(100% - 0.55rem);
-  left: 50%;
-  width: 1px;
-  height: 1.1rem;
-  background: color-mix(in srgb, var(--etiqueta) 75%, transparent);
-}
-
-.colgante__nombre {
-  min-height: calc(2 * 1.35em);
-  font-family: var(--fuente-texto);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.35;
+  line-height: 1;
+  text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.colgante__precio {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.1rem 0.5rem;
-  margin-top: 0.35rem;
+.vidrio__titulo {
+  font-size: clamp(2rem, 6.5vw, 3.6rem);
 }
 
-.precio {
-  color: var(--precio);
-  font-size: 1.125rem;
-  font-weight: 750;
-  font-variant-numeric: tabular-nums;
-}
-
-.precio--oferta {
-  color: var(--precio-oferta);
-}
-
-.precio--antes {
-  color: var(--tinta-suave);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.hueco--agotado .precio {
-  color: var(--tinta-suave);
-}
-
-.colgante__secundario {
-  color: var(--tinta-suave);
-  font-size: 0.8125rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.boton--etiqueta {
-  width: 100%;
-  min-height: 44px;
-  margin-top: auto;
-  padding: 0.55rem 0.75rem;
+.vidrio__subtitulo {
+  max-width: 62ch;
+  margin-top: 0.5rem;
   font-size: 0.9rem;
-}
-
-/* El botón va al pie de la etiqueta: en una misma fila todos quedan alineados. */
-.colgante .boton--etiqueta {
-  margin-top: auto;
-}
-
-.colgante__papel > :nth-last-child(2) {
-  margin-bottom: 0.55rem;
-}
-
-@media (max-width: 719px) {
-  .colgante {
-    width: 94%;
-  }
-
-  .colgante__papel {
-    padding-inline: 0.6rem;
-  }
-
-  .colgante__nombre {
-    font-size: 0.875rem;
-  }
-}
-
-@media (min-width: 720px) {
-  .colgante__nombre {
-    font-size: 1rem;
-  }
-
-  .precio {
-    font-size: 1.1875rem;
-  }
-}
-
-/* ---------- Secciones sobre el terciopelo ---------- */
-
-.seccion {
-  padding-block: 4rem;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 18%, transparent);
+  line-height: 1.4;
+  text-wrap: pretty;
 }
 
 @media (min-width: 900px) {
-  .seccion {
-    padding-block: 5.5rem;
+  .vidrio__cabecera {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .vidrio__titulo {
+    grid-row: span 2;
+  }
+
+  .vidrio__subtitulo {
+    margin-top: 0;
+    font-size: 1rem;
   }
 }
 
-/* ---------- Sobre nosotros ---------- */
+.vidrio__categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.vidrio__categorias a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 2px solid var(--vinil);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.vidrio__cuenta {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vidrio__categorias a:hover {
+    background: var(--vinil);
+    color: var(--vidrio);
+  }
+}
+
+/* ---------- La cortina (dentro del vidrio) ---------- */
+
+.caja {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  height: var(--caja);
+  background: var(--marco);
+  border-bottom: 3px solid var(--sobre-pared);
+}
+
+/* Láminas onduladas; abajo, colgado de ellas, el travesaño con el rótulo, el botón de WhatsApp y el cerrojo.
+   Por defecto está subida (sin animation-timeline o con movimiento reducido): las láminas quedan tras la caja y
+   el travesaño, bajo ella, siempre alcanzable. */
+.cortina {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--caja);
+  z-index: 3;
+  height: var(--laminas);
+  transform: translateY(-100%);
+}
+
+.cortina__laminas {
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--cortina-luz) 0 0.1rem,
+    var(--cortina) 0.1rem 0.5rem,
+    var(--cortina-sombra) 0.5rem 0.8rem
+  );
+}
+
+.cortina__liston {
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  min-height: var(--liston);
+  padding: 0.5rem 0.75rem;
+  background: var(--cortina);
+  color: var(--sobre-cortina);
+  border-block: 2px solid var(--sobre-cortina);
+  border-bottom-width: 3px;
+}
+
+/* El cerrojo: una chapa que cuelga del travesaño. */
+.cortina__liston::after {
+  content: '';
+  position: absolute;
+  inset: auto auto -0.55rem 50%;
+  width: 2.25rem;
+  height: 0.8rem;
+  border: 2px solid var(--cortina);
+  border-radius: 0.2rem;
+  background: var(--sobre-cortina);
+  transform: translateX(-50%);
+}
+
+.cortina__rotulo {
+  flex: 1 1 5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Sobre la cortina el botón va invertido: la cortina ya es el color de marca. */
+.cortina__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex: 0 1 12.5rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.25rem;
+  background: var(--sobre-cortina);
+  color: var(--cortina);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 120ms var(--ease-out);
+}
+
+/* Un rótulo de botón largo se parte en 2-3 líneas (nunca con elipsis): el travesaño crece y la fachada
+   reserva ese alto (.fachada--liston-2 / -3, según el largo del rótulo). */
+.cortina__boton span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@media (max-width: 899px) {
+  .fachada--liston-2 .cortina__liston,
+  .fachada--liston-3 .cortina__liston {
+    flex-wrap: wrap;
+  }
+
+  .fachada--liston-2 .cortina__boton,
+  .fachada--liston-3 .cortina__boton {
+    flex: 1 1 100%;
+  }
+
+  .fachada--liston-2 {
+    --liston: 6.6rem;
+  }
+
+  .fachada--liston-3 {
+    --liston: 7.8rem;
+  }
+}
+
+.cortina__boton svg {
+  flex: none;
+}
+
+.cortina :focus-visible {
+  outline-color: var(--sobre-cortina);
+}
+
+@media (min-width: 900px) {
+  .cortina__liston {
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-inline: 2rem;
+  }
+
+  .cortina__rotulo {
+    flex: 0 0 auto;
+    font-size: 2rem;
+  }
+
+  /* El botón no pasa del centro: ahí queda el centro de la puerta de vidrio. Si el rótulo es largo se parte en líneas. */
+  .cortina__boton {
+    flex: 0 1 auto;
+    max-width: calc(50% - 8.5rem);
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .fachada--liston-2 {
+    --liston: 5.25rem;
+  }
+
+  .fachada--liston-3 {
+    --liston: 6.5rem;
+  }
+}
+
+/* ---------- El frente: destacada, puerta y dos piezas más ---------- */
+
+.frente {
+  display: grid;
+  gap: 1rem;
+}
+
+.bahia {
+  display: block;
+}
+
+.bahia--derecha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.5rem;
+}
+
+.bahia__rotulo {
+  display: grid;
+  align-content: center;
+  padding: 1rem;
+  border: 2px dashed var(--vinil);
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.bahia__rotulo:only-child {
+  grid-column: 1 / -1;
+}
+
+/* La puerta existe solo en escritorio: la puerta de vidrio al centro del frente, con su jaladera y el horario
+   rotulado en vinil. El cartel de «Abierto ahora» cuelga siempre de la marquesina (.cartel--dintel), fuera del recorrido de la cortina. */
+.puerta {
+  display: none;
+}
+
+.puerta__rotulo {
+  display: none;
+}
+
+/* Cartel de «Abierto ahora», colgado de la marquesina. Sin JS dice «Horario»; con JS, «Abierto ahora · cierra a las 6». */
+.cartel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: max-content;
+  max-width: 100%;
+  min-height: 2.75rem;
+  margin: 0.7rem auto 0;
+  padding: 0.5rem 0.7rem;
+  border: 2px solid var(--vinil);
+  background: var(--cartel);
+  color: var(--sobre-cartel);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 120ms var(--ease-out);
+}
+
+.cartel svg {
+  flex: none;
+}
+
+.cartel:active {
+  transform: scale(0.97);
+}
+
+/* Sobre la pared-sombra de la marquesina el anillo del sistema (--foco), no el vinil. */
+.cartel:focus-visible {
+  outline-color: var(--foco);
+}
+
+@media (min-width: 960px) {
+  .frente {
+    grid-template-columns: minmax(0, 2fr) 11rem minmax(0, 2fr);
+    gap: 1rem;
+  }
+
+  .bahia {
+    padding: 0.6rem;
+    border: 0.4rem solid var(--marco);
+  }
+
+  .bahia--derecha {
+    gap: 0 0.75rem;
+  }
+
+  .puerta {
+    position: relative;
+    display: block;
+    min-height: 15rem;
+    border: 0.4rem solid var(--marco);
+    background: color-mix(in srgb, var(--vinil) 5%, var(--vidrio));
+  }
+
+  /* La jaladera. */
+  .puerta::after {
+    content: '';
+    position: absolute;
+    inset: 38% 0.7rem auto auto;
+    width: 0.35rem;
+    height: 3.5rem;
+    background: var(--vinil);
+  }
+
+  .puerta__rotulo {
+    position: absolute;
+    inset: auto 0.5rem 1rem 0.5rem;
+    display: grid;
+    gap: 0.25rem;
+    text-align: center;
+  }
+
+  .puerta__titulo {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    font-weight: var(--peso-titulos);
+    letter-spacing: var(--tracking-titulos);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .puerta__linea {
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+
+  .puerta__linea span {
+    display: block;
+    font-weight: 700;
+  }
+}
+
+/* ---------- Repisas: el resto de las piezas ---------- */
+
+.repisa {
+  margin-top: 2rem;
+}
+
+.repisa__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.repisa__titulo::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: color-mix(in srgb, var(--vinil) 40%, transparent);
+}
+
+/* Última fila siempre centrada: flex-wrap con base fija. */
+.repisa__piezas {
+  --cols: 2;
+  --hueco: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem var(--hueco);
+}
+
+.repisa__piezas > .producto {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--hueco)) / var(--cols));
+}
+
+@media (min-width: 960px) {
+  .repisa__piezas {
+    --cols: 4;
+    --hueco: 0.75rem;
+  }
+}
+
+/* Cada producto: foto sobre su repisa y nombre y precio en vinil. Al presionar o con el foco del teclado en
+   «Lo quiero», el producto se llena del color de marca (la cortina). */
+.producto {
+  --texto-producto: var(--vinil);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.4rem;
+  color: var(--texto-producto);
+  transition: color 140ms var(--ease-out);
+}
+
+.producto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--cortina);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 140ms var(--ease-out);
+}
+
+.producto:has(.pedir:active),
+.producto:has(.pedir:focus-visible) {
+  --texto-producto: var(--sobre-cortina);
+  transition-duration: 200ms;
+}
+
+.producto:has(.pedir:active)::before,
+.producto:has(.pedir:focus-visible)::before {
+  transform: scaleY(1);
+  transition-duration: 200ms;
+}
+
+.producto__foto {
+  position: relative;
+}
+
+.producto__foto::after {
+  content: '';
+  display: block;
+  height: 0.45rem;
+  margin-inline: -0.3rem;
+  background: var(--marco);
+  border-top: 2px solid color-mix(in srgb, var(--vinil) 45%, var(--marco));
+}
+
+.producto__ampliar {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.producto__ampliar picture,
+.producto__ampliar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.producto__lupa {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--vidrio);
+  color: var(--vinil);
+}
+
+.producto__vacio {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  aspect-ratio: 1;
+  border: 2px dashed var(--vinil);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.producto--agotado .producto__ampliar img {
+  filter: grayscale(0.85);
+  opacity: 0.7;
+}
+
+/* Calcomanías de vinil: planas, con borde recortado. */
+.calcomania {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border: 2px solid var(--vinil);
+  background: var(--cortina);
+  color: var(--sobre-cortina);
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1.2;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.calcomania--nuevo {
+  background: var(--cartel);
+  color: var(--sobre-cartel);
+}
+
+.calcomania--agotado {
+  border-color: var(--vidrio);
+  background: var(--vinil);
+  color: var(--vidrio);
+}
+
+.producto__datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.55rem;
+  min-width: 0;
+}
+
+.producto__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.producto__precios {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+}
+
+.precio {
+  font-family: var(--fuente-titulos);
+  font-size: 1.55rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La oferta: precio tachado en el color de la marca (nunca rojo). */
+.precio--antes {
+  padding: 0 0.35rem;
+  background: var(--cortina);
+  color: var(--sobre-cortina);
+  font-size: 1.05rem;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.producto:has(.pedir:active) .precio--antes,
+.producto:has(.pedir:focus-visible) .precio--antes {
+  background: var(--sobre-cortina);
+  color: var(--cortina);
+}
+
+.producto__secundario {
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.pedir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding: 0 0.75rem;
+  border: 2px solid var(--vinil);
+  border-radius: 0.2rem;
+  background: var(--vinil);
+  color: var(--vidrio);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 120ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out);
+}
+
+.pedir svg {
+  flex: none;
+}
+
+.producto__secundario + .pedir,
+.producto__precios + .pedir {
+  margin-top: 0.5rem;
+}
+
+.pedir--contorno {
+  background: transparent;
+  color: var(--vinil);
+}
+
+.producto:has(.pedir:active) .pedir,
+.producto:has(.pedir:focus-visible) .pedir {
+  border-color: var(--sobre-cortina);
+  background: var(--sobre-cortina);
+  color: var(--cortina);
+}
+
+.producto :focus-visible {
+  outline-color: var(--vinil);
+}
+
+.producto:has(.pedir:focus-visible) :focus-visible {
+  outline-color: var(--sobre-cortina);
+}
+
+/* La pieza destacada: en vertical, con una foto apaisada que la cortina tapa en parte al abrir la tienda. */
+.producto--destacado .producto__ampliar {
+  aspect-ratio: 16 / 9;
+}
+
+.producto--destacado .producto__datos {
+  padding-top: 0.6rem;
+}
+
+.producto--destacado .producto__nombre {
+  font-size: 1.2rem;
+}
+
+.producto--destacado .precio {
+  font-size: 1.7rem;
+}
+
+@media (min-width: 960px) {
+  .producto__nombre {
+    font-size: 1.25rem;
+  }
+
+  .producto--destacado .producto__datos {
+    padding-top: 0.7rem;
+  }
+
+  .producto--destacado .producto__nombre {
+    font-size: 1.45rem;
+  }
+
+  .producto--destacado .precio {
+    font-size: 2rem;
+  }
+}
+
+/* ---------- Nosotros: el letrero pintado en la pared lateral ---------- */
+
+.nosotros {
+  padding-block: 0 var(--separacion);
+}
 
 .nosotros__rejilla {
   display: grid;
   gap: 2rem;
-  align-items: center;
-}
-
-.nosotros__texto {
-  display: grid;
-  gap: 1rem;
-  max-width: 38rem;
-}
-
-.nosotros__texto p {
-  font-size: 1.0625rem;
-  text-wrap: pretty;
-}
-
-.nosotros__destacados {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nosotros__destacados li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  font-weight: 600;
-}
-
-.nosotros__destacados svg {
-  flex: none;
-  margin-top: 0.3rem;
-  color: var(--metal);
-}
-
-.nosotros__imagen {
-  padding: 6px;
-  border-radius: 12px;
-  background: var(--terciopelo-hueco);
-  box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.45);
-}
-
-.nosotros__imagen img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 8px;
 }
 
 @media (min-width: 900px) {
   .nosotros__rejilla {
-    grid-template-columns: 1fr 0.85fr;
-    gap: 4rem;
-  }
-
-  .nosotros__imagen img {
-    aspect-ratio: 4 / 5;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 3.5rem;
   }
 
   .nosotros--sin-imagen .nosotros__rejilla {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 52rem);
   }
 }
 
-/* ---------- Contacto: la tarjeta de presentación ---------- */
-
-.contacto .seccion__titulo {
-  margin-bottom: 1.5rem;
+.letrero {
+  position: relative;
+  padding: 1.75rem 1.4rem;
+  border: 0.3rem solid var(--precio);
 }
 
-.tarjeta {
-  display: grid;
-  gap: 2rem;
-  padding: 1.5rem 1.25rem;
-  border-radius: 10px;
-  background: var(--etiqueta);
-  color: var(--tinta);
-  box-shadow: 0 22px 40px -22px rgb(0 0 0 / 0.8);
-}
-
-@media (min-width: 720px) {
-  .tarjeta {
-    padding: 2.25rem 2.5rem;
-  }
+.letrero::before {
+  content: '';
+  position: absolute;
+  inset: 0.35rem;
+  border: 2px solid var(--precio);
+  pointer-events: none;
 }
 
 @media (min-width: 900px) {
-  .tarjeta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 3.5rem;
+  .letrero {
+    padding: 3rem 3rem 3.25rem;
+  }
+}
+
+.letrero__titulo {
+  margin-bottom: 1rem;
+  color: var(--precio);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 6.5vw, 3.6rem);
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.letrero__texto {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Los destacados de «Nosotros»: letras de vinil pegadas al letrero, no botones. */
+.letrero__chicos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.letrero__chicos li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--precio);
+  font-family: var(--fuente-titulos);
+  font-size: 1.05rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.letrero__chicos svg {
+  flex: none;
+}
+
+.nosotros__ventana {
+  border: 0.6rem solid var(--marco);
+  background: var(--vidrio);
+  box-shadow: 0 0.9rem 1.1rem -0.7rem color-mix(in srgb, var(--sobre-pared) 55%, transparent);
+}
+
+.nosotros__ventana img {
+  width: 100%;
+}
+
+/* ---------- Contacto: placa de dirección y letrero de horario ---------- */
+
+.contacto {
+  padding-block: 0 var(--separacion);
+}
+
+.contacto__titulo {
+  margin-bottom: 1.25rem;
+  color: var(--precio);
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2rem, 6.5vw, 3.6rem);
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.contacto__rejilla {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 900px) {
+  .contacto__rejilla {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
   }
 
-  .tarjeta__lugar {
+  .pedidos {
     grid-column: 1 / -1;
   }
 }
 
-.tarjeta .enlace-flecha {
-  color: var(--precio);
+.placa {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.75rem;
+  outline: 0.15rem solid var(--sobre-cortina);
+  outline-offset: -0.6rem;
+  background: var(--cortina);
+  color: var(--sobre-cortina);
 }
 
-.tarjeta__lugar {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--tinta) 15%, transparent);
-}
-
-.tarjeta__direccion {
-  max-width: 26ch;
+.placa__direccion {
   font-family: var(--fuente-titulos);
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
   font-weight: var(--peso-titulos);
-  font-size: clamp(1.5rem, 5.5vw, 2.5rem);
-  line-height: 1.2;
   letter-spacing: var(--tracking-titulos);
+  line-height: 1.1;
+  text-transform: uppercase;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
-.tarjeta__direccion--larga {
-  max-width: 40ch;
-  font-size: clamp(1.2rem, 4.2vw, 1.75rem);
+.placa__direccion--larga {
+  font-family: var(--fuente-texto);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.35;
+  text-transform: none;
 }
 
-.tarjeta__bloque p {
-  text-wrap: pretty;
+.placa__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-start;
+  min-height: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
 }
 
-.tarjeta__bloque {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: 0.75rem;
+.placa :focus-visible {
+  outline-color: var(--sobre-cortina);
 }
 
-.tarjeta__subtitulo {
+.horario-puerta {
+  padding: 1.5rem;
+  background: var(--cartel);
+  color: var(--sobre-cartel);
+}
+
+.horario-puerta__titulo,
+.pedidos__titulo {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.5rem;
+  font-weight: var(--peso-titulos);
+  letter-spacing: var(--tracking-titulos);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.horario-puerta__lista {
+  margin-top: 0.75rem;
+}
+
+.horario-puerta__lista > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px dashed currentColor;
   font-size: 1rem;
+  line-height: 1.35;
+}
+
+.horario-puerta__lista dt {
   font-weight: 700;
 }
 
-.tarjeta__subtitulo svg {
-  flex: none;
-  color: var(--precio);
+.horario-puerta__lista dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
-.tarjeta__acciones {
+.pedidos {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+}
+
+.pedidos__acciones {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.25rem;
+  gap: 0.5rem 1.5rem;
 }
 
-.tarjeta__acciones .boton--etiqueta {
-  width: auto;
-  margin-top: 0;
-}
-
-.horario {
-  display: grid;
-  gap: 0.4rem;
-  width: 100%;
-  max-width: 26rem;
-}
-
-.horario div {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 1rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px dashed color-mix(in srgb, var(--tinta) 22%, transparent);
-}
-
-.horario dt {
-  font-weight: 650;
-}
-
-.horario dd {
-  color: var(--tinta-suave);
-  font-variant-numeric: tabular-nums;
+.enlace-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 700;
 }
 
 .redes {
   display: flex;
   gap: 0.5rem;
-  margin: 0.25rem 0 0;
-  padding: 0;
-  list-style: none;
 }
 
 .redes a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid color-mix(in srgb, var(--tinta) 22%, transparent);
-  border-radius: 999px;
-  color: var(--tinta);
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--sobre-pared);
 }
 
-.redes a:hover {
-  color: var(--precio);
-  border-color: var(--precio);
-}
-
-/* ---------- Pie ---------- */
+/* ---------- Pie: la acera ---------- */
 
 .pie {
-  padding-block: 2.5rem;
-  background: var(--terciopelo-profundo);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 18%, transparent);
+  padding: 2.25rem 0 calc(2.25rem + env(safe-area-inset-bottom, 0px));
+  border-top: 0.6rem solid color-mix(in srgb, var(--sobre-acera) 35%, var(--acera));
+  background-color: var(--acera);
+  /* Juntas de dilatación del concreto. */
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(7rem - 2px),
+    color-mix(in srgb, var(--sobre-acera) 22%, transparent) calc(7rem - 2px) 7rem
+  );
+  color: var(--sobre-acera);
 }
 
+/* El texto va sobre una losa sin juntas; las juntas quedan en el resto de la acera. */
 .pie__fila {
   display: grid;
-  justify-items: center;
-  gap: 0.4rem;
-  text-align: center;
+  gap: 0.35rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--acera);
+  border: 2px solid color-mix(in srgb, var(--sobre-acera) 35%, var(--acera));
 }
 
 .pie__nombre {
   font-family: var(--fuente-titulos);
-  font-weight: var(--peso-titulos);
   font-size: 1.5rem;
+  font-weight: var(--peso-titulos);
   letter-spacing: var(--tracking-titulos);
-  line-height: 1.3;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .pie__legal {
-  color: var(--sobre-terciopelo-suave);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- Movimiento: solo transform, ligado al scroll ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* La cortina sube con el scroll: de 45 % subida a subida del todo en 28 svh de recorrido, antes de que su
+       borde llegue al encabezado. */
+    .cortina {
+      animation: subir-cortina linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 28svh;
+      will-change: transform;
+    }
+
+    /* El reflejo del vidrio se desliza apenas mientras el escaparate cruza la pantalla. */
+    .vidrio::before {
+      animation: barrer-reflejo linear both;
+      animation-timeline: view(block);
+      animation-range: cover;
+    }
+
+    /* El riel de la cortina crece por el borde mientras bajas por la página. */
+    .riel__avance {
+      animation: avanzar-riel linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes subir-cortina {
+  from {
+    transform: translateY(-45%);
+  }
+
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes barrer-reflejo {
+  from {
+    transform: translateX(-5%);
+  }
+
+  to {
+    transform: translateX(5%);
+  }
+}
+
+@keyframes avanzar-riel {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .producto::before,
+  .producto,
+  .pedir,
+  .cartel,
+  .cortina__boton,
+  .boton,
+  .encabezado__whatsapp,
+  .riel__ficha,
+  .producto:has(.pedir:active),
+  .producto:has(.pedir:focus-visible),
+  .producto:has(.pedir:active)::before,
+  .producto:has(.pedir:focus-visible)::before {
+    transition-duration: 0.01ms;
+  }
+}
+
+.cartel [data-cartel-texto] {
+  text-wrap: balance;
+}
+
+/* El frente y las repisas son un solo vidrio: el marco continúa sin costura entre los dos. */
+.escaparate--frente {
+  padding-bottom: 0;
+}
+
+.vidrio--frente {
+  border-bottom: 0;
+  box-shadow: none;
+  padding-bottom: 1rem;
+}
+
+.escaparate--repisas {
+  padding-bottom: var(--separacion);
+}
+
+.vidrio--repisas {
+  padding-top: 0.5rem;
+  border-top: 0;
+}
+
+.vidrio--repisas > .repisa:first-child {
+  margin-top: 0;
+}
+
+/* Sin repisas (pocas piezas): el frente cierra el marco por sí solo. */
+.vidrio--frente.vidrio--sola {
+  border-bottom: 1.1rem solid var(--marco);
+  padding-bottom: 1.25rem;
+  box-shadow: 0 0.9rem 1.1rem -0.7rem color-mix(in srgb, var(--sobre-pared) 55%, transparent);
+}
+
+.escaparate--sola {
+  padding-bottom: var(--separacion);
+}
+
+@media (min-width: 900px) {
+  .vidrio--frente.vidrio--sola {
+    border-bottom-width: 1.5rem;
+  }
+}
+
+/* Foco bajo la cortina (WCAG 2.4.11): si una pieza del frente recibe foco con el teclado, la cortina sube.
+   No se dispara con el botón de la propia cortina, que está fuera de .frente. */
+.fachada:has(.frente :focus-visible) .cortina {
+  animation: none;
+  transform: translateY(-100%);
 }

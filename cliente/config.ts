@@ -33,7 +33,7 @@ export default definirConfig({
   marca: {
     color: '#6E2C3A', // vino
     acento: '#C9A35B', // dorado
-    fondo: 'oscuro', // terciopelo: 'oscuro' (profundo) o 'claro' (gamuza clara)
+    fondo: 'oscuro', // vidrio del escaparate: 'oscuro' (ahumado) o 'claro' (cristal claro); la pared siempre es clara
     fuentes: 'elegante', // 'elegante' | 'calida' | 'moderna'
   },
 
@@ -81,6 +81,15 @@ export default definirConfig({
       { dias: 'Lunes a viernes', horas: '9:00 a. m. – 6:00 p. m.' },
       { dias: 'Sábado', horas: '9:00 a. m. – 2:00 p. m.' },
       { dias: 'Domingo', horas: 'Cerrado' },
+    ],
+    // Lo mismo que `horario`, para el cartel «Abierto ahora». dia: 0 = domingo … 6 = sábado.
+    horarioSemanal: [
+      { dia: 1, abre: '09:00', cierra: '18:00' },
+      { dia: 2, abre: '09:00', cierra: '18:00' },
+      { dia: 3, abre: '09:00', cierra: '18:00' },
+      { dia: 4, abre: '09:00', cierra: '18:00' },
+      { dia: 5, abre: '09:00', cierra: '18:00' },
+      { dia: 6, abre: '09:00', cierra: '14:00' },
     ],
     redes: {
       instagram: 'https://instagram.com/',

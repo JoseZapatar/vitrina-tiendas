@@ -14,6 +14,7 @@ export const configExtrema: ConfigCliente = {
   negocio: {
     ...ejemplo.negocio,
     nombre: 'Óptica y Joyería Santa María de los Ángeles',
+    rotulo: 'ÓPTICA Y JOYERÍA SANTA MARÍA DE LOS ÁNGELES · EXAMEN DE LA VISTA GRATIS',
     frase:
       'Lentes graduados, lentes de sol, relojes y joyería fina en oro de 18 quilates y plata 925, con examen de la vista gratis y garantía por escrito.',
     detalle: 'Km 12½ Carretera a Masaya, frente a la gasolinera Puma · Desde 1998',
@@ -52,6 +53,15 @@ export const configExtrema: ConfigCliente = {
       { dias: 'Sábados, domingos y días feriados nacionales', horas: '9:00 a. m. – 1:00 p. m.' },
       { dias: 'Semana Santa', horas: 'Cerrado' },
     ],
+    // Cruza la medianoche el viernes y sábado (cierra 02:00); el lunes es partido.
+    horarioSemanal: [
+      { dia: 1, abre: '08:00', cierra: '12:00' },
+      { dia: 1, abre: '14:00', cierra: '18:30' },
+      { dia: 2, abre: '08:00', cierra: '18:30' },
+      { dia: 5, abre: '18:00', cierra: '02:00' },
+      { dia: 6, abre: '18:00', cierra: '02:00' },
+    ],
+    zonaHoraria: 'America/Managua',
     redes: { tiktok: 'https://tiktok.com/' },
   },
 };

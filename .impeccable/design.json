@@ -1,672 +1,677 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-04T21:32:32.753Z",
+  "generatedAt": "2026-12-05T12:00:00.000Z",
   "title": "Design System: Vitrina",
   "extensions": {
     "derivation": {
       "source": "src/plantilla/color.ts (crearPaleta) → src/pages/tema.css.ts → /tema.css",
+      "instancia": "Casa Lucero",
       "inputs": {
         "marca": "#6E2C3A",
         "acento": "#C9A35B",
         "fondo": "oscuro",
         "fuentes": "elegante"
       },
-      "chroma": "c = min(croma OKLCH de la marca, 0.11); H = tono OKLCH de la marca",
-      "ajustar": "mueve L en pasos de 0.01 (hacia abajo sobre fondo claro, hacia arriba sobre oscuro) conservando tono y reduciendo croma fuera de sRGB, hasta cumplir el mínimo contra todos los fondos dados",
-      "note": "Los hex del frontmatter son los del cliente de ejemplo; lo normativo son los nombres de token y estas fórmulas."
+      "modoClaro": {
+        "vidrio": "#f1edee",
+        "vinil": "#1a1415"
+      },
+      "note": "Los hex de la frontmatter son la instancia de Casa Lucero. Lo normativo es la derivación de cada token; ningún hex de cliente vive en CSS.",
+      "colorScheme": "color-scheme: light en :root; .vidrio { color-scheme: dark } solo cuando marca.fondo es oscuro (desde src/pages/tema.css.ts)."
     },
     "colorMeta": {
-      "terciopelo": {
+      "pared": {
+        "role": "neutral",
+        "displayName": "Pared repellada",
+        "canonical": "#f9e1e4",
+        "derivacion": "oklch(0.93, 0.28·Cm, Hm) — Cm = min(croma de marca, 0.11)",
+        "tonalRamp": [
+          "#10090a",
+          "#322124",
+          "#523f42",
+          "#746063",
+          "#988386",
+          "#bea7aa",
+          "#e2cacd",
+          "#f7ebec"
+        ]
+      },
+      "pared-sombra": {
+        "role": "neutral",
+        "displayName": "Sombra de la pared",
+        "canonical": "#e9cccf",
+        "derivacion": "oklch(0.87, 0.35·Cm, Hm)",
+        "tonalRamp": [
+          "#110809",
+          "#352022",
+          "#553e41",
+          "#785f61",
+          "#9c8184",
+          "#c2a6a9",
+          "#e6c9cc",
+          "#f9eaec"
+        ]
+      },
+      "sobre-pared": {
+        "role": "neutral",
+        "displayName": "Tinta sobre pared",
+        "canonical": "#291317",
+        "derivacion": "oklch(0.22, 0.4·Cm, Hm) ajustado a 7:1 sobre pared y pared-sombra",
+        "tonalRamp": [
+          "#12080a",
+          "#361f23",
+          "#573d41",
+          "#795e62",
+          "#9e8084",
+          "#c4a5a9",
+          "#e8c8cc",
+          "#faeaec"
+        ]
+      },
+      "cortina": {
         "role": "primary",
-        "displayName": "Terciopelo de marca",
-        "canonical": "oklch(29.0% 0.081 8.8)",
-        "derivation": "oklch(0.29, 0.85c, H) / claro oklch(0.90, 0.3c, H)",
+        "displayName": "Lámina pintada",
+        "canonical": "#6e2c3a",
+        "derivacion": "marca.color sin ajustar",
         "tonalRamp": [
-          "oklch(15% 0.034 8.8)",
-          "oklch(26% 0.047 8.8)",
-          "oklch(37% 0.060 8.8)",
-          "oklch(48% 0.073 8.8)",
-          "oklch(60% 0.075 8.8)",
-          "oklch(72% 0.061 8.8)",
-          "oklch(84% 0.047 8.8)",
-          "oklch(95% 0.034 8.8)"
+          "#1b0307",
+          "#49091c",
+          "#6e2c3a",
+          "#934d5a",
+          "#ba707d",
+          "#e295a1",
+          "#febdc6",
+          "#ffe8eb"
         ]
       },
-      "terciopelo-brillo": {
+      "cortina-luz": {
         "role": "primary",
-        "displayName": "Terciopelo con luz",
-        "canonical": "oklch(35.9% 0.085 9.5)",
-        "derivation": "oklch(0.36, 0.9c, H) / claro oklch(0.95, 0.22c, H)",
+        "displayName": "Luz de la lámina",
+        "canonical": "#7d404b",
+        "derivacion": "marca +0.06 L (croma ×0.9), acercada hasta 4.5:1 con sobre-cortina",
         "tonalRamp": [
-          "oklch(15% 0.036 9.5)",
-          "oklch(26% 0.049 9.5)",
-          "oklch(37% 0.063 9.5)",
-          "oklch(48% 0.076 9.5)",
-          "oklch(60% 0.079 9.5)",
-          "oklch(72% 0.064 9.5)",
-          "oklch(84% 0.049 9.5)",
-          "oklch(95% 0.036 9.5)"
+          "#190407",
+          "#460f1d",
+          "#6a2f3b",
+          "#8f515b",
+          "#b6737e",
+          "#de98a2",
+          "#febdc6",
+          "#ffe8eb"
         ]
       },
-      "terciopelo-hueco": {
+      "cortina-sombra": {
         "role": "primary",
-        "displayName": "Fondo de hueco",
-        "canonical": "oklch(23.0% 0.075 9.5)",
-        "derivation": "oklch(0.23, 0.8c, H) / claro oklch(0.85, 0.34c, H)",
+        "displayName": "Sombra de la lámina",
+        "canonical": "#561626",
+        "derivacion": "marca −0.08 L, acercada hasta 4.5:1 con sobre-cortina",
         "tonalRamp": [
-          "oklch(15% 0.031 9.5)",
-          "oklch(26% 0.044 9.5)",
-          "oklch(37% 0.056 9.5)",
-          "oklch(48% 0.068 9.5)",
-          "oklch(60% 0.070 9.5)",
-          "oklch(72% 0.057 9.5)",
-          "oklch(84% 0.044 9.5)",
-          "oklch(95% 0.031 9.5)"
+          "#1b0307",
+          "#49091c",
+          "#6e2c3a",
+          "#934d5a",
+          "#ba707c",
+          "#e295a1",
+          "#febdc6",
+          "#ffe8eb"
         ]
       },
-      "terciopelo-profundo": {
-        "role": "primary",
-        "displayName": "Terciopelo a la sombra",
-        "canonical": "oklch(20.0% 0.066 10.0)",
-        "derivation": "oklch(0.20, 0.7c, H) / claro oklch(0.82, 0.36c, H)",
-        "tonalRamp": [
-          "oklch(15% 0.028 10.0)",
-          "oklch(26% 0.038 10.0)",
-          "oklch(37% 0.049 10.0)",
-          "oklch(48% 0.059 10.0)",
-          "oklch(60% 0.061 10.0)",
-          "oklch(72% 0.050 10.0)",
-          "oklch(84% 0.038 10.0)",
-          "oklch(95% 0.028 10.0)"
-        ]
-      },
-      "sobre-terciopelo": {
+      "sobre-cortina": {
         "role": "neutral",
-        "displayName": "Luz sobre terciopelo",
-        "canonical": "oklch(97.0% 0.012 11.0)",
-        "derivation": "ajustar(oklch(0.97, 0.12c, H), terciopelos, 7)",
+        "displayName": "Texto sobre la cortina",
+        "canonical": "#fff6f7",
+        "derivacion": "primer candidato con 4.5:1 sobre cortina (casi negro o casi blanco del tono)",
         "tonalRamp": [
-          "oklch(15% 0.005 11.0)",
-          "oklch(26% 0.007 11.0)",
-          "oklch(37% 0.009 11.0)",
-          "oklch(48% 0.011 11.0)",
-          "oklch(60% 0.011 11.0)",
-          "oklch(72% 0.009 11.0)",
-          "oklch(84% 0.007 11.0)",
-          "oklch(95% 0.005 11.0)"
+          "#0d0a0b",
+          "#2b2525",
+          "#4a4344",
+          "#6b6465",
+          "#8f8788",
+          "#b4abac",
+          "#d7cecf",
+          "#f2edee"
         ]
       },
-      "sobre-terciopelo-suave": {
+      "vidrio": {
         "role": "neutral",
-        "displayName": "Luz tenue",
-        "canonical": "oklch(84.1% 0.023 10.7)",
-        "derivation": "ajustar(oklch(0.84, 0.25c, H), terciopelos, 4.5)",
+        "displayName": "Vidrio",
+        "canonical": "#201819",
+        "derivacion": "oscuro: oklch(0.22, 0.12·Cm, Hm); claro: oklch(0.95, 0.05·Cm, Hm)",
         "tonalRamp": [
-          "oklch(15% 0.009 10.7)",
-          "oklch(26% 0.013 10.7)",
-          "oklch(37% 0.017 10.7)",
-          "oklch(48% 0.020 10.7)",
-          "oklch(60% 0.021 10.7)",
-          "oklch(72% 0.017 10.7)",
-          "oklch(84% 0.013 10.7)",
-          "oklch(95% 0.009 10.7)"
+          "#0e0a0a",
+          "#2c2425",
+          "#4c4243",
+          "#6d6364",
+          "#918687",
+          "#b6abac",
+          "#d9cecf",
+          "#f3eded"
         ]
       },
-      "metal": {
+      "vinil": {
+        "role": "neutral",
+        "displayName": "Vinil",
+        "canonical": "#f9f4f4",
+        "derivacion": "oscuro: oklch(0.97, 0.06·Cm, Hm); claro: oklch(0.2, 0.1·Cm, Hm); 4.5:1 contra vidrio y su reflejo",
+        "tonalRamp": [
+          "#0c0b0b",
+          "#292525",
+          "#484444",
+          "#696565",
+          "#8c8888",
+          "#b1adad",
+          "#d4d0d0",
+          "#f0eeee"
+        ]
+      },
+      "marco": {
+        "role": "neutral",
+        "displayName": "Aluminio",
+        "canonical": "#887d7e",
+        "derivacion": "oklch(0.6, 0.15·Cm, Hm) ajustado a 3:1 sobre pared",
+        "tonalRamp": [
+          "#0e0a0a",
+          "#2d2425",
+          "#4c4243",
+          "#6e6364",
+          "#918687",
+          "#b6abac",
+          "#dacecf",
+          "#f3eded"
+        ]
+      },
+      "acera": {
+        "role": "neutral",
+        "displayName": "Concreto",
+        "canonical": "#c5bbbc",
+        "derivacion": "oklch(0.8, 0.12·Cm, Hm)",
+        "tonalRamp": [
+          "#0d0a0b",
+          "#2c2425",
+          "#4b4343",
+          "#6c6364",
+          "#908687",
+          "#b5abac",
+          "#d8cecf",
+          "#f2eded"
+        ]
+      },
+      "sobre-acera": {
+        "role": "neutral",
+        "displayName": "Tinta de acera",
+        "canonical": "#2e1c1f",
+        "derivacion": "oklch(0.25, 0.3·Cm, Hm) ajustado a 7:1 sobre acera",
+        "tonalRamp": [
+          "#11090a",
+          "#332124",
+          "#533f42",
+          "#756063",
+          "#9a8286",
+          "#bfa7aa",
+          "#e3cacd",
+          "#f8ebec"
+        ]
+      },
+      "cartel": {
         "role": "secondary",
-        "displayName": "Metal de la placa",
-        "canonical": "oklch(73.5% 0.101 82.1)",
-        "derivation": "ajustar(acento ?? oklch(0.78 0.1 80), terciopelos, 3)",
+        "displayName": "Cartel colgante",
+        "canonical": "#936f24",
+        "derivacion": "marca.acento (o oklch(0.78, 0.1, 80)) ajustado a 3:1 sobre la pared",
         "tonalRamp": [
-          "oklch(15% 0.042 82.1)",
-          "oklch(26% 0.058 82.1)",
-          "oklch(37% 0.075 82.1)",
-          "oklch(48% 0.091 82.1)",
-          "oklch(60% 0.094 82.1)",
-          "oklch(72% 0.076 82.1)",
-          "oklch(84% 0.058 82.1)",
-          "oklch(95% 0.042 82.1)"
-        ]
+          "#130900",
+          "#332302",
+          "#58400c",
+          "#835f0d",
+          "#a8833a",
+          "#cea860",
+          "#f2cb83",
+          "#feeccd"
+        ],
+        "uso": "Cartel «Abierto ahora», horario de la puerta, calcomanía «Nuevo»."
       },
-      "metal-claro": {
-        "role": "secondary",
-        "displayName": "Metal con brillo",
-        "canonical": "oklch(80.5% 0.081 82.6)",
-        "derivation": "metal L+0.07, C×0.8",
-        "tonalRamp": [
-          "oklch(15% 0.034 82.6)",
-          "oklch(26% 0.047 82.6)",
-          "oklch(37% 0.059 82.6)",
-          "oklch(48% 0.072 82.6)",
-          "oklch(60% 0.075 82.6)",
-          "oklch(72% 0.061 82.6)",
-          "oklch(84% 0.047 82.6)",
-          "oklch(95% 0.034 82.6)"
-        ]
-      },
-      "metal-oscuro": {
-        "role": "secondary",
-        "displayName": "Metal en sombra",
-        "canonical": "oklch(66.5% 0.101 81.5)",
-        "derivation": "metal L−0.07",
-        "tonalRamp": [
-          "oklch(15% 0.042 81.5)",
-          "oklch(26% 0.059 81.5)",
-          "oklch(37% 0.075 81.5)",
-          "oklch(48% 0.091 81.5)",
-          "oklch(60% 0.094 81.5)",
-          "oklch(72% 0.076 81.5)",
-          "oklch(84% 0.059 81.5)",
-          "oklch(95% 0.042 81.5)"
-        ]
-      },
-      "sobre-metal": {
-        "role": "secondary",
-        "displayName": "Grabado",
-        "canonical": "oklch(19.9% 0.057 9.6)",
-        "derivation": "primero de [oklch(0.20, 0.6c, H), #111111, #ffffff] con 4.5:1 sobre los tres metales",
-        "tonalRamp": [
-          "oklch(15% 0.024 9.6)",
-          "oklch(26% 0.033 9.6)",
-          "oklch(37% 0.042 9.6)",
-          "oklch(48% 0.051 9.6)",
-          "oklch(60% 0.053 9.6)",
-          "oklch(72% 0.043 9.6)",
-          "oklch(84% 0.033 9.6)",
-          "oklch(95% 0.024 9.6)"
-        ]
-      },
-      "etiqueta": {
+      "sobre-cartel": {
         "role": "neutral",
-        "displayName": "Papel de etiqueta",
-        "canonical": "oklch(99.3% 0.003 17.2)",
-        "derivation": "oklch(0.993, 0.04c, H)",
+        "displayName": "Texto del cartel",
+        "canonical": "#ffffff",
+        "derivacion": "primer candidato con 4.5:1 sobre cartel",
         "tonalRamp": [
-          "oklch(15% 0.001 17.2)",
-          "oklch(26% 0.002 17.2)",
-          "oklch(37% 0.002 17.2)",
-          "oklch(48% 0.003 17.2)",
-          "oklch(60% 0.003 17.2)",
-          "oklch(72% 0.002 17.2)",
-          "oklch(84% 0.002 17.2)",
-          "oklch(95% 0.001 17.2)"
-        ]
-      },
-      "tinta": {
-        "role": "neutral",
-        "displayName": "Tinta",
-        "canonical": "oklch(23.9% 0.034 7.6)",
-        "derivation": "ajustar(oklch(0.24, 0.35c, H), [etiqueta], 7)",
-        "tonalRamp": [
-          "oklch(15% 0.014 7.6)",
-          "oklch(26% 0.020 7.6)",
-          "oklch(37% 0.025 7.6)",
-          "oklch(48% 0.031 7.6)",
-          "oklch(60% 0.032 7.6)",
-          "oklch(72% 0.026 7.6)",
-          "oklch(84% 0.020 7.6)",
-          "oklch(95% 0.014 7.6)"
-        ]
-      },
-      "tinta-suave": {
-        "role": "neutral",
-        "displayName": "Tinta tenue",
-        "canonical": "oklch(46.9% 0.030 9.1)",
-        "derivation": "ajustar(oklch(0.47, 0.3c, H), [etiqueta], 4.5)",
-        "tonalRamp": [
-          "oklch(15% 0.012 9.1)",
-          "oklch(26% 0.017 9.1)",
-          "oklch(37% 0.022 9.1)",
-          "oklch(48% 0.027 9.1)",
-          "oklch(60% 0.027 9.1)",
-          "oklch(72% 0.022 9.1)",
-          "oklch(84% 0.017 9.1)",
-          "oklch(95% 0.012 9.1)"
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
         ]
       },
       "precio": {
         "role": "primary",
-        "displayName": "Precio",
-        "canonical": "oklch(39.1% 0.095 9.4)",
-        "derivation": "ajustar(marca, [etiqueta], 4.5)",
+        "displayName": "Pintura de la marquesina",
+        "canonical": "#6e2c3a",
+        "derivacion": "marca ajustada a 4.5:1 sobre pared y pared-sombra",
         "tonalRamp": [
-          "oklch(15% 0.040 9.4)",
-          "oklch(26% 0.055 9.4)",
-          "oklch(37% 0.070 9.4)",
-          "oklch(48% 0.085 9.4)",
-          "oklch(60% 0.088 9.4)",
-          "oklch(72% 0.071 9.4)",
-          "oklch(84% 0.055 9.4)",
-          "oklch(95% 0.040 9.4)"
-        ]
-      },
-      "precio-oferta": {
-        "role": "primary",
-        "displayName": "Precio de oferta",
-        "canonical": "oklch(39.1% 0.095 9.4)",
-        "derivation": "= precio",
-        "tonalRamp": [
-          "oklch(15% 0.040 9.4)",
-          "oklch(26% 0.055 9.4)",
-          "oklch(37% 0.070 9.4)",
-          "oklch(48% 0.085 9.4)",
-          "oklch(60% 0.088 9.4)",
-          "oklch(72% 0.071 9.4)",
-          "oklch(84% 0.055 9.4)",
-          "oklch(95% 0.040 9.4)"
+          "#1b0307",
+          "#49091c",
+          "#6e2c3a",
+          "#934d5a",
+          "#ba707d",
+          "#e295a1",
+          "#febdc6",
+          "#ffe8eb"
         ]
       },
       "boton": {
         "role": "primary",
-        "displayName": "Botón de etiqueta",
-        "canonical": "oklch(39.1% 0.095 9.4)",
-        "derivation": "ajustar(marca, [etiqueta], 3)",
+        "displayName": "Botón de marca",
+        "canonical": "#6e2c3a",
+        "derivacion": "marca ajustada a 3:1 sobre pared",
         "tonalRamp": [
-          "oklch(15% 0.040 9.4)",
-          "oklch(26% 0.055 9.4)",
-          "oklch(37% 0.070 9.4)",
-          "oklch(48% 0.085 9.4)",
-          "oklch(60% 0.088 9.4)",
-          "oklch(72% 0.071 9.4)",
-          "oklch(84% 0.055 9.4)",
-          "oklch(95% 0.040 9.4)"
+          "#1b0307",
+          "#49091c",
+          "#6e2c3a",
+          "#934d5a",
+          "#ba707d",
+          "#e295a1",
+          "#febdc6",
+          "#ffe8eb"
         ]
       },
       "sobre-boton": {
         "role": "neutral",
         "displayName": "Texto del botón",
-        "canonical": "oklch(100.0% 0.000 89.9)",
-        "derivation": "primero de [#ffffff, tinta, #000000] con 4.5:1",
+        "canonical": "#ffffff",
+        "derivacion": "#fff, tinta del tono o #000: el primero con 4.5:1",
         "tonalRamp": [
-          "oklch(15% 0.000 89.9)",
-          "oklch(26% 0.000 89.9)",
-          "oklch(37% 0.000 89.9)",
-          "oklch(48% 0.000 89.9)",
-          "oklch(60% 0.000 89.9)",
-          "oklch(72% 0.000 89.9)",
-          "oklch(84% 0.000 89.9)",
-          "oklch(95% 0.000 89.9)"
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
         ]
       },
-      "marca": {
-        "role": "primary",
-        "displayName": "Marca del cliente",
-        "canonical": "oklch(39.1% 0.095 9.4)",
-        "derivation": "entrada: cliente/config.ts marca.color",
-        "tonalRamp": [
-          "oklch(15% 0.040 9.4)",
-          "oklch(26% 0.055 9.4)",
-          "oklch(37% 0.070 9.4)",
-          "oklch(48% 0.085 9.4)",
-          "oklch(60% 0.088 9.4)",
-          "oklch(72% 0.071 9.4)",
-          "oklch(84% 0.055 9.4)",
-          "oklch(95% 0.040 9.4)"
-        ]
-      },
-      "acento": {
-        "role": "secondary",
-        "displayName": "Acento del cliente",
-        "canonical": "oklch(73.5% 0.101 82.1)",
-        "derivation": "entrada: cliente/config.ts marca.acento (opcional)",
-        "tonalRamp": [
-          "oklch(15% 0.042 82.1)",
-          "oklch(26% 0.058 82.1)",
-          "oklch(37% 0.075 82.1)",
-          "oklch(48% 0.091 82.1)",
-          "oklch(60% 0.094 82.1)",
-          "oklch(72% 0.076 82.1)",
-          "oklch(84% 0.058 82.1)",
-          "oklch(95% 0.042 82.1)"
-        ]
-      },
-      "insignia-oferta": {
-        "role": "primary",
-        "displayName": "Insignia Oferta",
-        "canonical": "oklch(39.1% 0.095 9.4)",
-        "derivation": "= boton",
-        "tonalRamp": [
-          "oklch(15% 0.040 9.4)",
-          "oklch(26% 0.055 9.4)",
-          "oklch(37% 0.070 9.4)",
-          "oklch(48% 0.085 9.4)",
-          "oklch(60% 0.088 9.4)",
-          "oklch(72% 0.071 9.4)",
-          "oklch(84% 0.055 9.4)",
-          "oklch(95% 0.040 9.4)"
-        ]
-      },
-      "sobre-insignia-oferta": {
+      "foco": {
         "role": "neutral",
-        "displayName": "Texto de insignia Oferta",
-        "canonical": "oklch(100.0% 0.000 89.9)",
-        "derivation": "= sobre-boton",
+        "displayName": "Anillo de foco",
+        "canonical": "#35171d",
+        "derivacion": "oklch(0.25, 0.5·Cm, Hm) ajustado a 3:1 sobre pared, pared-sombra y acera",
         "tonalRamp": [
-          "oklch(15% 0.000 89.9)",
-          "oklch(26% 0.000 89.9)",
-          "oklch(37% 0.000 89.9)",
-          "oklch(48% 0.000 89.9)",
-          "oklch(60% 0.000 89.9)",
-          "oklch(72% 0.000 89.9)",
-          "oklch(84% 0.000 89.9)",
-          "oklch(95% 0.000 89.9)"
-        ]
-      },
-      "insignia-agotado": {
-        "role": "neutral",
-        "displayName": "Insignia Agotado",
-        "canonical": "oklch(23.9% 0.034 7.6)",
-        "derivation": "= tinta",
-        "tonalRamp": [
-          "oklch(15% 0.014 7.6)",
-          "oklch(26% 0.020 7.6)",
-          "oklch(37% 0.025 7.6)",
-          "oklch(48% 0.031 7.6)",
-          "oklch(60% 0.032 7.6)",
-          "oklch(72% 0.026 7.6)",
-          "oklch(84% 0.020 7.6)",
-          "oklch(95% 0.014 7.6)"
-        ]
-      },
-      "sobre-insignia-agotado": {
-        "role": "neutral",
-        "displayName": "Texto de insignia Agotado",
-        "canonical": "oklch(99.3% 0.003 17.2)",
-        "derivation": "= etiqueta",
-        "tonalRamp": [
-          "oklch(15% 0.001 17.2)",
-          "oklch(26% 0.002 17.2)",
-          "oklch(37% 0.002 17.2)",
-          "oklch(48% 0.003 17.2)",
-          "oklch(60% 0.003 17.2)",
-          "oklch(72% 0.002 17.2)",
-          "oklch(84% 0.002 17.2)",
-          "oklch(95% 0.001 17.2)"
+          "#140709",
+          "#3a1c22",
+          "#5c3a40",
+          "#7f5b60",
+          "#a47d83",
+          "#caa2a8",
+          "#efc5ca",
+          "#fee8eb"
         ]
       }
     },
-    "fontPairings": [
-      {
-        "id": "elegante",
-        "titulos": "Marcellus, Georgia, serif",
-        "pesoTitulos": 400,
-        "trackingTitulos": "0.01em",
-        "texto": "Albert Sans Variable, system-ui, sans-serif"
-      },
-      {
-        "id": "calida",
-        "titulos": "Young Serif, Georgia, serif",
-        "pesoTitulos": 400,
-        "trackingTitulos": "-0.01em",
-        "texto": "Hanken Grotesk Variable, system-ui, sans-serif"
-      },
-      {
-        "id": "moderna",
-        "titulos": "Bricolage Grotesque Variable, system-ui, sans-serif",
-        "pesoTitulos": 620,
-        "trackingTitulos": "-0.03em",
-        "texto": "Figtree Variable, system-ui, sans-serif"
-      }
-    ],
     "typographyMeta": {
       "display": {
-        "displayName": "Nombre grabado",
-        "purpose": "Sólo el nombre del negocio en la placa; baja a clamp(1.75rem,7.4vw,3.25rem) >18 caracteres y clamp(1.45rem,6vw,2.5rem) >32."
+        "displayName": "Marquesina",
+        "purpose": "Nombre de la tienda en la marquesina, nombres de hasta 14 caracteres."
+      },
+      "display-medio": {
+        "displayName": "Marquesina media",
+        "purpose": "Nombre de 15 a 24 caracteres."
+      },
+      "display-largo": {
+        "displayName": "Marquesina larga",
+        "purpose": "Nombre de 25 a 40 caracteres."
+      },
+      "display-xl": {
+        "displayName": "Marquesina extra larga",
+        "purpose": "Nombre de más de 40 caracteres."
       },
       "headline": {
         "displayName": "Título de sección",
-        "purpose": "Título de la vitrina y de cada sección; la dirección de la tarjeta usa la misma voz."
+        "purpose": "Escaparate, Nosotros, Contacto."
+      },
+      "placa": {
+        "displayName": "Dirección en placa",
+        "purpose": "Dirección rotulada en la placa; si es larga pasa a sans 700 1.2rem."
+      },
+      "rotulo-grande": {
+        "displayName": "Rótulo grande",
+        "purpose": "Travesaño de la cortina y precio de la destacada desde 900/960px."
       },
       "title": {
-        "displayName": "Título de bandeja",
-        "purpose": "Nombre de cada bandeja, con filete de luz debajo."
+        "displayName": "Título de repisa",
+        "purpose": "Repisas, horario, pedidos, nombre de la tienda en el pie (1.1)."
+      },
+      "rotulo-chico": {
+        "displayName": "Rótulo chico",
+        "purpose": "Nombre en el encabezado, rótulo de bahía vacía, título de la puerta."
+      },
+      "liston": {
+        "displayName": "Travesaño",
+        "purpose": "«Pedidos al WhatsApp» en celular."
+      },
+      "price-destacado": {
+        "displayName": "Precio destacado",
+        "purpose": "Precio de la pieza destacada en celular."
+      },
+      "price": {
+        "displayName": "Precio en vinil",
+        "purpose": "Precio con cifras tabulares."
+      },
+      "product-name-destacado-ancho": {
+        "displayName": "Nombre destacado ancho",
+        "purpose": "Nombre de la destacada desde 960px."
+      },
+      "product-name-ancho": {
+        "displayName": "Nombre de pieza ancho",
+        "purpose": "Nombre de pieza desde 960px."
+      },
+      "product-name-destacado": {
+        "displayName": "Nombre destacado",
+        "purpose": "Nombre de la destacada en celular."
+      },
+      "product-name": {
+        "displayName": "Nombre de pieza",
+        "purpose": "Nombre del producto en vinil, con guiones automáticos."
+      },
+      "vinil-chico": {
+        "displayName": "Vinil chico",
+        "purpose": "Destacados de Nosotros (color precio, sin relleno) y precio anterior tachado."
+      },
+      "lead-ancho": {
+        "displayName": "Frase ancha",
+        "purpose": "Frase de la marquesina desde 900px; dirección larga en la placa (700, 1.35)."
+      },
+      "lead": {
+        "displayName": "Letrero",
+        "purpose": "Texto del letrero de Nosotros (62ch); frase de la marquesina en celular (1.4)."
       },
       "body": {
         "displayName": "Texto",
-        "purpose": "Texto corrido sobre terciopelo y papel."
-      },
-      "tag-name": {
-        "displayName": "Nombre en etiqueta",
-        "purpose": "Nombre del producto; reserva dos líneas. 1rem desde 720px."
-      },
-      "price": {
-        "displayName": "Precio",
-        "purpose": "Precio en la etiqueta, cifras tabulares. 1.1875rem desde 720px."
+        "purpose": "Texto corrido, horario."
       },
       "label": {
-        "displayName": "Insignia",
-        "purpose": "Nuevo / Oferta / Agotado."
+        "displayName": "Rótulo de control",
+        "purpose": "Botones, categorías, «Lo quiero», navegación."
+      },
+      "label-chico": {
+        "displayName": "Rótulo de control chico",
+        "purpose": "Cartel, botón del travesaño en celular, subtítulo de la vitrina, texto legal."
+      },
+      "caption": {
+        "displayName": "Nota",
+        "purpose": "Precio secundario, «Foto pronto», renglones del horario en la puerta, aviso del sitio de ejemplo (1.4); en rótulo, nombre de ficha del riel desde 1400px."
+      },
+      "combinaciones": {
+        "elegante": {
+          "titulos": "Antonio Variable 700, tracking 0.02em",
+          "texto": "Albert Sans Variable"
+        },
+        "calida": {
+          "titulos": "Lilita One 400, tracking 0.01em",
+          "texto": "Hanken Grotesk Variable"
+        },
+        "moderna": {
+          "titulos": "Anton 400, tracking 0.015em",
+          "texto": "Figtree Variable"
+        },
+        "respaldo": {
+          "titulos": "Impact, sans-serif",
+          "texto": "system-ui, sans-serif"
+        },
+        "variables": [
+          "--fuente-titulos",
+          "--fuente-texto",
+          "--peso-titulos",
+          "--tracking-titulos"
+        ]
       }
     },
     "shadows": [
       {
-        "name": "hundido",
-        "value": "inset 0 3px 10px rgb(0 0 0 / 0.45), 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 14%, transparent)",
-        "purpose": "Huecos de producto y foto de Nosotros."
-      },
-      {
-        "name": "borde-de-vidrio",
-        "value": "inset 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 32%, transparent), 0 24px 40px -30px rgb(0 0 0 / 0.8)",
-        "purpose": "El mostrador; versiones de 18–22 % separan encabezado, secciones y pie."
-      },
-      {
-        "name": "metal-pulido",
-        "value": "inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 14px 28px -16px rgb(0 0 0 / 0.75)",
-        "purpose": "La placa."
-      },
-      {
-        "name": "boton-metal",
-        "value": "inset 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 16px -8px rgb(0 0 0 / 0.6)",
-        "purpose": "Botón de metal en reposo."
-      },
-      {
-        "name": "etiqueta-colgada",
-        "value": "drop-shadow(0 8px 10px rgb(0 0 0 / 0.45))",
-        "purpose": "Filtro de la etiqueta colgante; sigue el recorte del papel."
-      },
-      {
-        "name": "tarjeta-apoyada",
-        "value": "0 22px 40px -22px rgb(0 0 0 / 0.8)",
-        "purpose": "Tarjeta de contacto."
-      },
-      {
-        "name": "grabado",
-        "value": "text-shadow: 0 1px 0 rgb(255 255 255 / 0.35), 0 -1px 0 rgb(0 0 0 / 0.12)",
-        "purpose": "Nombre en la placa."
+        "name": "sombra-escaparate",
+        "value": "0 0.9rem 1.1rem -0.7rem color-mix(in srgb, var(--sobre-pared) 55%, transparent)",
+        "purpose": "Única sombra: el vidrio enmarcado sobre la pared."
       }
     ],
     "motion": [
       {
-        "name": "ease-salida",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Botones (0.18s), etiqueta que se endereza (0.45s), acercamiento de foto (0.5s), llegada de la placa (0.5s)."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Única curva de transición."
       },
       {
         "name": "presion",
-        "value": "0.06s",
-        "purpose": "Hundimiento de 1px al presionar un botón."
+        "value": "transform: scale(0.97) 120ms",
+        "purpose": "Botones, «Lo quiero», cartel al presionar."
       },
       {
-        "name": "destello",
-        "value": "1.6s 0.2s cubic-bezier(0.45, 0, 0.2, 1)",
-        "purpose": "Franja de luz que cruza el mostrador una vez al cargar."
+        "name": "llenado-pieza",
+        "value": "scaleY 0→1 desde abajo, 140ms (200ms al entrar)",
+        "purpose": "La pieza se llena de cortina al presionar o enfocar «Lo quiero». Con prefers-reduced-motion: reduce el relleno es inmediato (0.01ms)."
       },
       {
-        "name": "movimiento-reducido",
-        "value": "prefers-reduced-motion: reduce → animation/transition none, scroll-behavior auto",
-        "purpose": "Anula todo el movimiento."
+        "name": "ficha-riel",
+        "value": "transform + background-color 200ms",
+        "purpose": "Ficha (remache) de la sección activa: scaleY(1.5) y color boton."
+      },
+      {
+        "name": "subir-cortina",
+        "value": "translateY(-45%) → translateY(-100%), animation-timeline: scroll(root block), animation-range: 0 28svh",
+        "purpose": "Signature. Por defecto ya subida (sin soporte o con movimiento reducido); sube del todo antes de que su borde llegue al encabezado."
+      },
+      {
+        "name": "cortina-foco",
+        "value": ".fachada:has(.frente :focus-visible) .cortina { animation: none; transform: translateY(-100%) }",
+        "purpose": "Con foco de teclado dentro del frente la cortina sube del todo (WCAG 2.4.11)."
+      },
+      {
+        "name": "barrer-reflejo",
+        "value": "translateX(-5%) → 5%, animation-timeline: view(block), range cover",
+        "purpose": "Reflejo diagonal del vidrio."
+      },
+      {
+        "name": "avanzar-riel",
+        "value": "scaleY(0) → 1, animation-timeline: scroll(root block)",
+        "purpose": "Avance del riel."
+      },
+      {
+        "name": "lenis",
+        "value": "Lenis { autoRaf, syncTouch, anchors, stopInertiaOnNavigate }",
+        "purpose": "Scroll suave como mejora progresiva; no se crea con prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
       {
-        "name": "tableta",
+        "name": "navegacion",
+        "value": "640px"
+      },
+      {
+        "name": "aviso-largo",
         "value": "720px"
       },
       {
-        "name": "navegacion",
-        "value": "860px"
+        "name": "ancho",
+        "value": "900px",
+        "note": "Cortina y travesaño de escritorio, cabecera en dos columnas, rejillas de Nosotros y Contacto. Por debajo (max-width: 899px) el botón del travesaño pasa a todo el ancho si es largo."
       },
       {
-        "name": "dos-columnas",
-        "value": "900px"
+        "name": "frente",
+        "value": "960px",
+        "note": "Frente en tres columnas con la puerta (marco, jaladera y horario rotulado, sin cartel); repisas a cuatro. El cartel cuelga de la marquesina en todos los anchos."
       },
       {
-        "name": "cuatro-huecos",
-        "value": "1100px"
+        "name": "riel-nombres",
+        "value": "1400px",
+        "note": "Cada ficha del riel lleva su nombre."
       }
     ],
-    "constraints": [
-      "Sin JavaScript de navegador.",
-      "CSP style-src 'self' y script-src 'self': sin estilos ni scripts en línea; el tema es un archivo /tema.css generado al compilar.",
-      "Fuentes servidas desde el sitio (@fontsource), font-display: swap.",
-      "Objetivos táctiles de 44px mínimo."
-    ]
+    "restricciones": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'",
+      "js": "Solo mejora progresiva: Lenis, cartel calculado del horario, fichas del riel (posiciones medidas al cargar y al cambiar el tamaño). Sin JS la página se lee completa."
+    },
+    "cortina": {
+      "laminas": {
+        "celular": "clamp(8rem, 22svh, 24rem)",
+        "escritorio": "clamp(11rem, 28svh, 18rem)"
+      },
+      "caja": "1.25rem",
+      "liston": {
+        "base": "3.75rem (4rem desde 900px)",
+        "fachada--liston-2": "texto del botón > 22 caracteres: 6.6rem celular, 5.25rem escritorio",
+        "fachada--liston-3": "texto del botón > 90 caracteres: 7.8rem celular, 6.5rem escritorio"
+      }
+    },
+    "riel": {
+      "perfil": "0.4375rem (7px), fixed, pegado al borde izquierdo del contenedor menos 0.25rem; de alto-encabezado + 2.5rem al fondo",
+      "ficha": "0.9rem, aluminio con borde 2px sobre-pared; activa scaleY(1.5) en boton",
+      "nombre": "desde 1400px, rótulo 0.85rem en mayúsculas, sobre-pared; activa sobre franja boton"
+    }
   },
   "components": [
     {
-      "name": "Botón de metal",
+      "name": "Botón de marca",
       "kind": "button",
-      "refersTo": "button-metal",
-      "description": "Acción principal sobre el terciopelo («Ver la vitrina»); metal pulido como la placa.",
-      "html": "<div class=\"ds-fondo\"><a class=\"ds-btn-metal\" href=\"#\">Ver la vitrina</a></div>",
-      "css": ".ds-fondo{background:var(--terciopelo, #4b1623);padding:1.5rem;} .ds-btn-metal{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:48px;padding:0.7rem 1.3rem;border:1.5px solid transparent;border-radius:10px;font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.975rem;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform 0.18s cubic-bezier(0.16,1,0.3,1),box-shadow 0.18s ease,filter 0.18s ease;background:linear-gradient(180deg,var(--metal-claro, #d9bb83),var(--metal, #c9a35b) 55%,var(--metal-oscuro, #b38d45));color:var(--sobre-metal, #2a0810);box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.35),0 6px 16px -8px rgb(0 0 0 / 0.6);} .ds-btn-metal:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.35),0 10px 20px -8px rgb(0 0 0 / 0.65);} .ds-btn-metal:active{transform:translateY(1px);transition-duration:0.06s;} .ds-btn-metal:focus-visible{outline:3px solid var(--sobre-terciopelo, #fdf2f3);outline-offset:3px;}"
+      "refersTo": "boton",
+      "description": "Botón principal sobre la pared (WhatsApp, pedidos).",
+      "html": "<a class=\"ds-boton\" href=\"#\">Pedir por WhatsApp</a>",
+      "css": ".ds-boton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3rem;padding:0 1.25rem;border-radius:.25rem;background:var(--boton,#6e2c3a);color:var(--sobre-boton,#fff);font-family:var(--fuente-texto,\"Albert Sans Variable\",system-ui,sans-serif);font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1)}.ds-boton:hover{text-decoration:underline;text-underline-offset:.25em}.ds-boton:active{transform:scale(.97)}.ds-boton:focus-visible{outline:3px solid var(--foco,#35171d);outline-offset:3px}"
     },
     {
-      "name": "Botón claro",
-      "kind": "button",
-      "refersTo": "button-claro",
-      "description": "Acción secundaria del encabezado: contorno de luz sobre el terciopelo.",
-      "html": "<div class=\"ds-fondo\"><a class=\"ds-btn-claro\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z\"/></svg><span>Escríbenos</span></a></div>",
-      "css": ".ds-fondo{background:var(--terciopelo, #4b1623);padding:1.5rem;} .ds-btn-claro{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:48px;padding:0.7rem 1.3rem;border:1.5px solid transparent;border-radius:10px;font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.975rem;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform 0.18s cubic-bezier(0.16,1,0.3,1),box-shadow 0.18s ease,filter 0.18s ease;background:transparent;color:var(--sobre-terciopelo, #fdf2f3);border-color:color-mix(in srgb, var(--sobre-terciopelo, #fdf2f3) 45%, transparent);} .ds-btn-claro:hover{transform:translateY(-1px);border-color:var(--sobre-terciopelo, #fdf2f3);} .ds-btn-claro:focus-visible{outline:3px solid var(--sobre-terciopelo, #fdf2f3);outline-offset:3px;}"
-    },
-    {
-      "name": "Botón «Lo quiero»",
-      "kind": "button",
-      "refersTo": "button-etiqueta",
-      "description": "Pedido por WhatsApp dentro de la etiqueta o la tarjeta, en el color de la marca.",
-      "html": "<div class=\"ds-papel\"><a class=\"ds-btn-etiqueta\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z\"/></svg><span>Lo quiero</span></a></div>",
-      "css": ".ds-papel{background:var(--etiqueta, #fffcfc);padding:1rem;width:220px;} .ds-btn-etiqueta{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:48px;padding:0.7rem 1.3rem;border:1.5px solid transparent;border-radius:10px;font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.975rem;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform 0.18s cubic-bezier(0.16,1,0.3,1),box-shadow 0.18s ease,filter 0.18s ease;width:100%;min-height:44px;padding:0.55rem 0.75rem;font-size:0.9rem;background:var(--boton, #6e2c3a);color:var(--sobre-boton, #ffffff);} .ds-btn-etiqueta:hover{transform:translateY(-1px);filter:brightness(1.1);box-shadow:0 6px 14px -8px color-mix(in srgb, var(--boton, #6e2c3a) 70%, transparent);} .ds-btn-etiqueta:focus-visible{outline:3px solid var(--boton, #6e2c3a);outline-offset:3px;}"
-    },
-    {
-      "name": "Botón «Avísame»",
-      "kind": "button",
-      "refersTo": "button-contorno",
-      "description": "Variante de contorno para productos agotados.",
-      "html": "<div class=\"ds-papel\"><a class=\"ds-btn-contorno\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z\"/></svg><span>Avísame</span></a></div>",
-      "css": ".ds-papel{background:var(--etiqueta, #fffcfc);padding:1rem;width:220px;} .ds-btn-contorno{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;min-height:48px;padding:0.7rem 1.3rem;border:1.5px solid transparent;border-radius:10px;font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.975rem;font-weight:650;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform 0.18s cubic-bezier(0.16,1,0.3,1),box-shadow 0.18s ease,filter 0.18s ease;width:100%;min-height:44px;padding:0.55rem 0.75rem;font-size:0.9rem;background:transparent;color:var(--precio, #6e2c3a);border-color:color-mix(in srgb, var(--precio, #6e2c3a) 50%, transparent);} .ds-btn-contorno:hover{transform:translateY(-1px);border-color:var(--precio, #6e2c3a);} .ds-btn-contorno:focus-visible{outline:3px solid var(--boton, #6e2c3a);outline-offset:3px;}"
-    },
-    {
-      "name": "Placa",
+      "name": "Travesaño de la cortina",
       "kind": "custom",
-      "refersTo": "placa",
-      "description": "El nombre del negocio grabado en metal; única aparición del tamaño Display.",
-      "html": "<div class=\"ds-fondo\"><div class=\"ds-placa\"><h1 class=\"ds-placa__nombre\">Casa Lucero</h1></div></div>",
-      "css": ".ds-fondo{background:var(--terciopelo, #4b1623);padding:1.5rem;} .ds-placa{display:inline-block;padding:0.6rem 1.1rem 0.7rem;border-radius:6px;background:linear-gradient(160deg,var(--metal-claro, #d9bb83),var(--metal, #c9a35b) 45%,var(--metal-oscuro, #b38d45));color:var(--sobre-metal, #2a0810);box-shadow:inset 0 1px 0 rgb(255 255 255 / 0.4),inset 0 -1px 0 rgb(0 0 0 / 0.25),0 14px 28px -16px rgb(0 0 0 / 0.75);} .ds-placa__nombre{margin:0;font-family:var(--fuente-titulos, \"Marcellus\", Georgia, serif);font-weight:var(--peso-titulos, 400);letter-spacing:var(--tracking-titulos, 0.01em);font-size:clamp(2.1rem,10vw,4.25rem);line-height:1.12;text-shadow:0 1px 0 rgb(255 255 255 / 0.35),0 -1px 0 rgb(0 0 0 / 0.12);}"
+      "refersTo": "cortina-liston",
+      "description": "Signature: láminas onduladas, travesaño con rótulo, botón invertido que se parte en líneas (nunca elipsis) y cerrojo.",
+      "html": "<div class=\"ds-cortina\"><div class=\"ds-laminas\"></div><div class=\"ds-liston\"><span class=\"ds-liston-rotulo\">Pedidos al WhatsApp</span><a class=\"ds-cortina-boton\" href=\"#\"><span>Escríbenos y te respondemos hoy</span></a></div></div>",
+      "css": ".ds-cortina{position:relative;padding-bottom:6.6rem;border-top:1.25rem solid var(--marco,#887d7e)}.ds-laminas{height:6rem;background:repeating-linear-gradient(to bottom,var(--cortina-luz,#7d404b) 0 .1rem,var(--cortina,#6e2c3a) .1rem .5rem,var(--cortina-sombra,#561626) .5rem .8rem)}.ds-liston{position:absolute;left:0;right:0;top:6rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;min-height:3.75rem;padding:.5rem .75rem;background:var(--cortina,#6e2c3a);color:var(--sobre-cortina,#fff6f7);border-block:2px solid var(--sobre-cortina,#fff6f7);border-bottom-width:3px}.ds-liston::after{content:\"\";position:absolute;bottom:-.55rem;left:50%;width:2.25rem;height:.8rem;border:2px solid var(--cortina,#6e2c3a);border-radius:.2rem;background:var(--sobre-cortina,#fff6f7);transform:translateX(-50%)}.ds-liston-rotulo{flex:1 1 5rem;text-wrap:balance;font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:1.15rem;line-height:1;text-transform:uppercase}.ds-cortina-boton{display:inline-flex;flex:1 1 100%;align-items:center;justify-content:center;text-align:center;line-height:1.2;min-height:2.75rem;padding:.4rem .8rem;border-radius:.25rem;background:var(--sobre-cortina,#fff6f7);color:var(--cortina,#6e2c3a);font-weight:700;font-size:.9rem;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1)}.ds-cortina-boton:active{transform:scale(.97)}.ds-cortina-boton:focus-visible{outline:3px solid var(--sobre-cortina,#fff6f7);outline-offset:3px}.ds-cortina-boton span{min-width:0;overflow-wrap:anywhere;text-wrap:balance}"
     },
     {
-      "name": "Hueco con etiqueta colgante",
+      "name": "Pieza con «Lo quiero»",
       "kind": "card",
-      "refersTo": "colgante",
-      "description": "Un producto: hueco hundido en el terciopelo y etiqueta de papel colgada de un hilo con nombre, precio y «Lo quiero».",
-      "html": "<div class=\"ds-fondo\"><div class=\"ds-hueco\"><div class=\"ds-hueco__foto\"><div class=\"ds-hueco__img\"></div><span class=\"ds-insignia ds-insignia--oferta\">Oferta</span></div><div class=\"ds-colgante\"><div class=\"ds-colgante__papel\"><p class=\"ds-colgante__nombre\">Lentes de sol de carey</p><p class=\"ds-colgante__precio\"><span class=\"ds-precio\">US$38</span><del class=\"ds-precio-antes\">US$45</del></p><a class=\"ds-btn-etiqueta\" href=\"#\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z\"/></svg><span>Lo quiero</span></a></div></div></div></div>",
-      "css": ".ds-fondo{background:var(--terciopelo, #4b1623);padding:1.5rem;} .ds-hueco{display:flex;flex-direction:column;width:240px;} .ds-hueco__foto{position:relative;padding:6px;border-radius:12px;background:var(--terciopelo-hueco, #380815);box-shadow:inset 0 3px 10px rgb(0 0 0 / 0.45),0 1px 0 color-mix(in srgb, var(--sobre-terciopelo, #fdf2f3) 14%, transparent);} .ds-hueco__img{aspect-ratio:1;border-radius:8px;background:linear-gradient(135deg,#d8c7b0,#a88f73);} .ds-insignia{position:absolute;top:0.9rem;left:0.9rem;padding:0.3rem 0.6rem;border-radius:999px;font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.75rem;font-weight:700;letter-spacing:0.04em;line-height:1.2;box-shadow:0 0 0 2px var(--etiqueta, #fffcfc),0 3px 8px rgb(0 0 0 / 0.3);} .ds-insignia--oferta{background:var(--insignia-oferta, #6e2c3a);color:var(--sobre-insignia-oferta, #ffffff);} .ds-colgante{position:relative;display:flex;align-self:center;width:86%;margin-top:-0.6rem;filter:drop-shadow(0 8px 10px rgb(0 0 0 / 0.45));transform:rotate(-1deg);transform-origin:50% 0;transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);} .ds-hueco:hover .ds-colgante,.ds-colgante:focus-within{transform:rotate(0deg);} .ds-colgante::before{content:'';position:absolute;z-index:1;top:0.4rem;left:50%;width:0.55rem;height:0.55rem;margin-left:-0.275rem;border-radius:999px;border:1.5px solid color-mix(in srgb, var(--tinta, #2d181c) 35%, transparent);background:var(--terciopelo-hueco, #380815);} .ds-colgante::after{content:'';position:absolute;z-index:1;bottom:calc(100% - 0.55rem);left:50%;width:1px;height:1.1rem;background:color-mix(in srgb, var(--etiqueta, #fffcfc) 75%, transparent);} .ds-colgante__papel{display:flex;flex:1;flex-direction:column;padding:1rem 0.75rem 0.7rem;background:var(--etiqueta, #fffcfc);color:var(--tinta, #2d181c);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%,0 14px);font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);} .ds-colgante__nombre{margin:0;min-height:calc(2 * 1.35em);font-size:0.9375rem;font-weight:600;line-height:1.35;} .ds-colgante__precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:0.1rem 0.5rem;margin:0.35rem 0 0;} .ds-precio{color:var(--precio, #6e2c3a);font-size:1.125rem;font-weight:750;font-variant-numeric:tabular-nums;} .ds-precio-antes{color:var(--tinta-suave, #6a5457);font-size:0.875rem;font-weight:500;} .ds-btn-etiqueta{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;min-height:44px;margin-top:0.6rem;padding:0.55rem 0.75rem;border-radius:10px;background:var(--boton, #6e2c3a);color:var(--sobre-boton, #ffffff);font-size:0.9rem;font-weight:650;text-decoration:none;transition:transform 0.18s cubic-bezier(0.16,1,0.3,1),filter 0.18s ease;} .ds-btn-etiqueta:hover{transform:translateY(-1px);filter:brightness(1.1);} .ds-btn-etiqueta:focus-visible{outline:3px solid var(--boton, #6e2c3a);outline-offset:3px;}"
+      "refersTo": "pedir",
+      "description": "Producto sobre el vidrio: foto en repisa de aluminio, nombre y precio en vinil; se llena de cortina al presionar o enfocar «Lo quiero». La destacada usa foto 16:9.",
+      "html": "<div class=\"ds-vidrio\"><div class=\"ds-pieza\"><div class=\"ds-foto\"><span class=\"ds-calcomania\">Oferta</span></div><p class=\"ds-nombre\">Aretes de cuarzo</p><p><span class=\"ds-precio\">C$ 450</span> <s class=\"ds-antes\">C$ 600</s></p><a class=\"ds-pedir\" href=\"#\">Lo quiero</a></div></div>",
+      "css": ".ds-vidrio{padding:1rem;border:.6rem solid var(--marco,#887d7e);border-bottom-width:1.1rem;background:var(--vidrio,#201819);color:var(--vinil,#f9f4f4);max-width:16rem}.ds-pieza{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:.25rem;padding:.4rem;transition:color 140ms cubic-bezier(.23,1,.32,1)}.ds-pieza::before{content:\"\";position:absolute;inset:0;z-index:-1;background:var(--cortina,#6e2c3a);transform:scaleY(0);transform-origin:bottom;transition:transform 140ms cubic-bezier(.23,1,.32,1)}.ds-pieza:has(.ds-pedir:active)::before,.ds-pieza:has(.ds-pedir:focus-visible)::before{transform:scaleY(1);transition-duration:200ms}.ds-pieza:has(.ds-pedir:active),.ds-pieza:has(.ds-pedir:focus-visible){color:var(--sobre-cortina,#fff6f7)}.ds-foto{position:relative;aspect-ratio:1;background:color-mix(in srgb,var(--vinil,#f9f4f4) 12%,transparent);border-bottom:.45rem solid var(--marco,#887d7e)}.ds-calcomania{position:absolute;top:.4rem;left:.4rem;padding:.15rem .55rem;border:2px solid var(--vinil,#f9f4f4);background:var(--cortina,#6e2c3a);color:var(--sobre-cortina,#fff6f7);font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);text-transform:uppercase;transform:rotate(-4deg)}.ds-nombre{margin:.3rem 0 0;font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:1.1rem;line-height:1.1;text-transform:uppercase}.ds-precio{font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);font-size:1.55rem;font-variant-numeric:tabular-nums}.ds-antes{padding:0 .35rem;background:var(--cortina,#6e2c3a);color:var(--sobre-cortina,#fff6f7);font-size:1.05rem;text-decoration-thickness:2px}.ds-pedir{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;margin-top:.5rem;border:2px solid var(--vinil,#f9f4f4);border-radius:.2rem;background:var(--vinil,#f9f4f4);color:var(--vidrio,#201819);font-weight:700;font-size:.95rem;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1)}.ds-pedir:active{transform:scale(.97)}.ds-pedir:focus-visible{outline:3px solid var(--sobre-cortina,#fff6f7);outline-offset:3px;background:var(--sobre-cortina,#fff6f7);color:var(--cortina,#6e2c3a)}"
     },
     {
-      "name": "Insignias",
+      "name": "Categoría del escaparate",
       "kind": "chip",
-      "refersTo": "insignia-nuevo",
-      "description": "Nuevo (metal), Oferta (marca) y Agotado (tinta), con anillo de papel.",
-      "html": "<div class=\"ds-fondo\"><span class=\"ds-insignia ds-insignia--nuevo\">Nuevo</span> <span class=\"ds-insignia ds-insignia--oferta\">Oferta</span> <span class=\"ds-insignia ds-insignia--agotado\">Agotado</span></div>",
-      "css": ".ds-fondo{background:var(--terciopelo-hueco, #380815);padding:1.5rem;display:flex;gap:0.75rem;} .ds-insignia{padding:0.3rem 0.6rem;border-radius:999px;font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.75rem;font-weight:700;letter-spacing:0.04em;line-height:1.2;white-space:nowrap;box-shadow:0 0 0 2px var(--etiqueta, #fffcfc),0 3px 8px rgb(0 0 0 / 0.3);} .ds-insignia--nuevo{background:var(--metal, #c9a35b);color:var(--sobre-metal, #2a0810);} .ds-insignia--oferta{background:var(--insignia-oferta, #6e2c3a);color:var(--sobre-insignia-oferta, #ffffff);} .ds-insignia--agotado{background:var(--insignia-agotado, #2d181c);color:var(--sobre-insignia-agotado, #fffcfc);}"
+      "refersTo": "vidrio",
+      "description": "Filtro de categoría en contorno de vinil con conteo.",
+      "html": "<div class=\"ds-vidrio-c\"><a class=\"ds-chip\" href=\"#\">Aretes <span>12</span></a></div>",
+      "css": ".ds-vidrio-c{padding:1rem;background:var(--vidrio,#201819);color:var(--vinil,#f9f4f4)}.ds-chip{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 .9rem;border:2px solid var(--vinil,#f9f4f4);color:inherit;font-weight:700;font-size:.95rem;text-decoration:none}.ds-chip span{font-variant-numeric:tabular-nums;font-weight:600;opacity:.85}.ds-chip:hover{background:var(--vinil,#f9f4f4);color:var(--vidrio,#201819)}.ds-chip:focus-visible{outline:3px solid var(--vinil,#f9f4f4);outline-offset:3px}"
     },
     {
-      "name": "Categoría de la vitrina",
-      "kind": "chip",
-      "refersTo": "chip-categoria",
-      "description": "Salto a una bandeja, con la cuenta de piezas.",
-      "html": "<div class=\"ds-fondo\"><a class=\"ds-categoria\" href=\"#\">Lentes <span class=\"ds-cuenta\">6</span></a></div>",
-      "css": ".ds-fondo{background:var(--terciopelo, #4b1623);padding:1.5rem;} .ds-categoria{display:inline-flex;align-items:center;gap:0.5rem;min-height:44px;padding:0 0.85rem;border:1px solid color-mix(in srgb, var(--sobre-terciopelo, #fdf2f3) 35%, transparent);border-radius:999px;color:var(--sobre-terciopelo, #fdf2f3);font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-weight:600;font-size:0.95rem;text-decoration:none;transition:border-color 0.2s ease,background-color 0.2s ease;} .ds-categoria:hover{border-color:var(--sobre-terciopelo, #fdf2f3);background:color-mix(in srgb, var(--sobre-terciopelo, #fdf2f3) 8%, transparent);} .ds-categoria:focus-visible{outline:3px solid var(--sobre-terciopelo, #fdf2f3);outline-offset:3px;} .ds-cuenta{color:var(--sobre-terciopelo-suave, #d9c5c7);font-weight:500;font-variant-numeric:tabular-nums;}"
+      "name": "Cartel colgante",
+      "kind": "custom",
+      "refersTo": "cartel",
+      "description": "Un solo cartel por página, colgado recto de la marquesina (dintel) en todos los anchos, sin cordones, ancho a su contenido. «Abierto ahora · cierra a las 6», calculado del horario; sin JS dice «Horario». La puerta no lleva cartel.",
+      "html": "<div class=\"ds-marquesina\"><p class=\"ds-marquesina-frase\">Joyería hecha a mano en Granada</p><a class=\"ds-cartel\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg><span>Abierto ahora · cierra a las 6</span></a></div>",
+      "css": ".ds-marquesina{padding:1rem 2rem 1.1rem;background:var(--pared-sombra,#e9cccf);color:var(--sobre-pared,#291317);text-align:center}.ds-marquesina-frase{margin:0;font-family:var(--fuente-texto,\"Albert Sans Variable\",system-ui,sans-serif);font-size:1.2rem;line-height:1.4}.ds-cartel{display:flex;align-items:center;gap:.45rem;width:max-content;max-width:100%;min-height:2.75rem;margin:.7rem auto 0;padding:.5rem .7rem;border:2px solid var(--vinil,#f9f4f4);background:var(--cartel,#936f24);color:var(--sobre-cartel,#fff);font-family:var(--fuente-texto,\"Albert Sans Variable\",system-ui,sans-serif);font-size:.9rem;font-weight:700;line-height:1.2;text-align:start;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1)}.ds-cartel svg{flex:none}.ds-cartel span{text-wrap:balance}.ds-cartel:active{transform:scale(.97)}.ds-cartel:focus-visible{outline:3px solid var(--foco,#35171d);outline-offset:3px}"
     },
     {
       "name": "Encabezado",
       "kind": "nav",
-      "refersTo": "navegacion",
-      "description": "Encabezado fijo en terciopelo a la sombra con línea de luz; navegación desde 860px.",
-      "html": "<header class=\"ds-enc\"><span class=\"ds-enc__nombre\">Casa Lucero</span><nav class=\"ds-enc__nav\"><a href=\"#\">Vitrina</a><a href=\"#\">Nosotros</a><a href=\"#\">Contacto</a></nav></header>",
-      "css": ".ds-enc{display:flex;align-items:center;gap:1rem;min-height:3.75rem;padding:0 1.25rem;background:var(--terciopelo-profundo, #2d050f);color:var(--sobre-terciopelo, #fdf2f3);box-shadow:inset 0 -1px 0 color-mix(in srgb, var(--sobre-terciopelo, #fdf2f3) 22%, transparent),0 8px 20px -14px rgb(0 0 0 / 0.7);} .ds-enc__nombre{margin-right:auto;font-family:var(--fuente-titulos, \"Marcellus\", Georgia, serif);font-size:1.2rem;line-height:1.35;letter-spacing:var(--tracking-titulos, 0.01em);} .ds-enc__nav{display:flex;gap:1.75rem;} .ds-enc__nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--sobre-terciopelo-suave, #d9c5c7);font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);font-size:0.9375rem;font-weight:550;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px) / 0 1px no-repeat;transition:background-size 0.25s ease,color 0.2s ease;} .ds-enc__nav a:hover{color:var(--sobre-terciopelo, #fdf2f3);background-size:100% 1px;} .ds-enc__nav a:focus-visible{outline:3px solid var(--sobre-terciopelo, #fdf2f3);outline-offset:3px;}"
+      "refersTo": "encabezado-whatsapp",
+      "description": "Franja de pared de 3.5rem: nombre en rótulo, navegación con subrayado de sección actual y WhatsApp.",
+      "html": "<header class=\"ds-enc\"><span class=\"ds-enc-marca\">Casa Lucero</span><nav class=\"ds-enc-nav\"><a href=\"#\" aria-current=\"location\">Escaparate</a><a href=\"#\">Nosotros</a></nav><a class=\"ds-enc-wa\" href=\"#\">WhatsApp</a></header>",
+      "css": ".ds-enc{display:flex;align-items:center;gap:.75rem;height:3.5rem;padding:0 1.25rem;background:var(--pared,#f9e1e4);color:var(--sobre-pared,#291317);border-bottom:2px solid color-mix(in srgb,var(--sobre-pared,#291317) 22%,transparent)}.ds-enc-marca{flex:1;font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:1.3rem;line-height:1;text-transform:uppercase}.ds-enc-nav{display:flex;height:100%}.ds-enc-nav a{display:inline-flex;align-items:center;padding:0 .85rem;border-block:3px solid transparent;color:inherit;font-weight:600;font-size:.95rem;text-decoration:none}.ds-enc-nav a[aria-current]{border-bottom-color:var(--boton,#6e2c3a)}.ds-enc-nav a:focus-visible,.ds-enc-wa:focus-visible{outline:3px solid var(--foco,#35171d);outline-offset:3px}.ds-enc-wa{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border-radius:.25rem;background:var(--boton,#6e2c3a);color:var(--sobre-boton,#fff);font-weight:700;font-size:.95rem;text-decoration:none;transition:transform 120ms cubic-bezier(.23,1,.32,1)}.ds-enc-wa:hover{text-decoration:underline;text-underline-offset:.25em}.ds-enc-wa:active{transform:scale(.97)}"
     },
     {
-      "name": "Tarjeta de presentación",
+      "name": "Placa de dirección",
       "kind": "card",
-      "refersTo": "tarjeta",
-      "description": "Contacto en papel de etiqueta: dirección en fuente de títulos, horario con filetes punteados.",
-      "html": "<div class=\"ds-fondo\"><div class=\"ds-tarjeta\"><p class=\"ds-tarjeta__dir\">Calle La Calzada, Granada</p><dl class=\"ds-horario\"><div><dt>Lunes a sábado</dt><dd>9:00 a 18:00</dd></div><div><dt>Domingo</dt><dd>Cerrado</dd></div></dl></div></div>",
-      "css": ".ds-fondo{background:var(--terciopelo, #4b1623);padding:1.5rem;} .ds-tarjeta{display:grid;gap:1.5rem;padding:1.5rem 1.25rem;border-radius:10px;background:var(--etiqueta, #fffcfc);color:var(--tinta, #2d181c);font-family:var(--fuente-texto, \"Albert Sans Variable\", system-ui, sans-serif);box-shadow:0 22px 40px -22px rgb(0 0 0 / 0.8);} .ds-tarjeta__dir{margin:0;font-family:var(--fuente-titulos, \"Marcellus\", Georgia, serif);font-size:clamp(1.5rem,5.5vw,2.5rem);line-height:1.2;letter-spacing:var(--tracking-titulos, 0.01em);} .ds-horario{display:grid;gap:0.4rem;margin:0;max-width:26rem;} .ds-horario div{display:flex;justify-content:space-between;gap:1rem;padding-bottom:0.4rem;border-bottom:1px dashed color-mix(in srgb, var(--tinta, #2d181c) 22%, transparent);} .ds-horario dt{font-weight:650;} .ds-horario dd{margin:0;color:var(--tinta-suave, #6a5457);font-variant-numeric:tabular-nums;}"
+      "refersTo": "placa",
+      "description": "Placa troquelada en color de cortina con filete interior.",
+      "html": "<div class=\"ds-placa\"><p class=\"ds-placa-dir\">Calle Real 214, Granada</p><a class=\"ds-placa-link\" href=\"#\">Cómo llegar</a></div>",
+      "css": ".ds-placa{display:flex;flex-direction:column;gap:1.25rem;padding:1.75rem 1.5rem;border-radius:.75rem;outline:.15rem solid var(--sobre-cortina,#fff6f7);outline-offset:-.6rem;background:var(--cortina,#6e2c3a);color:var(--sobre-cortina,#fff6f7)}.ds-placa-dir{margin:0;font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:2rem;line-height:1.1;text-transform:uppercase}.ds-placa-link{align-self:flex-start;display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;font-weight:700;text-underline-offset:.25em}.ds-placa-link:focus-visible{outline:3px solid var(--sobre-cortina,#fff6f7);outline-offset:3px}"
+    },
+    {
+      "name": "Letrero de Nosotros",
+      "kind": "custom",
+      "refersTo": "precio",
+      "description": "Letrero pintado en la pared, doble filete en color precio; destacados en letras de vinil sin relleno.",
+      "html": "<div class=\"ds-letrero\"><h3 class=\"ds-letrero-t\">Nosotros</h3><p>Desde 2009 en la misma esquina.</p><ul class=\"ds-letrero-chicos\"><li>Envíos a todo el país</li><li>Garantía de un año</li></ul></div>",
+      "css": ".ds-letrero{position:relative;padding:1.75rem 1.4rem;border:.3rem solid var(--precio,#6e2c3a);background:var(--pared,#f9e1e4);color:var(--sobre-pared,#291317);font-family:var(--fuente-texto,\"Albert Sans Variable\",system-ui,sans-serif);font-size:1.05rem;line-height:1.65}.ds-letrero::before{content:\"\";position:absolute;inset:.35rem;border:2px solid var(--precio,#6e2c3a);pointer-events:none}.ds-letrero-t{margin:0 0 1rem;color:var(--precio,#6e2c3a);font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:2.4rem;line-height:1;text-transform:uppercase}.ds-letrero-chicos{display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;margin:1.5rem 0 0;padding:0;list-style:none}.ds-letrero-chicos li{color:var(--precio,#6e2c3a);font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:1.05rem;line-height:1.2;text-transform:uppercase}"
+    },
+    {
+      "name": "Riel de la cortina",
+      "kind": "nav",
+      "refersTo": "riel",
+      "description": "Perfil de aluminio de 7px con avance en color boton y una ficha (remache) por sección; desde 1400px cada ficha lleva su nombre.",
+      "html": "<div class=\"ds-riel-pared\"><div class=\"ds-riel\"><span class=\"ds-riel-avance\"></span><span class=\"ds-riel-ficha\" style=\"top:15%\"><span class=\"ds-riel-nombre\">Inicio</span></span><span class=\"ds-riel-ficha ds-activa\" style=\"top:45%\"><span class=\"ds-riel-nombre\">Escaparate</span></span><span class=\"ds-riel-ficha\" style=\"top:80%\"><span class=\"ds-riel-nombre\">Nosotros</span></span></div></div>",
+      "css": ".ds-riel-pared{position:relative;height:14rem;padding-left:7rem;background:var(--pared,#f9e1e4)}.ds-riel{position:relative;width:.4375rem;height:100%;background:var(--marco,#887d7e);border-inline:1px solid color-mix(in srgb,var(--sobre-pared,#291317) 45%,transparent)}.ds-riel-avance{display:block;width:100%;height:55%;background:var(--boton,#6e2c3a)}.ds-riel-ficha{position:absolute;inset-inline:-2px;height:.9rem;background:var(--marco,#887d7e);border:2px solid var(--sobre-pared,#291317);transform:translateY(-50%);transition:transform 200ms cubic-bezier(.23,1,.32,1),background-color 200ms cubic-bezier(.23,1,.32,1)}.ds-riel-ficha.ds-activa{background:var(--boton,#6e2c3a);transform:translateY(-50%) scaleY(1.5)}.ds-riel-nombre{position:absolute;inset-inline-end:calc(100% + .5rem);top:50%;padding:.15rem .45rem;transform:translateY(-50%);color:var(--sobre-pared,#291317);font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:.85rem;line-height:1.1;text-transform:uppercase;white-space:nowrap}.ds-activa .ds-riel-nombre{background:var(--boton,#6e2c3a);color:var(--sobre-boton,#fff);transform:translateY(-50%) scaleY(.667)}"
+    },
+    {
+      "name": "Pie (acera con losa)",
+      "kind": "custom",
+      "refersTo": "pie-losa",
+      "description": "Acera de concreto con juntas cada 7rem; el texto va sobre una losa lisa sin juntas.",
+      "html": "<footer class=\"ds-pie\"><div class=\"ds-pie-losa\"><p class=\"ds-pie-nombre\">Casa Lucero</p><p class=\"ds-pie-legal\">Granada, Nicaragua</p></div></footer>",
+      "css": ".ds-pie{padding:2.25rem 1.25rem;border-top:.6rem solid color-mix(in srgb,var(--sobre-acera,#2e1c1f) 35%,var(--acera,#c5bbbc));background-color:var(--acera,#c5bbbc);background-image:repeating-linear-gradient(90deg,transparent 0 calc(7rem - 2px),color-mix(in srgb,var(--sobre-acera,#2e1c1f) 22%,transparent) calc(7rem - 2px) 7rem);color:var(--sobre-acera,#2e1c1f)}.ds-pie-losa{display:grid;gap:.35rem;padding:1rem 1.25rem;background-color:var(--acera,#c5bbbc);border:2px solid color-mix(in srgb,var(--sobre-acera,#2e1c1f) 35%,var(--acera,#c5bbbc))}.ds-pie-nombre{margin:0;font-family:var(--fuente-titulos,\"Antonio Variable\",Impact,sans-serif);font-weight:var(--peso-titulos,700);letter-spacing:var(--tracking-titulos,.02em);font-size:1.5rem;line-height:1.1;text-transform:uppercase}.ds-pie-legal{margin:0;font-size:.9rem}"
     }
   ],
   "narrative": {
-    "northStar": "El mostrador de vidrio del joyero",
-    "overview": "Toda la página es un solo mostrador de óptica o joyería visto desde arriba. Un terciopelo en el tono profundo del color de la marca cubre la página entera; encima, un vidrio cuyo borde es una línea de luz encierra las bandejas; en ellas, cada producto descansa en un hueco hundido y lleva colgada de un hilo una etiqueta de papel blanco con su nombre, su precio y «Lo quiero». El nombre de la tienda está grabado en una placa de metal del color de acento. El sistema es material, no decorativo: cada superficie es una de esas cuatro cosas (terciopelo, vidrio, papel, metal) y se comporta como tal.\n\nEs una plantilla: no tiene paleta fija. Los colores de este archivo son los del cliente de ejemplo («Casa Lucero», marca #6E2C3A, acento #C9A35B, terciopelo oscuro, fuentes «elegante»); lo normativo son los **nombres de los tokens y las reglas que los derivan** del color de marca de cada cliente, en OKLCH y con contraste WCAG AA comprobado al compilar. Del mismo modo, la tipografía se elige por cliente entre tres combinaciones cerradas. Un cliente nuevo es configuración, nunca CSS nuevo.\n\nLa densidad es la de una vitrina llena pero ordenada: dos huecos por fila en celular, tres en tableta, cuatro en escritorio, con la pieza destacada ocupando 2×2 huecos dentro de la misma bandeja. El movimiento es escaso y físico: la etiqueta se endereza al pasar el cursor, un destello cruza el vidrio una sola vez al cargar. No hay JavaScript en el navegador ni estilos en línea: todo vive en `global.css` y en `/tema.css`, generado al compilar.",
+    "northStar": "La cortina de la tienda",
+    "overview": "La página es la fachada de una tienda de barrio vista desde la acera. Arriba, la marquesina con el nombre pintado en la pared; debajo, el escaparate de vidrio con marco de aluminio, con la parte alta tapada por una cortina metálica de lámina ondulada pintada en el color de la marca, que sube a medida que se baja por la página y deja ver las piezas con sus precios rotulados en vinil. El cartel «Abierto ahora» cuelga de la marquesina, bajo la frase; la puerta de vidrio del frente lleva su jaladera y el horario rotulado; más abajo está el letrero pintado de «Nosotros», la placa de la dirección, el horario de la puerta y, al final, la acera de concreto. Cada superficie es un material de una fachada real: pared repellada, lámina pintada, vidrio, aluminio, vinil recortado, concreto.\n\nEs una plantilla: no hay ningún color de cliente escrito en CSS. `src/plantilla/color.ts` deriva toda la paleta en tiempo de compilación a partir de tres entradas de `cliente/config.ts` (`marca.color`, `marca.acento`, `marca.fondo`) y ajusta cada par texto/fondo hasta cumplir WCAG AA (4.5:1 texto, 3:1 elementos no textuales, 7:1 el texto sobre la pared). El resultado se sirve como `/tema.css` (archivo aparte por la CSP `style-src 'self'`). Los valores hex de este documento son la instancia de Casa Lucero; lo normativo es el papel de cada token y su regla de derivación. `marca.fondo` solo cambia el vidrio: `oscuro` es vidrio ahumado con vinil claro, `claro` es vidrio casi transparente con vinil oscuro; la pared siempre es clara, así que la página declara `color-scheme: light` y solo el vidrio ahumado declara `dark`.\n\nLa densidad es la de un escaparate lleno pero ordenado: dos columnas de piezas en celular, cuatro en escritorio, precios grandes, nada de tarjetas blancas. El movimiento es solo de transform y está ligado al scroll; la página se lee completa sin JavaScript y sin animaciones.",
     "keyCharacteristics": [
-      "Terciopelo del tono de la marca de borde a borde; nunca un fondo blanco o gris neutro.",
-      "Cuatro materiales con papel fijo: terciopelo (fondo), vidrio (borde de luz), papel (etiqueta, tarjeta), metal (placa, botón principal, insignia «Nuevo»).",
-      "Paleta derivada en OKLCH desde la marca, con contraste AA ajustado automáticamente.",
-      "Tres combinaciones tipográficas por cliente; los títulos siempre van en la fuente de rótulo.",
-      "Cero JavaScript de navegador y CSP estricta: sin estilos ni scripts en línea."
+      "Pared repellada clara tintada del color de marca como suelo de toda la página.",
+      "La marca a croma completo vive en la cortina, los botones, los precios y las calcomanías; el vidrio es casi neutro.",
+      "Letras de vinil: planas, sin sombra, sin relleno de fondo, bordes nítidos, siempre en mayúsculas con la fuente de rótulo.",
+      "Aluminio solo como material de fachada: marcos de los vidrios, caja de la cortina, repisas bajo las fotos y el perfil del riel.",
+      "Tres combinaciones tipográficas de rótulo + sans de trabajo, elegidas por config.",
+      "Movimiento ligado al scroll, solo transform, con estado final legible sin soporte, con movimiento reducido o con foco de teclado."
     ],
     "rules": [
       {
-        "name": "The Derivation Rule",
-        "body": "Ningún color de cliente se escribe en CSS. Toda superficie y todo texto usan un token de `/tema.css`; los únicos literales permitidos son el negro y el blanco con alfa de sombras y brillos.",
+        "name": "The Derivación Rule",
+        "body": "Ningún hex de cliente se escribe en CSS ni en componentes. Todo color nuevo es un token calculado en `crearPaleta` desde marca, acento y fondo, y entra en `paresDeContraste` con su mínimo.",
         "section": "colors"
       },
       {
-        "name": "The Contrast-at-Build Rule",
-        "body": "Cada par texto/fondo nuevo se añade a `paresDeContraste` con su mínimo (4.5 texto, 3 objeto) y se deriva con `ajustar` contra todos los fondos donde puede caer. Si una marca no llega, se corrige la luminosidad, nunca se acepta el fallo.",
+        "name": "The Oferta Sin Rojo Rule",
+        "body": "Una oferta se marca con el precio anterior tachado sobre una franja de cortina y con la calcomanía en el color de la marca. Nunca rojo de mercado, nunca un color fuera de la paleta.",
         "section": "colors"
       },
       {
-        "name": "The No-Market-Red Rule",
-        "body": "La oferta se marca con el precio tachado y la insignia en el color de la marca. No existe un rojo de oferta.",
+        "name": "The Vidrio Neutro Rule",
+        "body": "El vidrio queda casi sin croma para que la marca se lea en la cortina, los precios y los botones; el producto se ve a través de él sin tinte.",
         "section": "colors"
       },
       {
-        "name": "The Engraved-Name Rule",
-        "body": "La fuente de títulos sólo nombra cosas: el negocio, la vitrina, las bandejas, las secciones, la dirección. Precios, botones y etiquetas van siempre en la fuente de texto.",
+        "name": "The Rotulado Rule",
+        "body": "Lo que en una tienda estaría pintado o rotulado va en la fuente de rótulo y en mayúsculas; lo que se lee de corrido va en la sans. No hay un tercer estilo.",
         "section": "typography"
       },
       {
-        "name": "The Tabular-Price Rule",
-        "body": "Todo número que se compara (precio, cuenta de categoría, horario) usa `font-variant-numeric: tabular-nums`.",
+        "name": "The Tres Combinaciones Rule",
+        "body": "Una tienda elige `elegante`, `calida` o `moderna`; ningún componente fija una familia, peso o tracking de títulos: usan `--fuente-titulos`, `--peso-titulos` y `--tracking-titulos`.",
         "section": "typography"
       },
       {
-        "name": "The First-Row Rule",
-        "body": "En celular el encabezado, la placa y la frase deben dejar ver la primera fila de etiquetas con «Lo quiero» dentro de 844px de alto; por eso en celular el botón «Ver la vitrina» se oculta y el encabezado sólo muestra el emblema cuando hay logo.",
-        "section": "layout"
-      },
-      {
-        "name": "The Sunk-or-Resting Rule",
-        "body": "Todo objeto o está hundido en el terciopelo (huecos) o descansa sobre él (papel, metal). Nada flota con un resplandor de color ni con una sombra sólida desplazada.",
+        "name": "The Vinil Plano Rule",
+        "body": "El vinil, las calcomanías, los botones y los letreros no llevan sombra. La única sombra es la del vidrio sobre la pared.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** tomar todo color de un token de `/tema.css` (terciopelo, sobre-terciopelo, metal, etiqueta, tinta, precio, boton, insignia-*) y derivar los nuevos en `crearPaleta` con `ajustar`, registrándolos en `paresDeContraste`.",
-      "**Do** mantener el texto principal sobre el terciopelo a ≥7:1 y la tinta sobre el papel a ≥7:1; los textos secundarios a ≥4.5:1; botón y placa a ≥3:1 contra su fondo.",
-      "**Do** poner nombre, precio y «Lo quiero» siempre en papel de etiqueta, y el nombre del negocio siempre en la placa de metal.",
-      "**Do** usar la fuente de títulos sólo por medio de `--fuente-titulos`, `--peso-titulos` y `--tracking-titulos`, para que las tres combinaciones funcionen sin tocar CSS.",
-      "**Do** escribir todo estilo en `src/styles/global.css` (o en `/tema.css` si depende del cliente) e íconos como SVG en línea desde `Icono.astro`.",
-      "**Do** dar a todo objetivo táctil al menos 44px y anillo de foco visible."
+      "**Do** derivar todo color nuevo en `crearPaleta` y registrarlo en `paresDeContraste` con su mínimo (4.5:1 texto, 3:1 no texto).",
+      "**Do** usar `--fuente-titulos`, `--peso-titulos` y `--tracking-titulos` para todo lo rotulado, en mayúsculas.",
+      "**Do** reservar el marco de aluminio grueso para los vidrios: escaparate, bahías, puerta y ventana de Nosotros.",
+      "**Do** invertir el botón sobre la cortina (fondo sobre-cortina, texto cortina) y dejar que su texto se parta en líneas, reservando el alto del travesaño según el largo.",
+      "**Do** dejar cada animación con su estado final legible por defecto y activarla solo dentro de `prefers-reduced-motion: no-preference` y `@supports (animation-timeline: view())`.",
+      "**Do** subir la cortina del todo cuando el foco de teclado entra en el frente.",
+      "**Do** mantener objetivos táctiles de al menos 2.75rem y la retroalimentación de presión en scale(0.97), 120ms."
     ],
     "donts": [
-      "**Don't** escribir valores hex de un cliente en el CSS ni fijar una paleta para la plantilla.",
-      "**Don't** usar estilos en línea, `<style>` en la página, scripts en línea ni JavaScript de navegador; la CSP es `style-src 'self'` y `script-src 'self'`.",
-      "**Don't** cargar fuentes desde Google Fonts u otro CDN; se sirven desde el sitio.",
-      "**Don't** marcar ofertas con rojo: la oferta es precio tachado e insignia en el color de la marca.",
-      "**Don't** convertir el papel en tarjetas blancas de ancho completo en rejilla, ni partir la portada en dos mitades con imagen: el papel es del tamaño de una etiqueta y los productos viven en huecos dentro de un único mostrador.",
-      "**Don't** separar secciones con fondos de otro color; se separan con filetes de luz sobre el mismo terciopelo.",
-      "**Don't** usar sombras sólidas desplazadas ni resplandores de color; la profundidad es hundido o apoyado."
+      "**Don't** escribir un hex de cliente en CSS o en un `<style>` en línea; la CSP lo bloquea y rompe la plantilla.",
+      "**Don't** marcar ofertas en rojo ni con colores fuera de la paleta.",
+      "**Don't** poner sombra al vinil, las calcomanías, los botones o los letreros.",
+      "**Don't** enmarcar en aluminio algo que no sea vidrio (texto, letreros, placas).",
+      "**Don't** poner bajo la cortina nada que haya que leer al llegar: la cabecera de la vitrina y el cartel van fuera de su recorrido.",
+      "**Don't** recortar con elipsis el botón del travesaño.",
+      "**Don't** convertir las piezas en tarjetas blancas ni poner una foto de portada en lugar de la fachada.",
+      "**Don't** depender de JS para leer precios, horario o contacto: el JS solo mejora."
     ]
   }
 }

@@ -1,0 +1,31 @@
+---
+// Las repisas del escaparate: el resto de las piezas, sobre el mismo vidrio ahumado que el frente (Fachada.astro).
+import Producto from './Producto.astro';
+import { ampliarDe, enFrente, hayRepisas, repisas, usaCategorias } from './datos-escaparate';
+
+let indice = enFrente;
+---
+
+{
+  hayRepisas && (
+    <div class="escaparate escaparate--repisas">
+      <div class="contenedor">
+        <div class="vidrio vidrio--repisas">
+          {repisas.map(
+            (g) =>
+              g.resto.length > 0 && (
+                <div class="repisa" id={g.id}>
+                  {g.nombre && <h3 class="repisa__titulo">{g.nombre}</h3>}
+                  <ul class="repisa__piezas" role="list">
+                    {g.resto.map((p) => (
+                      <Producto p={p} ampliar={ampliarDe(p)} n={indice++} nivel={usaCategorias ? 'h4' : 'h3'} />
+                    ))}
+                  </ul>
+                </div>
+              ),
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

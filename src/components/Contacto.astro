@@ -1,5 +1,5 @@
 ---
-// La tarjeta de presentación de la tienda, apoyada sobre el terciopelo.
+// La placa de dirección y el letrero de horario de la puerta; abajo, pedidos, teléfono y redes.
 import Icono from './Icono.astro';
 import { config, enlaceWhatsApp, telefono, formatoTelefono } from '../plantilla/sitio';
 import type { RedSocial } from '../plantilla/tipos';
@@ -8,24 +8,24 @@ const c = config.contacto;
 const mapa = c.mapa ?? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.direccion)}`;
 const direccionLarga = c.direccion.length > 70;
 // «a. m.» / «p. m.» nunca se separan de la hora.
-const horas = (t: string) => t.replace(/(\d)\s+([ap])\.\s*m\./g, '$1 $2. m.').replace(/(\d)\s+m\./g, '$1 m.');
+const horas = (t: string) => t.replace(/(\d)\s+([ap])\.\s*m\./g, '$1 $2. m.').replace(/(\d)\s+m\./g, '$1 m.');
 const nombresRedes: Record<RedSocial, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
 const redes = (Object.keys(nombresRedes) as RedSocial[]).filter((r) => c.redes[r]).map((r) => ({ id: r, nombre: nombresRedes[r], url: c.redes[r]! }));
 ---
 
-<section class="seccion contacto" id="contacto" aria-labelledby="titulo-contacto">
+<section class="contacto" id="contacto" data-seccion aria-labelledby="titulo-contacto">
   <div class="contenedor">
-    <h2 id="titulo-contacto" class="seccion__titulo">{c.titulo}</h2>
-    <div class="tarjeta">
-      <div class="tarjeta__lugar">
-        <address class:list={['tarjeta__direccion', { 'tarjeta__direccion--larga': direccionLarga }]}>{c.direccion}</address>
-        <a class="enlace-flecha" href={mapa} target="_blank" rel="noopener">
+    <h2 id="titulo-contacto" class="contacto__titulo">{c.titulo}</h2>
+    <div class="contacto__rejilla">
+      <div class="placa">
+        <address class:list={['placa__direccion', { 'placa__direccion--larga': direccionLarga }]}>{c.direccion}</address>
+        <a class="placa__enlace" href={mapa} target="_blank" rel="noopener">
           Cómo llegar en Google Maps <Icono nombre="flecha" tamano={18} />
         </a>
       </div>
-      <div class="tarjeta__bloque">
-        <h3 class="tarjeta__subtitulo"><Icono nombre="reloj" tamano={18} /> Horario</h3>
-        <dl class="horario">
+      <div class="horario-puerta">
+        <h3 class="horario-puerta__titulo"><Icono nombre="reloj" tamano={20} /> Horario</h3>
+        <dl class="horario-puerta__lista">
           {
             c.horario.map((h) => (
               <div>
@@ -36,11 +36,11 @@ const redes = (Object.keys(nombresRedes) as RedSocial[]).filter((r) => c.redes[r
           }
         </dl>
       </div>
-      <div class="tarjeta__bloque">
-        <h3 class="tarjeta__subtitulo"><Icono nombre="whatsapp" tamano={18} /> Pedidos y consultas</h3>
+      <div class="pedidos">
+        <h3 class="pedidos__titulo"><Icono nombre="whatsapp" tamano={20} /> Pedidos y consultas</h3>
         <p>Te respondemos por WhatsApp el mismo día.</p>
-        <div class="tarjeta__acciones">
-          <a class="boton boton--etiqueta" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+        <div class="pedidos__acciones">
+          <a class="boton" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
             <Icono nombre="whatsapp" tamano={18} />
             <span>Escribir por WhatsApp</span>
           </a>
@@ -54,7 +54,7 @@ const redes = (Object.keys(nombresRedes) as RedSocial[]).filter((r) => c.redes[r
               {redes.map((r) => (
                 <li>
                   <a href={r.url} target="_blank" rel="noopener" aria-label={`${config.negocio.nombre} en ${r.nombre}`}>
-                    <Icono nombre={r.id} tamano={20} />
+                    <Icono nombre={r.id} tamano={22} />
                   </a>
                 </li>
               ))}
