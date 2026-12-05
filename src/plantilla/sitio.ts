@@ -10,7 +10,9 @@ import type { Etiqueta } from './tipos';
 // ---------- datos ----------
 // En desarrollo, VITRINA_DATOS=extremo|uno cambia los datos por los de pruebas/ (ver README).
 // Una compilación de producción siempre usa cliente/.
-const modoPrueba = import.meta.env.DEV ? process.env.VITRINA_DATOS : undefined;
+const modoPrueba = import.meta.env.DEV
+  ? (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.VITRINA_DATOS // sin @types/node
+  : undefined;
 const config = modoPrueba === 'extremo' ? configExtrema : configCliente;
 const listaProductos =
   modoPrueba === 'extremo' ? productosExtremos : modoPrueba === 'uno' ? productoUnico : productosCliente;
@@ -63,6 +65,28 @@ if (sec && !(typeof sec.tasa === 'number' && sec.tasa > 0)) error('moneda.secund
 if (listaProductos.length > 0 && listaProductos.length < 4)
   avisos.push(`Hay solo ${listaProductos.length} producto(s); la vitrina luce mejor con 8 a 15.`);
 if (listaProductos.length > 15) avisos.push(`Hay ${listaProductos.length} productos; el paquete Vitrina contempla hasta 15.`);
+
+// ---------- horario estructurado (cartel «Abierto ahora») ----------
+const hhmm = /^([01]\d|2[0-3]):[0-5]\d$/;
+const semanal = config.contacto.horarioSemanal;
+semanal?.forEach((t, i) => {
+  const donde = `contacto.horarioSemanal[${i}]`;
+  if (!Number.isInteger(t.dia) || t.dia < 0 || t.dia > 6) error(`${donde}: dia debe ser un entero de 0 (domingo) a 6 (sábado) (recibí «${t.dia}»).`);
+  if (!hhmm.test(t.abre)) error(`${donde}: abre debe tener formato HH:MM de 24 horas, ej. '09:00' (recibí «${t.abre}»).`);
+  if (!hhmm.test(t.cierra)) error(`${donde}: cierra debe tener formato HH:MM de 24 horas, ej. '18:00' (recibí «${t.cierra}»).`);
+  if (hhmm.test(t.abre) && t.abre === t.cierra) error(`${donde}: abre y cierra son iguales («${t.abre}»). Para un horario que cruza la medianoche pon un cierre menor que la apertura.`);
+});
+if (config.contacto.zonaHoraria && !Intl.supportedValuesOf('timeZone').includes(config.contacto.zonaHoraria))
+  error(`contacto.zonaHoraria «${config.contacto.zonaHoraria}» no existe. Usa un nombre IANA, ej. 'America/Managua'.`);
+if (config.contacto.zonaHoraria && !semanal?.length) avisos.push('contacto.zonaHoraria no sirve sin contacto.horarioSemanal.');
+
+/** Texto del rótulo de la fachada. */
+export const rotulo = config.negocio.rotulo?.trim() || config.negocio.nombre;
+/** Para data-zona del cartel. */
+export const zonaHoraria = config.contacto.zonaHoraria ?? 'America/Managua';
+/** Para data-horario del cartel (JSON); undefined si no hay horario estructurado. */
+export const horarioJson = semanal?.length ? JSON.stringify(semanal) : undefined;
+if (rotulo.length > 28) avisos.push(`El rótulo tiene ${rotulo.length} caracteres; con más de ~28 baja de tamaño y pierde fuerza. Usa negocio.rotulo con una versión corta.`);
 
 const etiquetasValidas: Etiqueta[] = ['nuevo', 'agotado', 'oferta'];
 
@@ -189,7 +213,7 @@ export function informar() {
     return `  ${r >= min ? '✓' : '✖'} ${nombre.padEnd(36)} ${r.toFixed(2).padStart(5)}:1  (mín. ${min})`;
   });
   console.log(`\n◆ Vitrina — ${config.negocio.nombre}${config.esEjemplo ? ' (EJEMPLO)' : ''}`);
-  console.log(`  Color de marca ${config.marca.color} → terciopelo ${paleta.terciopelo}, botón ${paleta.boton}, placa ${paleta.metal}`);
+  console.log(`  Color de marca ${config.marca.color} → cortina ${paleta.cortina}, botón ${paleta.boton}, vidrio ${paleta.vidrio}, vinil ${paleta.vinil}`);
   console.log('  Contraste (WCAG AA):\n' + filas.join('\n'));
   if (avisos.length) console.warn('\n⚠ Avisos:\n' + avisos.map((a) => `  • ${a}`).join('\n'));
   console.log('');

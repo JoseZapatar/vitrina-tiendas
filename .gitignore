@@ -9,3 +9,7 @@ dist/
 
 # Ajustes locales de Claude Code (incluye los hooks de impeccable)
 .claude/settings.local.json
+
+# Carpetas de trabajo de impeccable (el resto de .impeccable sí se versiona)
+.impeccable/review/
+.impeccable/decision-payload.json

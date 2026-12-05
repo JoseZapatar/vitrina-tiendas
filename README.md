@@ -1,6 +1,6 @@
 # Vitrina — plantilla de catálogo con pedidos por WhatsApp
 
-Plantilla reutilizable para el paquete **«Vitrina»**: una página única, rápida y hecha primero para celular, para pequeños negocios (ópticas, joyerías, tiendas de accesorios). Los clientes ven el catálogo y piden con un toque por WhatsApp.
+Plantilla reutilizable para el paquete **«Vitrina»**: una página única, rápida y hecha primero para celular, para cualquier tienda pequeña: óptica, joyería, boutique, panadería, regalos, ropa, celulares, pulpería… Los clientes ven el catálogo y piden con un toque por WhatsApp.
 
 > ⚠️ **El contenido actual es un EJEMPLO.** «Casa Lucero» es una tienda **ficticia** de lentes y joyería en Granada, Nicaragua. Su número de WhatsApp, su dirección, sus redes y sus precios son inventados, y las fotos son ilustraciones de muestra generadas con código (`scripts/generar-fotos-ejemplo.mjs`) y libres de derechos. Mientras `esEjemplo: true` esté activo, el sitio muestra un aviso de demostración y le pide a Google que no lo indexe.
 
@@ -10,15 +10,17 @@ Plantilla reutilizable para el paquete **«Vitrina»**: una página única, ráp
 
 Capturas de la página completa: [`celular-completa.png`](docs/capturas/celular-completa.png) · [`escritorio-completa.png`](docs/capturas/escritorio-completa.png)
 
+> Las imágenes de `docs/capturas/` se regeneran con `npm run capturas`; hasta entonces pueden mostrar el diseño anterior.
+
 ## Qué incluye (y qué no)
 
-**El diseño:** la página es una vitrina de joyería u óptica vista desde arriba. Todo va sobre un terciopelo en el tono de la marca; cada producto está en un hueco hundido, con su etiqueta blanca colgante (nombre, precio y «Lo quiero»), y el nombre de la tienda va grabado en una placa de metal del color de acento.
+**El diseño: «la cortina de la tienda».** La página es la fachada de una tienda de barrio vista desde la acera. Arriba va el rótulo con el nombre del negocio, pintado en la pared. Debajo, una cortina metálica en el color de la marca tapa el escaparate y **sube a medida que se baja por la página**. Detrás está el escaparate de vidrio ahumado, con los productos y sus precios rotulados en vinil. En la puerta cuelga un cartel **«Abierto ahora» / «Cerrado»** calculado del horario; más abajo están el letrero de «Nosotros», la placa de la dirección y el horario, y al final la acera como pie. Un riel fino en el borde izquierdo marca por qué sección vas.
 
-**Incluye:** placa con nombre, frase y WhatsApp · la vitrina con hasta 12–15 productos (foto ampliable, nombre, precio, precio aproximado en otra moneda si quieres, insignia opcional *Nuevo* / *Agotado* / *Oferta* con precio tachado y categorías opcionales con accesos rápidos) · botón **«Lo quiero»** que abre WhatsApp con un mensaje que ya trae el producto y el precio (y **«Avísame»** para los agotados) · «Sobre nosotros» · tarjeta de contacto con dirección, enlace a Google Maps, horario, teléfono para llamar y redes (Instagram, Facebook, TikTok: solo las que existan) · SEO básico (title, description, og:image, datos estructurados de negocio local) · favicon · cabeceras de seguridad para Netlify.
+**Incluye:** rótulo con nombre, frase y botón de WhatsApp · cortina metálica que sube con el scroll · escaparate con hasta 12–15 productos (foto ampliable, nombre, precio, precio aproximado en otra moneda si quieres, insignia opcional *Nuevo* / *Agotado* / *Oferta* con precio tachado, y categorías opcionales) · botón **«Lo quiero»** que abre WhatsApp con un mensaje que ya trae el producto y el precio (y **«Avísame»** para los agotados) · cartel **«Abierto ahora» / «Cerrado»** calculado del horario · «Sobre nosotros» · contacto con dirección, enlace a Google Maps, horario, teléfono para llamar y redes (Instagram, Facebook, TikTok: solo las que existan) · tres combinaciones tipográficas para elegir según el tipo de tienda · SEO básico (title, description, og:image, datos estructurados de negocio local) · favicon · cabeceras de seguridad para Netlify.
 
 **No incluye** (son paquetes más caros): carrito, panel de administración, filtros, buscador, pagos en línea ni una página por producto.
 
-**Por dentro:** [Astro](https://astro.build) genera un sitio 100 % estático, **sin JavaScript** en el navegador. Las fotos se optimizan solas (AVIF/WebP en varios tamaños) y las fuentes se sirven desde el propio sitio. Todo el CSS va en archivos aparte, así que funciona con una CSP estricta (`script-src 'self'; style-src 'self'`).
+**Por dentro:** [Astro](https://astro.build) genera un sitio 100 % estático. **El JavaScript es solo una mejora progresiva**: la página se lee y funciona completa sin él (precios, horario, contacto y botones de WhatsApp no dependen de JS). Con JS se agregan tres cosas: scroll suave con [Lenis](https://lenis.darkroom.engineering) (también en pantallas táctiles, y apagado cuando la persona tiene activado «reducir movimiento»), el cartel de abierto/cerrado y el riel de secciones. La subida de la cortina es una animación CSS ligada al scroll; si el navegador no la soporta o hay «reducir movimiento», la cortina se muestra ya subida. Los scripts se sirven desde el propio sitio, sin código en línea. Las fotos se optimizan solas (AVIF/WebP en varios tamaños) y las fuentes también se sirven desde el propio sitio. Todo el CSS va en archivos aparte, así que la **CSP sigue siendo estricta** (`script-src 'self'; style-src 'self'`).
 
 ---
 
@@ -26,15 +28,15 @@ Capturas de la página completa: [`celular-completa.png`](docs/capturas/celular-
 
 ### 0. Lo que necesitas pedirle al cliente
 
-- [ ] Nombre del negocio, una frase corta y, si quiere, un dato corto tipo «Ciudad · Desde 2018» (va bajo los botones de la portada).
+- [ ] Nombre del negocio, una frase corta y, si quiere, un dato corto tipo «Ciudad · Desde 2018». Si el nombre es muy largo, una versión corta para el rótulo.
 - [ ] Logo (SVG o PNG con fondo transparente) y un **ícono cuadrado** (PNG de 512×512 o más) para el favicon.
 - [ ] Color de marca (y, si tiene, un segundo color) en hexadecimal, p. ej. `#6E2C3A`. Si no lo sabe, sácalo del logo con cualquier selector de color.
 - [ ] Número de WhatsApp **con código de país**.
 - [ ] Moneda en la que vende.
 - [ ] Enlaces de Instagram, Facebook y TikTok (los que tenga).
-- [ ] Dirección, enlace de Google Maps (opcional) y horario.
+- [ ] Dirección, enlace de Google Maps (opcional) y horario (días y horas exactos, para el cartel «Abierto ahora»).
 - [ ] Texto para «Sobre nosotros» (2 párrafos cortos) y hasta 3 frases destacadas («Envíos a todo el país», etc.).
-- [ ] Una foto para la portada y otra (opcional) para «Sobre nosotros».
+- [ ] Una foto para la portada (es la imagen al compartir el enlace) y otra (opcional) para «Sobre nosotros».
 - [ ] De 12 a 15 productos: foto, nombre, precio y, si aplica, etiqueta o precio anterior.
 
 ### 1. Copia la plantilla
@@ -69,7 +71,7 @@ cliente/
 3. En `cliente/imagenes/` pon:
    - `logo.svg` o `logo.png`: aparece arriba a la izquierda.
    - `icono.png`: cuadrado, de 512×512 o más; con él se generan los favicons.
-   - `portada.jpg`: la pieza destacada. Va dentro de la vitrina, ocupando el ancho de dos productos (16:10 en celular), así que deja el producto en el centro.
+   - `portada.jpg`: es la imagen que se ve al compartir el enlace en WhatsApp o Facebook (a menos que pongas `seo.imagenCompartir`). Deja el producto o el local en el centro.
    - `nosotros.jpg` (opcional).
 
 **Sobre las fotos:**
@@ -86,26 +88,29 @@ Cambia cada valor. Los más importantes:
 | `esEjemplo` | **`false`** (o bórralo) con un cliente real. |
 | `url` | La dirección final, sin barra al final: `https://optica-sol.netlify.app` o el dominio propio. Se usa para la imagen al compartir y para Google. |
 | `idioma` | `es-NI`, `es-HN`, `es-MX`… |
+| `negocio.rotulo` | Opcional: texto corto del rótulo de la fachada, p. ej. `'CASA LUCERO'`. Por defecto se usa `negocio.nombre`. Con más de ~28 caracteres el rótulo pierde fuerza y el build avisa. |
 | `negocio.logo` / `negocio.icono` | Nombres de archivo dentro de `cliente/imagenes/`. Si el logo ya trae el nombre escrito, pon `logoIncluyeNombre: true`. |
 | `seo.titulo` / `seo.descripcion` | Unos 60 y 155 caracteres como máximo. Incluye qué vende y la ciudad. |
 | `marca.color` | Color principal en hex. Si no pones `marca.acento` (segundo color), se calcula uno. |
-| `marca.fondo` | El terciopelo: `'oscuro'` (tono profundo del color de marca, el recomendado) o `'claro'` (gamuza clara). |
-| `marca.fuentes` | `'elegante'` (Marcellus + Albert Sans: joyería, óptica), `'calida'` (Young Serif + Hanken Grotesk: regalos, artesanía) o `'moderna'` (Bricolage Grotesque + Figtree: accesorios juveniles). |
+| `marca.fondo` | El vidrio del escaparate: `'oscuro'` (vidrio ahumado con letras claras) o `'claro'` (vidrio casi transparente con letras oscuras). La pared de la fachada siempre es clara. |
+| `marca.fuentes` | Letra de rótulo + letra de lectura, según el tipo de tienda: `'elegante'` (Antonio + Albert Sans: óptica, joyería, boutique, farmacia), `'calida'` (Lilita One + Hanken Grotesk: panadería, regalos, artesanía, comedor, pulpería) o `'moderna'` (Anton + Figtree: ropa, calzado, celulares, accesorios juveniles). |
 | `whatsapp.numero` | **Solo dígitos, con código de país**, sin `+` ni espacios. Nicaragua `505`, Honduras `504`, Costa Rica `506`, El Salvador `503`, Guatemala `502`, México `52`. Ej.: `50588887777`. |
 | `whatsapp.mensajeProducto` | Usa `{producto}` y `{precio}`; se reemplazan solos. |
 | `moneda.simbolo` / `moneda.decimales` | `'US$'`, `'C$'`, `'L'`, `'Q'`, `'$'`… Con precios redondos usa `0` decimales (se lee «US$ 38» en vez de «US$ 38.00»). |
 | `moneda.secundaria` | Opcional: segundo precio aproximado, p. ej. `{ simbolo: 'C$', tasa: 36.6, decimales: 0 }` muestra «≈ C$ 1,391» bajo cada precio. Pon la tasa del día con el cliente y actualízala cuando cambie. |
 | `contacto.telefono` | Opcional: número para llamar (solo dígitos con código de país). Si no lo pones, se muestra el de WhatsApp. |
 | `contacto.mapa` | Opcional. En Google Maps: *Compartir → Copiar vínculo*. Si lo dejas vacío, el enlace busca la dirección. |
+| `contacto.horarioSemanal` | Opcional: el mismo horario en forma que entiende el cartel «Abierto ahora» / «Cerrado». Lista de `{ dia, abre, cierra }`: `dia` va de `0` (domingo) a `6` (sábado); `abre` y `cierra` en `'HH:MM'` de 24 horas. Un día sin entrada cuenta como cerrado. Si `cierra` es menor que `abre`, el horario cruza la medianoche. Para un horario partido, pon dos entradas con el mismo día. Sin este campo, el cartel solo dice «Horario». |
+| `contacto.zonaHoraria` | Opcional: zona horaria de la tienda (nombre IANA). Por defecto `'America/Managua'`. |
 | `contacto.redes` | Borra las líneas de las redes que el cliente no tenga. |
 
-**Colores y accesibilidad:** pon el color de marca tal cual. La plantilla calcula toda la paleta (terciopelo, placa de metal, etiquetas, botones, insignias) y, si el color no tiene suficiente contraste (por ejemplo, un amarillo o un rosa pastel sobre blanco), lo oscurece o aclara **conservando el tono** hasta cumplir WCAG AA. Cada vez que compilas aparece un informe de contraste:
+**Colores y accesibilidad:** pon el color de marca tal cual. La plantilla calcula toda la paleta (pared, cortina, vidrio, vinil, cartel, botones, calcomanías) y, si el color no tiene suficiente contraste (por ejemplo, un amarillo o un rosa pastel sobre blanco), lo oscurece o aclara **conservando el tono** hasta cumplir WCAG AA. Cada vez que compilas aparece un informe de contraste:
 
 ```
 ◆ Vitrina — Casa Lucero (EJEMPLO)
   Color de marca #6E2C3A → botón #6e2c3a, títulos #6e2c3a
   Contraste (WCAG AA):
-  ✓ Texto / terciopelo                   13.33:1  (mín. 4.5)
+  ✓ Texto / pared                        13.33:1  (mín. 4.5)
   ✓ Texto del botón / botón              10.07:1  (mín. 4.5)
   …
 ```
@@ -127,7 +132,8 @@ Un producto por línea, en el orden en que quieres que aparezcan:
 - `etiqueta` (opcional): `'nuevo'`, `'agotado'` u `'oferta'`.
 - Con `'oferta'` es obligatorio `precioAntes`, mayor que el precio: se muestra tachado.
 - Con `'agotado'`, el botón cambia a **«Avísame»** y el mensaje de WhatsApp pregunta cuándo vuelve.
-- `categoria` (opcional): agrupa la vitrina (p. ej. `'Lentes'`, `'Joyería'`) con un título por grupo y accesos rápidos arriba. El orden de los grupos es el de aparición. Si ningún producto la tiene, la vitrina es una sola bandeja.
+- `categoria` (opcional): agrupa el escaparate (p. ej. `'Lentes'`, `'Joyería'`) en repisas con un título por grupo y accesos rápidos arriba. El orden de los grupos es el de aparición. Si ningún producto la tiene, el escaparate es una sola repisa.
+- `destacado` (opcional): la pieza que va al frente del escaparate. Solo una; si ninguna lo tiene, se destaca la primera.
 - `foto` (opcional): si falta, se muestra un hueco con «Foto pronto».
 - `fotoAlt` (opcional): describe la foto para personas con lector de pantalla. Si no lo pones, se usa el nombre.
 
@@ -146,6 +152,12 @@ npm run build        # genera dist/, revisa cliente/ y muestra el informe de con
 npm run probar-csp   # sirve dist/ en http://localhost:4322 con las cabeceras de seguridad de Netlify
 ```
 
+Para probar el cálculo del cartel «Abierto ahora» (horarios que cruzan la medianoche, zonas horarias, días sin entrada):
+
+```bash
+node --test pruebas/cartel.test.mjs
+```
+
 Si algo está mal (una foto que no existe, un número de WhatsApp con espacios, una oferta sin precio anterior…), `npm run build` se detiene y te dice exactamente qué corregir:
 
 ```
@@ -155,6 +167,7 @@ Si algo está mal (una foto que no existe, un número de WhatsApp con espacios, 
 
 **Lista final antes de entregar:**
 - [ ] `esEjemplo` está en `false` o eliminado (desaparece el aviso de demostración).
+- [ ] El cartel de la puerta dice «Abierto ahora» o «Cerrado» según el horario real (revisa `horarioSemanal` y `zonaHoraria`).
 - [ ] Tocaste «Lo quiero» en un producto desde tu celular y se abrió el WhatsApp del cliente con el mensaje correcto.
 - [ ] El enlace de Google Maps abre el lugar correcto.
 - [ ] `url` es la dirección real del sitio.
@@ -195,10 +208,21 @@ netlify deploy --dir=dist --prod    # publicación final
 | `npm run build` | Valida `cliente/`, muestra el informe de contraste y genera el sitio en `dist/`. |
 | `npm run dev:extremo` | Igual que `dev`, pero con datos del peor caso realista (nombres larguísimos, precios de miles, dirección con referencias…) de `pruebas/datos-extremos.ts`. Solo en desarrollo: nunca se publica. |
 | `npm run dev:uno` | Igual que `dev`, con un solo producto. |
+| `node --test pruebas/cartel.test.mjs` | Prueba el cálculo del cartel «Abierto ahora» / «Cerrado». |
 | `npm run probar-csp` | Sirve `dist/` con las mismas cabeceras de `netlify.toml` (<http://localhost:4322>). |
 | `npm run check` | Revisión de tipos (detecta errores en `config.ts` y `productos.ts`). |
 | `npm run capturas` | Toma capturas en celular y escritorio en `docs/capturas/` y revisa la consola en busca de errores de CSP. Requiere Playwright: `npm i -D playwright && npx playwright install chromium`. |
 | `npm run fotos-ejemplo` | Vuelve a generar las imágenes del cliente de ejemplo. No se usa con clientes reales. |
+
+> **Windows (PowerShell):** `dev:extremo` y `dev:uno` usan la sintaxis `VAR=valor comando`, que PowerShell no entiende. Ahí corre el equivalente a mano:
+>
+> ```powershell
+> $env:VITRINA_DATOS='extremo'; npx astro dev     # peor caso
+> $env:VITRINA_DATOS='uno'; npx astro dev         # un solo producto
+> Remove-Item Env:VITRINA_DATOS                   # para volver a los datos normales
+> ```
+
+> **Capturas:** `npm run capturas` necesita Playwright, que no viene instalado. Instálalo una vez con `npm i -D playwright` y `npx playwright install chromium`.
 
 ## Estructura del proyecto
 
@@ -207,12 +231,12 @@ cliente/                 ← LO ÚNICO QUE CAMBIA POR CLIENTE
 src/
 ├── pages/index.astro    página única (portada, catálogo, nosotros, contacto)
 ├── pages/tema.css.ts    genera /tema.css con los colores y las fuentes de la marca
-├── components/          secciones de la página
+├── components/          secciones de la página (fachada, escaparate, nosotros, contacto, pie)
+├── scripts/             JS de mejora progresiva (Lenis, cartel de abierto, riel)
 ├── layouts/Base.astro   <head>: SEO, og:image, favicons, datos estructurados
-└── …
-pruebas/                 datos del peor caso para probar la plantilla (solo desarrollo)
 ├── plantilla/           validación, paleta accesible, tipografías, enlaces de WhatsApp
 └── styles/global.css    diseño base (usa las variables de tema.css)
+pruebas/                 datos del peor caso y prueba del cartel (solo desarrollo)
 scripts/                 fotos de ejemplo, servidor con CSP, capturas
 netlify.toml             compilación y cabeceras de seguridad
 ```
@@ -221,7 +245,7 @@ netlify.toml             compilación y cabeceras de seguridad
 
 `netlify.toml` aplica a todo el sitio:
 
-- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; …; frame-ancestors 'none'`. La página no carga ni ejecuta JavaScript, y tampoco usa estilos en línea.
+- `Content-Security-Policy`: `default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; …; frame-ancestors 'none'`. La página solo ejecuta scripts servidos desde el propio sitio (Lenis, cartel de abierto y riel): no hay scripts en línea ni de terceros, y tampoco estilos en línea. El rediseño no aflojó la política.
 - `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security` y `Cross-Origin-Opener-Policy`.
 - Caché de un año para `/_astro/*`: los archivos llevan una huella en el nombre, así que los cambios se ven al instante.
 
@@ -229,5 +253,5 @@ Si en el futuro agregas algo externo (por ejemplo, Google Analytics o un mapa in
 
 ## Licencias
 
-- Tipografías: Marcellus, Albert Sans, Young Serif, Hanken Grotesk, Bricolage Grotesque y Figtree, todas con licencia SIL Open Font License, distribuidas mediante [Fontsource](https://fontsource.org).
+- Tipografías: Antonio, Albert Sans, Lilita One, Hanken Grotesk, Anton y Figtree, todas con licencia SIL Open Font License, distribuidas mediante [Fontsource](https://fontsource.org).
 - Imágenes de ejemplo: ilustraciones generadas por `scripts/generar-fotos-ejemplo.mjs`, sin restricciones de uso (cada archivo lleva su origen en los metadatos).

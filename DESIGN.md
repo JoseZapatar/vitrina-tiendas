@@ -1,321 +1,425 @@
 ---
 name: Vitrina
-description: Plantilla de tienda de una página: un mostrador de vidrio sobre terciopelo del color de cada marca, con etiquetas colgantes y pedido por WhatsApp.
+description: "Plantilla de tienda de una página: la fachada de una tienda de barrio, con cortina metálica del color de la marca que sube con el scroll y un escaparate de vidrio con precios en letras de vinil. Los colores de abajo son la instancia de Casa Lucero (marca #6E2C3A, acento #C9A35B, fondo oscuro); la plantilla los deriva de cada cliente."
 colors:
-  terciopelo: "#4b1623"
-  terciopelo-brillo: "#612733"
-  terciopelo-hueco: "#380815"
-  terciopelo-profundo: "#2d050f"
-  sobre-terciopelo: "#fdf2f3"
-  sobre-terciopelo-suave: "#d9c5c7"
-  metal: "#c9a35b"
-  metal-claro: "#d9bb83"
-  metal-oscuro: "#b38d45"
-  sobre-metal: "#2a0810"
-  etiqueta: "#fffcfc"
-  tinta: "#2d181c"
-  tinta-suave: "#6a5457"
+  pared: "#f9e1e4"
+  pared-sombra: "#e9cccf"
+  sobre-pared: "#291317"
+  cortina: "#6e2c3a"
+  cortina-luz: "#7d404b"
+  cortina-sombra: "#561626"
+  sobre-cortina: "#fff6f7"
+  vidrio: "#201819"
+  vinil: "#f9f4f4"
+  marco: "#887d7e"
+  acera: "#c5bbbc"
+  sobre-acera: "#2e1c1f"
+  cartel: "#936f24"
+  sobre-cartel: "#ffffff"
   precio: "#6e2c3a"
-  precio-oferta: "#6e2c3a"
   boton: "#6e2c3a"
   sobre-boton: "#ffffff"
-  marca: "#6e2c3a"
-  acento: "#c9a35b"
-  insignia-oferta: "#6e2c3a"
-  sobre-insignia-oferta: "#ffffff"
-  insignia-agotado: "#2d181c"
-  sobre-insignia-agotado: "#fffcfc"
+  foco: "#35171d"
 typography:
   display:
-    fontFamily: "Marcellus, Georgia, serif"
-    fontSize: "clamp(2.1rem, 10vw, 4.25rem)"
-    fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: "0.01em"
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "clamp(2.6rem, 12vw, 4.4rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "0.02em"
+  display-medio:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "clamp(2.2rem, 9.5vw, 3.8rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "0.02em"
+  display-largo:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "clamp(1.9rem, 7.5vw, 3.4rem)"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "0.02em"
+  display-xl:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "clamp(1.45rem, 5vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "0.02em"
   headline:
-    fontFamily: "Marcellus, Georgia, serif"
-    fontSize: "clamp(1.75rem, 6.5vw, 2.75rem)"
-    fontWeight: 400
-    lineHeight: 1.15
-    letterSpacing: "0.01em"
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "clamp(2rem, 6.5vw, 3.6rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.02em"
+  placa:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "clamp(1.7rem, 5vw, 2.4rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+  rotulo-grande:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.02em"
   title:
-    fontFamily: "Marcellus, Georgia, serif"
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.02em"
+  rotulo-chico:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
     fontSize: "1.3rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.02em"
+  liston:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.15rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.02em"
+  price-destacado:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.7rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+    fontFeature: "tnum"
+  price:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.55rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+    fontFeature: "tnum"
+  product-name-destacado-ancho:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.45rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+  product-name-ancho:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+  product-name-destacado:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.2rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+  product-name:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.02em"
+  vinil-chico:
+    fontFamily: "Antonio Variable, Impact, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 700
+    lineHeight: 1.2
+    letterSpacing: "0.02em"
+  lead-ancho:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "1.2rem"
     fontWeight: 400
-    lineHeight: 1.3
-    letterSpacing: "0.01em"
+    lineHeight: 1.4
+  lead:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "1.05rem"
+    fontWeight: 400
+    lineHeight: 1.65
   body:
     fontFamily: "Albert Sans Variable, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
-  tag-name:
-    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
-    lineHeight: 1.35
-  price:
-    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 750
-    fontFeature: "tnum"
   label:
     fontFamily: "Albert Sans Variable, system-ui, sans-serif"
-    fontSize: "0.75rem"
+    fontSize: "0.95rem"
     fontWeight: 700
     lineHeight: 1.2
-    letterSpacing: "0.04em"
+  label-chico:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  caption:
+    fontFamily: "Albert Sans Variable, system-ui, sans-serif"
+    fontSize: "0.85rem"
+    fontWeight: 600
+    lineHeight: 1.3
 rounded:
-  placa: "6px"
-  foto: "8px"
-  boton: "10px"
-  hueco: "12px"
-  mostrador: "18px"
-  pastilla: "999px"
+  pedir: "0.2rem"
+  boton: "0.25rem"
+  placa: "0.75rem"
+  lupa: "50%"
 spacing:
-  hueco-marco: "6px"
   gutter: "1.25rem"
-  gutter-ancho: "2rem"
-  bandeja: "3rem"
-  seccion: "4rem"
-  seccion-ancha: "5.5rem"
-  contenedor: "1200px"
+  separacion: "3.5rem"
+  separacion-ancha: "5.5rem"
+  ancho: "72rem"
+  alto-encabezado: "3.5rem"
+  toque: "2.75rem"
+  caja: "1.25rem"
+  liston: "3.75rem"
+  perfil-riel: "0.4375rem"
 components:
-  button-metal:
-    backgroundColor: "{colors.metal}"
-    textColor: "{colors.sobre-metal}"
-    rounded: "{rounded.boton}"
-    padding: "0.7rem 1.3rem"
-    height: "48px"
-  button-claro:
-    textColor: "{colors.sobre-terciopelo}"
-    rounded: "{rounded.boton}"
-    padding: "0.7rem 1.3rem"
-    height: "48px"
-  button-etiqueta:
+  boton:
     backgroundColor: "{colors.boton}"
     textColor: "{colors.sobre-boton}"
+    typography: "{typography.label}"
     rounded: "{rounded.boton}"
-    padding: "0.55rem 0.75rem"
-    height: "44px"
-  button-contorno:
-    textColor: "{colors.precio}"
+    padding: "0 1.25rem"
+    height: "3rem"
+  encabezado-whatsapp:
+    backgroundColor: "{colors.boton}"
+    textColor: "{colors.sobre-boton}"
+    typography: "{typography.label}"
     rounded: "{rounded.boton}"
-    padding: "0.55rem 0.75rem"
-    height: "44px"
+    padding: "0 1rem"
+    height: "2.75rem"
+  cortina-boton:
+    backgroundColor: "{colors.sobre-cortina}"
+    textColor: "{colors.cortina}"
+    typography: "{typography.label-chico}"
+    rounded: "{rounded.boton}"
+    padding: "0.4rem 0.8rem"
+    height: "2.75rem"
+  pedir:
+    backgroundColor: "{colors.vinil}"
+    textColor: "{colors.vidrio}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pedir}"
+    padding: "0 0.75rem"
+    height: "2.75rem"
+  pedir-contorno:
+    backgroundColor: "{colors.vidrio}"
+    textColor: "{colors.vinil}"
+    rounded: "{rounded.pedir}"
+  pedir-activo:
+    backgroundColor: "{colors.sobre-cortina}"
+    textColor: "{colors.cortina}"
+  cortina-liston:
+    backgroundColor: "{colors.cortina}"
+    textColor: "{colors.sobre-cortina}"
+    typography: "{typography.liston}"
+    padding: "0.5rem 0.75rem"
+    height: "{spacing.liston}"
+  vidrio:
+    backgroundColor: "{colors.vidrio}"
+    textColor: "{colors.vinil}"
+  calcomania:
+    backgroundColor: "{colors.cortina}"
+    textColor: "{colors.sobre-cortina}"
+    padding: "0.15rem 0.55rem"
+  calcomania-nuevo:
+    backgroundColor: "{colors.cartel}"
+    textColor: "{colors.sobre-cartel}"
+  calcomania-agotado:
+    backgroundColor: "{colors.vinil}"
+    textColor: "{colors.vidrio}"
+  cartel:
+    backgroundColor: "{colors.cartel}"
+    textColor: "{colors.sobre-cartel}"
+    typography: "{typography.label-chico}"
+    padding: "0.5rem 0.7rem"
+    height: "2.75rem"
+  riel:
+    backgroundColor: "{colors.marco}"
+    width: "{spacing.perfil-riel}"
+  riel-ficha-activa:
+    backgroundColor: "{colors.boton}"
+    textColor: "{colors.sobre-boton}"
   placa:
-    backgroundColor: "{colors.metal}"
-    textColor: "{colors.sobre-metal}"
-    typography: "{typography.display}"
+    backgroundColor: "{colors.cortina}"
+    textColor: "{colors.sobre-cortina}"
+    typography: "{typography.placa}"
     rounded: "{rounded.placa}"
-    padding: "0.6rem 1.1rem 0.7rem"
-  hueco:
-    backgroundColor: "{colors.terciopelo-hueco}"
-    rounded: "{rounded.hueco}"
-    padding: "{spacing.hueco-marco}"
-  colgante:
-    backgroundColor: "{colors.etiqueta}"
-    textColor: "{colors.tinta}"
-    typography: "{typography.tag-name}"
-    padding: "1rem 0.75rem 0.7rem"
-    width: "86%"
-  insignia-nuevo:
-    backgroundColor: "{colors.metal}"
-    textColor: "{colors.sobre-metal}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pastilla}"
-    padding: "0.3rem 0.6rem"
-  insignia-oferta:
-    backgroundColor: "{colors.insignia-oferta}"
-    textColor: "{colors.sobre-insignia-oferta}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pastilla}"
-    padding: "0.3rem 0.6rem"
-  insignia-agotado:
-    backgroundColor: "{colors.insignia-agotado}"
-    textColor: "{colors.sobre-insignia-agotado}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pastilla}"
-    padding: "0.3rem 0.6rem"
-  chip-categoria:
-    textColor: "{colors.sobre-terciopelo}"
-    rounded: "{rounded.pastilla}"
-    padding: "0 0.85rem"
-    height: "44px"
-  tarjeta:
-    backgroundColor: "{colors.etiqueta}"
-    textColor: "{colors.tinta}"
-    rounded: "{rounded.boton}"
-    padding: "1.5rem 1.25rem"
-  mostrador:
-    rounded: "{rounded.mostrador}"
-    padding: "0.5rem 0.5rem 1.5rem"
+    padding: "1.75rem 1.5rem"
+  vinil-destacado:
+    textColor: "{colors.precio}"
+    typography: "{typography.vinil-chico}"
+  horario-puerta:
+    backgroundColor: "{colors.cartel}"
+    textColor: "{colors.sobre-cartel}"
+    padding: "1.5rem"
+  pie:
+    backgroundColor: "{colors.acera}"
+    textColor: "{colors.sobre-acera}"
+  pie-losa:
+    backgroundColor: "{colors.acera}"
+    textColor: "{colors.sobre-acera}"
+    padding: "1rem 1.25rem"
 ---
 
 # Design System: Vitrina
 
 ## Overview
 
-**Creative North Star: "El mostrador de vidrio del joyero"**
+**Creative North Star: "La cortina de la tienda"**
 
-Toda la página es un solo mostrador de óptica o joyería visto desde arriba. Un terciopelo en el tono profundo del color de la marca cubre la página entera; encima, un vidrio cuyo borde es una línea de luz encierra las bandejas; en ellas, cada producto descansa en un hueco hundido y lleva colgada de un hilo una etiqueta de papel blanco con su nombre, su precio y «Lo quiero». El nombre de la tienda está grabado en una placa de metal del color de acento. El sistema es material, no decorativo: cada superficie es una de esas cuatro cosas (terciopelo, vidrio, papel, metal) y se comporta como tal.
+La página es la fachada de una tienda de barrio vista desde la acera. Arriba, la marquesina con el nombre pintado en la pared; debajo, el escaparate de vidrio con marco de aluminio, con la parte alta tapada por una cortina metálica de lámina ondulada pintada en el color de la marca, que sube a medida que se baja por la página y deja ver las piezas con sus precios rotulados en vinil. El cartel «Abierto ahora» cuelga de la marquesina, bajo la frase; la puerta de vidrio del frente lleva su jaladera y el horario rotulado; más abajo está el letrero pintado de «Nosotros», la placa de la dirección, el horario de la puerta y, al final, la acera de concreto. Cada superficie es un material de una fachada real: pared repellada, lámina pintada, vidrio, aluminio, vinil recortado, concreto.
 
-Es una plantilla: no tiene paleta fija. Los colores de este archivo son los del cliente de ejemplo («Casa Lucero», marca #6E2C3A, acento #C9A35B, terciopelo oscuro, fuentes «elegante»); lo normativo son los **nombres de los tokens y las reglas que los derivan** del color de marca de cada cliente, en OKLCH y con contraste WCAG AA comprobado al compilar. Del mismo modo, la tipografía se elige por cliente entre tres combinaciones cerradas. Un cliente nuevo es configuración, nunca CSS nuevo.
+Es una plantilla: no hay ningún color de cliente escrito en CSS. `src/plantilla/color.ts` deriva toda la paleta en tiempo de compilación a partir de tres entradas de `cliente/config.ts` (`marca.color`, `marca.acento`, `marca.fondo`) y ajusta cada par texto/fondo hasta cumplir WCAG AA (4.5:1 texto, 3:1 elementos no textuales, 7:1 el texto sobre la pared). El resultado se sirve como `/tema.css` (archivo aparte por la CSP `style-src 'self'`). Los valores hex de este documento son la instancia de Casa Lucero; lo normativo es el papel de cada token y su regla de derivación. `marca.fondo` solo cambia el vidrio: `oscuro` es vidrio ahumado con vinil claro, `claro` es vidrio casi transparente con vinil oscuro; la pared siempre es clara, así que la página declara `color-scheme: light` y solo el vidrio ahumado declara `dark`.
 
-La densidad es la de una vitrina llena pero ordenada: dos huecos por fila en celular, tres en tableta, cuatro en escritorio, con la pieza destacada ocupando 2×2 huecos dentro de la misma bandeja. El movimiento es escaso y físico: la etiqueta se endereza al pasar el cursor, un destello cruza el vidrio una sola vez al cargar. No hay JavaScript en el navegador ni estilos en línea: todo vive en `global.css` y en `/tema.css`, generado al compilar.
+La densidad es la de un escaparate lleno pero ordenado: dos columnas de piezas en celular, cuatro en escritorio, precios grandes, nada de tarjetas blancas. El movimiento es solo de transform y está ligado al scroll; la página se lee completa sin JavaScript y sin animaciones.
 
 **Key Characteristics:**
-- Terciopelo del tono de la marca de borde a borde; nunca un fondo blanco o gris neutro.
-- Cuatro materiales con papel fijo: terciopelo (fondo), vidrio (borde de luz), papel (etiqueta, tarjeta), metal (placa, botón principal, insignia «Nuevo»).
-- Paleta derivada en OKLCH desde la marca, con contraste AA ajustado automáticamente.
-- Tres combinaciones tipográficas por cliente; los títulos siempre van en la fuente de rótulo.
-- Cero JavaScript de navegador y CSP estricta: sin estilos ni scripts en línea.
+- Pared repellada clara tintada del color de marca como suelo de toda la página.
+- La marca a croma completo vive en la cortina, los botones, los precios y las calcomanías; el vidrio es casi neutro.
+- Letras de vinil: planas, sin sombra, sin relleno de fondo, bordes nítidos, siempre en mayúsculas con la fuente de rótulo.
+- Aluminio solo como material de fachada: marcos de los vidrios, caja de la cortina, repisas bajo las fotos y el perfil del riel.
+- Tres combinaciones tipográficas de rótulo + sans de trabajo, elegidas por config.
+- Movimiento ligado al scroll, solo transform, con estado final legible sin soporte, con movimiento reducido o con foco de teclado.
 
 ## Colors
 
-Una familia monocroma en el tono de la marca (terciopelo y sus textos) más dos materiales contrastantes: el metal del acento y el papel blanco apenas teñido de las etiquetas.
-
-Todas las fórmulas viven en `src/plantilla/color.ts` (`crearPaleta`) y se emiten como propiedades personalizadas por `src/pages/tema.css.ts`. Sea `H` el tono OKLCH de la marca y `c = min(croma de la marca, 0.11)`. `ajustar(color, fondos, mínimo)` mueve la luminosidad OKLCH en pasos de 0.01 (más oscuro sobre fondo claro, más claro sobre fondo oscuro), conservando tono y reduciendo croma si sale de sRGB, hasta cumplir el mínimo contra **todos** los fondos dados. El cliente elige `fondo: 'oscuro'` (terciopelo profundo) o `'claro'` (gamuza clara); entre paréntesis, los valores del modo claro.
+Paleta de fachada derivada de un solo color de marca: una pared clara con un rastro del tono, la marca pura en la lámina pintada, aluminio gris tibio, vidrio casi neutro y un acento para el cartel.
 
 ### Primary
-- **Terciopelo de marca** (terciopelo): fondo de toda la página. L 0.29, C 0.85c, H (claro: L 0.90, C 0.3c). Sobre él, un degradado radial de **Terciopelo con luz** (terciopelo-brillo: L 0.36, C 0.9c; claro L 0.95, C 0.22c) simula la luz del mostrador en la parte alta.
-- **Fondo de hueco** (terciopelo-hueco): el interior hundido de cada hueco de producto y de la foto de «Nosotros». L 0.23, C 0.8c (claro L 0.85, C 0.34c).
-- **Terciopelo a la sombra** (terciopelo-profundo): encabezado fijo y pie. L 0.20, C 0.7c (claro L 0.82, C 0.36c).
-- **Marca** (marca): el color del cliente sin tocar; sólo es fuente de derivación.
-- **Precio** (precio): la marca ajustada a ≥4.5:1 sobre la etiqueta. También colorea enlaces e íconos dentro de la tarjeta de contacto y el botón «Avísame». **precio-oferta** es el mismo valor a propósito.
-- **Botón de etiqueta** (boton): la marca ajustada a ≥3:1 sobre la etiqueta (es un objeto, no texto). Fondo de «Lo quiero» y de la insignia «Oferta» (insignia-oferta = boton). **sobre-boton** es el primero de blanco, tinta o negro que llegue a 4.5:1.
+- **Lámina pintada** (cortina): el color de marca tal cual, sin ajustar. Pinta las láminas de la cortina, el travesaño, la placa de la dirección, las calcomanías de oferta, la franja del precio tachado y el relleno de la pieza al presionar «Lo quiero». También es el color de `::selection`.
+- **Luz y sombra de la lámina** (cortina-luz, cortina-sombra): la marca +0.06 / −0.08 de luminosidad OKLCH, acercadas al color base lo necesario para que el texto sobre la cortina siga en 4.5:1. Solo forman las franjas de la lámina ondulada.
+- **Pintura de la marquesina** (precio): la marca oscurecida hasta 4.5:1 sobre la pared y su sombra. Nombre de la marquesina, títulos de Nosotros y Contacto, doble filete del letrero y los destacados de vinil de Nosotros.
+- **Botón de marca** (boton): la marca ajustada a 3:1 contra la pared. Botones sobre la pared, subrayado de la sección actual en la navegación, avance del riel, ficha activa y su nombre, `accent-color` y `caret-color`.
 
 ### Secondary
-- **Metal de la placa** (metal): el acento del cliente (por defecto oklch(0.78 0.1 80), un dorado) ajustado a ≥3:1 contra los cuatro terciopelos. Placa con el nombre, botón principal sobre el terciopelo, insignia «Nuevo», viñetas de «Nosotros» y la selección de texto. **metal-claro** (L +0.07, C ×0.8) y **metal-oscuro** (L −0.07) forman el degradado del metal pulido.
-- **Grabado** (sobre-metal): texto sobre el metal; el primero entre un tono de marca muy oscuro (L 0.20, C 0.6c), #111111 y blanco que alcance 4.5:1 sobre los tres metales.
+- **Cartel colgante** (cartel): el acento de la marca, ajustado a 3:1 contra la pared (sin acento, un ocre OKLCH 0.78/0.1/80). Cartel «Abierto ahora», horario de la puerta y calcomanía «Nuevo».
 
 ### Neutral
-- **Luz sobre terciopelo** (sobre-terciopelo): texto principal sobre el terciopelo, L 0.97, C 0.12c (claro L 0.22, C 0.4c), ajustado a **7:1** contra los cuatro terciopelos. También es la materia de las líneas de luz del vidrio (mezclada al 14–32 % con transparente) y del anillo de foco.
-- **Luz tenue** (sobre-terciopelo-suave): texto secundario, navegación, pie. L 0.84, C 0.25c (claro L 0.40), ajustado a 4.5:1.
-- **Papel de etiqueta** (etiqueta): blanco apenas teñido de la marca, L 0.993, C 0.04c. Etiquetas colgantes, tarjeta de contacto, aviso de ejemplo, enlace para saltar al contenido.
-- **Tinta** (tinta): texto sobre el papel, L 0.24, C 0.35c, ajustada a 7:1. Fondo de la insignia «Agotado» (insignia-agotado = tinta, con sobre-insignia-agotado = etiqueta).
-- **Tinta tenue** (tinta-suave): precio tachado, precio secundario, horario. L 0.47, C 0.3c, ajustada a 4.5:1.
-- **Sombras**: negro puro con alfa (`rgb(0 0 0 / 0.25–0.8)`); los brillos, blanco con alfa (0.35–0.4). Son las únicas literales de color en `global.css`.
+- **Pared repellada** (pared): OKLCH 0.93 con el 28 % del croma de marca (tope 0.11). Fondo de toda la página, bajo una textura de ruido fija.
+- **Sombra de la pared** (pared-sombra): OKLCH 0.87. Banda de la marquesina y canal de la barra de scroll.
+- **Tinta sobre pared** (sobre-pared): casi negro del tono de marca, 7:1 sobre pared y sombra. Texto corrido, aviso del ejemplo, borde de la caja de la cortina, cantos del riel y nombres de las fichas.
+- **Vidrio** (vidrio): ahumado OKLCH 0.22 (oscuro) o casi transparente OKLCH 0.95 (claro), con croma mínimo. El plano del escaparate y de la ventana de Nosotros.
+- **Vinil** (vinil): el texto sobre el vidrio, 4.5:1 contra el vidrio y contra su reflejo. Nombres, precios, bordes de categorías, jaladera y horario rotulado de la puerta, borde del cartel y calcomanía «Agotado».
+- **Aluminio** (marco): gris tibio OKLCH 0.6, 3:1 contra la pared. Marcos de vidrio, caja de la cortina, repisa bajo cada foto, perfil y fichas del riel, barra de scroll.
+- **Concreto** (acera) y **Tinta de acera** (sobre-acera): el pie, con juntas de dilatación cada 7rem y una losa lisa bajo el texto.
+- **Anillo de foco** (foco): 3:1 sobre pared y acera; sobre cortina, vidrio o cartel el foco toma el color del texto de esa superficie.
 
 ### Named Rules
-**The Derivation Rule.** Ningún color de cliente se escribe en CSS. Toda superficie y todo texto usan un token de `/tema.css`; los únicos literales permitidos son el negro y el blanco con alfa de sombras y brillos.
+**The Derivación Rule.** Ningún hex de cliente se escribe en CSS ni en componentes. Todo color nuevo es un token calculado en `crearPaleta` desde marca, acento y fondo, y entra en `paresDeContraste` con su mínimo.
 
-**The Contrast-at-Build Rule.** Cada par texto/fondo nuevo se añade a `paresDeContraste` con su mínimo (4.5 texto, 3 objeto) y se deriva con `ajustar` contra todos los fondos donde puede caer. Si una marca no llega, se corrige la luminosidad, nunca se acepta el fallo.
+**The Oferta Sin Rojo Rule.** Una oferta se marca con el precio anterior tachado sobre una franja de cortina y con la calcomanía en el color de la marca. Nunca rojo de mercado, nunca un color fuera de la paleta.
 
-**The No-Market-Red Rule.** La oferta se marca con el precio tachado y la insignia en el color de la marca. No existe un rojo de oferta.
+**The Vidrio Neutro Rule.** El vidrio queda casi sin croma para que la marca se lea en la cortina, los precios y los botones; el producto se ve a través de él sin tinte.
 
 ## Typography
 
-**Display Font:** Marcellus (con Georgia, serif) en la combinación «elegante»
-**Body Font:** Albert Sans Variable (con system-ui, sans-serif)
+**Display Font:** de rótulo según config: Antonio Variable 700 (elegante), Lilita One 400 (calida) o Anton 400 (moderna), con respaldo Impact, sans-serif
+**Body Font:** sans de trabajo según config: Albert Sans Variable (elegante), Hanken Grotesk Variable (calida) o Figtree Variable (moderna), con respaldo system-ui, sans-serif
 
-Combinaciones seleccionables por cliente (`cliente/config.ts` → `marca.fuentes`), servidas como woff2 desde el propio sitio vía `@fontsource` con `font-display: swap`:
-
-| Clave | Títulos | Peso / tracking de títulos | Texto |
-|---|---|---|---|
-| `elegante` | Marcellus | 400 / 0.01em | Albert Sans Variable |
-| `calida` | Young Serif | 400 / −0.01em | Hanken Grotesk Variable |
-| `moderna` | Bricolage Grotesque Variable | 620 / −0.03em | Figtree Variable |
-
-Se exponen como `--fuente-titulos`, `--fuente-texto`, `--peso-titulos` y `--tracking-titulos`; los componentes nunca nombran una familia directamente.
-
-**Character:** Rótulo de joyero grabado para los nombres y títulos, sans clara y legible para precios, etiquetas y texto corrido.
+**Character:** Letra de rótulo pintado o de vinil recortado para todo lo que en una fachada real estaría rotulado (nombre, títulos, nombres de pieza, precios, calcomanías, destacados), siempre en mayúsculas; sans de trabajo para leer. Las tres combinaciones comparten roles, tamaños y escala; solo cambian familia, peso de títulos y tracking (0.02em, 0.01em, 0.015em). Las fuentes se sirven desde el propio sitio. Los valores de la frontmatter son la combinación elegante.
 
 ### Hierarchy
-- **Display** (peso de títulos, clamp(2.1rem, 10vw, 4.25rem), 1.12): sólo el nombre del negocio en la placa. Se reduce a clamp(1.75rem, 7.4vw, 3.25rem) si el nombre pasa de 18 caracteres y a clamp(1.45rem, 6vw, 2.5rem) si pasa de 32, para que la placa nunca ocupe media pantalla.
-- **Headline** (peso de títulos, clamp(1.75rem, 6.5vw, 2.75rem), 1.15): título de la vitrina y de cada sección. La dirección en la tarjeta de contacto usa la misma voz a clamp(1.5rem, 5.5vw, 2.5rem), 1.2.
-- **Title** (peso de títulos, 1.3rem, 1.3): nombre de cada bandeja, con filete de luz debajo. El nombre en el encabezado (1.2rem) y en el pie (1.5rem) usan la fuente de títulos con alto de línea ≥1.3 para no recortar tildes de mayúsculas.
-- **Body** (400, 1rem, 1.6): texto corrido; «Nosotros» a 1.0625rem, la frase de portada a clamp(1rem, 4vw, 1.25rem) con 36ch máximo. Subtítulos a 0.9375rem, 52ch máximo.
-- **Nombre en etiqueta** (600, 0.9375rem → 1rem desde 720px, 1.35): reserva dos líneas para que todas las etiquetas de una fila se alineen.
-- **Precio** (750, 1.125rem → 1.1875rem, cifras tabulares): el elemento más pesado de la etiqueta. Precio anterior tachado a 0.875rem, 500, en tinta tenue.
-- **Label** (700, 0.75rem, 0.04em): insignias Nuevo / Oferta / Agotado, en tipo de frase, no en mayúsculas.
-- **Botón** (650, 0.975rem; 0.9rem en etiqueta y en botón chico).
+- **Display** (rótulo, clamp(2.6rem, 12vw, 4.4rem), 0.95): el nombre de la tienda en la marquesina, en color precio. Baja a tres escalones según el largo del nombre (medio más de 14 caracteres, largo más de 24, xl más de 40) para no partir palabras.
+- **Headline** (rótulo, clamp(2rem, 6.5vw, 3.6rem), 1): título del escaparate, de Nosotros y de Contacto.
+- **Placa** (rótulo, clamp(1.7rem, 5vw, 2.4rem), 1.1): la dirección en la placa; si es larga pasa a la sans 700 en lead-ancho.
+- **Rótulo grande** (rótulo, 2rem, 1): el rótulo del travesaño en escritorio y el precio de la pieza destacada en escritorio.
+- **Title** (rótulo, 1.5rem, 1): títulos de repisa (con un filete de vinil al 40 % que corre hasta el borde), horario, pedidos y el nombre de la tienda en el pie (1.1 de interlínea).
+- **Rótulo chico** (rótulo, 1.3rem, 1): el nombre en el encabezado, el rótulo de bahía vacía y el título rotulado en la puerta.
+- **Travesaño** (rótulo, 1.15rem, 1): «Pedidos al WhatsApp» en celular.
+- **Price** (rótulo, 1.55rem, 1.1, cifras tabulares): el precio en vinil; 1.7rem en la pieza destacada (2rem desde 960px).
+- **Product name** (rótulo, 1.1rem, 1.1): nombre de la pieza, con guiones automáticos; 1.25rem desde 960px. En la destacada, 1.2rem y 1.45rem.
+- **Vinil chico** (rótulo, 1.05rem, 1.2): destacados de Nosotros y precio anterior tachado.
+- **Lead** (sans 400, 1.05rem, 1.65): el letrero de Nosotros con 62ch de medida, y la frase de la marquesina (1.4 de interlínea), que sube a lead-ancho (1.2rem) desde 900px.
+- **Body** (sans 400, 1rem, 1.6): texto corrido, horario, subtítulo de la vitrina en escritorio.
+- **Label** (sans 700, 0.95rem, 1.2): botones, categorías, «Lo quiero», navegación (600). Sin mayúsculas forzadas.
+- **Label chico** (sans 700, 0.9rem, 1.2): cartel, botón del travesaño en celular, subtítulo de la vitrina en celular, texto legal del pie.
+- **Caption** (sans 600, 0.85rem, 1.3): precio secundario, «Foto pronto», renglones del horario rotulado en la puerta y aviso del sitio de ejemplo (1.4); en rótulo mayúsculas, el nombre de cada ficha del riel.
 
 ### Named Rules
-**The Engraved-Name Rule.** La fuente de títulos sólo nombra cosas: el negocio, la vitrina, las bandejas, las secciones, la dirección. Precios, botones y etiquetas van siempre en la fuente de texto.
+**The Rotulado Rule.** Lo que en una tienda estaría pintado o rotulado va en la fuente de rótulo y en mayúsculas; lo que se lee de corrido va en la sans. No hay un tercer estilo.
 
-**The Tabular-Price Rule.** Todo número que se compara (precio, cuenta de categoría, horario) usa `font-variant-numeric: tabular-nums`.
+**The Tres Combinaciones Rule.** Una tienda elige `elegante`, `calida` o `moderna`; ningún componente fija una familia, peso o tracking de títulos: usan `--fuente-titulos`, `--peso-titulos` y `--tracking-titulos`.
 
 ## Layout
 
-Contenedor único de 1200px máximo con margen lateral de 1.25rem (2rem desde 720px). La página es una columna: aviso de ejemplo, encabezado fijo delgado (3.75rem de alto mínimo), zona de la placa, la vitrina, «Nosotros», contacto y pie.
+Una columna de fachada centrada: contenedor de `min(100% - 2 × gutter, 72rem)` con gutter de 1.25rem. Las secciones se separan 3.5rem en celular y 5.5rem desde 900px. Encabezado fijo arriba de 3.5rem.
 
-- **Placa:** en celular, placa arriba y frase y acciones debajo; desde 900px, rejilla `auto | 1fr` con la placa a la izquierda y el texto alineado a su base, 2.5rem de separación.
-- **Mostrador:** un solo vidrio contiene todas las bandejas; en celular sangra 0.5rem hacia los márgenes para ganar ancho. Bandejas separadas 3rem.
-- **Huecos:** 2 columnas (gap 1.75rem × 0.75rem) → 3 columnas desde 720px (2.5rem × 1.25rem) → 4 columnas desde 1100px con `grid-auto-flow: row dense`. La pieza destacada ocupa la fila completa en celular y 2×2 huecos desde 720px, dentro de la misma bandeja.
-- **Secciones** sobre el terciopelo: 4rem de relleno vertical (5.5rem desde 900px), separadas por un filete de luz, no por cambios de fondo.
-- **Puntos de quiebre:** 720px (tableta), 860px (aparece la navegación), 900px (rejillas de dos columnas), 1100px (cuatro huecos).
-- Todo objetivo táctil mide al menos 44px; los botones principales 48px.
+La fachada se lee de arriba abajo como una tienda: marquesina (nombre, frase y el cartel colgado del dintel, en todos los anchos), luego el escaparate. La marquesina es una banda de pared-sombra con relleno de 0.7rem 0.9rem 0.8rem que crece a 1rem 2rem 1.1rem desde 900px; su alto lo da el contenido, cartel incluido. El escaparate es un solo vidrio dividido en dos partes sin costura: el frente y las repisas. El frente lleva la pieza destacada, la puerta (solo desde 960px: vidrio con marco de aluminio de 0.4rem, jaladera de vinil y horario rotulado, sin cartel) y dos piezas más; la cortina cubre la parte alta de esas bahías. Debajo del frente, nunca bajo la cortina, va la cabecera de la vitrina: título, subtítulo y categorías; desde 900px el título ocupa una columna propia y subtítulo y categorías se apilan a su lado. Desde 960px el frente es una rejilla de 2fr · 11rem · 2fr con la puerta al centro y cada bahía enmarcada en aluminio. Las repisas son flex con base fija (2 columnas, 4 desde 960px) y la última fila siempre centrada.
 
-**The First-Row Rule.** En celular el encabezado, la placa y la frase deben dejar ver la primera fila de etiquetas con «Lo quiero» dentro de 844px de alto; por eso en celular el botón «Ver la vitrina» se oculta y el encabezado sólo muestra el emblema cuando hay logo.
+La parte superior del vidrio reserva el alto de la caja (1.25rem) más el travesaño (3.75rem, 4rem desde 900px) para la cortina subida. Si el texto del botón del travesaño es largo, la fachada reserva más: más de 22 caracteres, 6.6rem en celular y 5.25rem en escritorio; más de 90, 7.8rem y 6.5rem.
+
+El riel es un perfil de aluminio fijo de 7px (0.4375rem) pegado al borde izquierdo del contenedor, en el margen y sin tocar el contenido, desde 2.5rem bajo el encabezado hasta el fondo de la pantalla. Lleva una ficha por sección, colocada a la altura relativa de esa sección en la página.
+
+Puntos de quiebre en uso: 640px (navegación visible), 720px (aviso largo), 900px (rejillas de Nosotros y Contacto, cabecera en dos columnas, separaciones anchas, cortina de escritorio), 960px (frente en tres columnas con puerta, repisas a cuatro), 1400px (nombres en las fichas del riel). Todo objetivo táctil mide al menos 2.75rem.
 
 ## Elevation & Depth
 
-La profundidad es física y se lee de arriba hacia abajo: el terciopelo es el plano base, los huecos se **hunden** en él (sombra interior), y el papel y el metal **descansan encima** (sombra exterior caída). El vidrio no tiene relleno: existe sólo como una línea de luz en su borde superior y un velo diagonal del 6 %. No hay sombras decorativas ni sombras desplazadas sólidas.
+Fachada plana. La profundidad viene de los materiales, no de sombras: franjas de luz y sombra en la lámina, reflejo diagonal en el vidrio, marcos gruesos, borde inferior más ancho como base del escaparate. Hay una única sombra, la que el escaparate (y la ventana de Nosotros) proyecta sobre la pared.
 
 ### Shadow Vocabulary
-- **Hundido** (`box-shadow: inset 0 3px 10px rgb(0 0 0 / 0.45), 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 14%, transparent)`): huecos de producto y foto de «Nosotros».
-- **Borde de vidrio** (`box-shadow: inset 0 1px 0 color-mix(in srgb, var(--sobre-terciopelo) 32%, transparent), 0 24px 40px -30px rgb(0 0 0 / 0.8)`): el mostrador. Versiones de 18–22 % separan encabezado, secciones y pie.
-- **Metal pulido** (`box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.25), 0 14px 28px -16px rgb(0 0 0 / 0.75)`): la placa; el botón de metal usa la misma idea a menor escala.
-- **Etiqueta colgada** (`filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.45))`): sigue el recorte de las esquinas del papel.
-- **Tarjeta apoyada** (`box-shadow: 0 22px 40px -22px rgb(0 0 0 / 0.8)`): tarjeta de contacto.
-- **Grabado** (`text-shadow: 0 1px 0 rgb(255 255 255 / 0.35), 0 -1px 0 rgb(0 0 0 / 0.12)`): sólo el nombre en la placa.
+- **Sombra del escaparate** (`box-shadow: 0 0.9rem 1.1rem -0.7rem color-mix(in srgb, var(--sobre-pared) 55%, transparent)`): solo bajo un vidrio enmarcado que cierra; el frente unido a repisas no la lleva.
 
 ### Named Rules
-**The Sunk-or-Resting Rule.** Todo objeto o está hundido en el terciopelo (huecos) o descansa sobre él (papel, metal). Nada flota con un resplandor de color ni con una sombra sólida desplazada.
+**The Vinil Plano Rule.** El vinil, las calcomanías, los botones y los letreros no llevan sombra. La única sombra es la del vidrio sobre la pared.
 
 ## Shapes
 
-Esquinas suaves y pequeñas que crecen con el tamaño del objeto: placa 6px (metal cortado), foto dentro del hueco 8px, botones y tarjeta 10px, hueco 12px, mostrador 18px. Las pastillas (999px) se reservan para insignias, categorías, redes y el emblema del logo. La etiqueta colgante es la única forma recortada: rectángulo con las dos esquinas superiores cortadas en chaflán de 14px (`clip-path`), un ojal de 0.55rem y un hilo de 1px que sube al borde del hueco. Las fotos son cuadradas (1:1) en los huecos; «Nosotros» usa 16:10 en celular y 4:5 en escritorio.
+Esquinas rectas por defecto: marcos, vidrios, letreros, calcomanías, categorías, fichas del riel y cartel son rectángulos. Los únicos redondeos son funcionales: 0.25rem en botones, 0.2rem en «Lo quiero» y en el cerrojo de la cortina, 0.75rem en la placa de dirección (una placa troquelada con filete interior) y el círculo de la lupa sobre la foto. Los bordes son gruesos y sólidos (2px en vinil, 0.3–0.6rem en marcos y letreros); el borde punteado marca lo que falta o lo provisional (rótulo de bahía vacía, foto ausente, renglones del horario). Las calcomanías van giradas −4° porque están pegadas a mano; el cartel cuelga recto del dintel, sin cordones, en todos los anchos.
 
 ## Components
 
 ### Buttons
-Táctiles y discretos: se elevan 1px al pasar el cursor y se hunden 1px al presionar (0.06s).
-- **Shape:** esquinas suaves (10px), alto mínimo 48px (44px en etiqueta y en la variante chica), ícono SVG a la izquierda con 0.5rem de separación.
-- **Metal (principal sobre el terciopelo):** degradado vertical metal-claro → metal → metal-oscuro, texto sobre-metal, brillo interior superior y sombra caída que se alarga al pasar el cursor.
-- **De etiqueta («Lo quiero»):** ancho completo dentro del papel, fondo boton, texto sobre-boton, ícono de WhatsApp. Al pasar el cursor, `brightness(1.1)` y una sombra corta teñida del propio botón.
-- **Contorno («Avísame», producto agotado):** transparente, texto precio, borde al 50 % que se completa al pasar el cursor.
-- **Claro (encabezado):** contorno de luz al 45 % sobre el terciopelo; en celular se reduce a un cuadrado de 44px con sólo el ícono y la etiqueta accesible.
-- **Enlaces de acción:** subrayado con desplazamiento 0.28em y grosor 1px; la variante con flecha la desplaza 3px al pasar el cursor.
+Directos y de trabajo, sin ornamento.
+- **Shape:** apenas redondeados (0.25rem); «Lo quiero» 0.2rem.
+- **Botón de marca:** fondo boton, texto sobre-boton, 700, alto 3rem (2.75rem en el encabezado). Hover con puntero fino: subrayado con 0.25em de separación.
+- **Botón de la cortina:** invertido (fondo sobre-cortina, texto cortina) porque la cortina ya es la marca. Un texto largo se parte en dos o tres líneas balanceadas, nunca con elipsis; en celular pasa a todo el ancho del travesaño y en escritorio no pasa de la mitad del vidrio menos 8.5rem, para no invadir la puerta del centro.
+- **«Lo quiero»:** placa de vinil (fondo vinil, texto vidrio) al pie de cada pieza; «Avísame» de una pieza agotada es la variante de contorno.
+- **Press:** todos escalan a 0.97 en 120ms con `cubic-bezier(0.23, 1, 0.32, 1)`.
 
 ### Chips
-- **Categorías de la vitrina:** pastillas de 44px con borde de luz al 35 %, nombre en 600 y la cuenta de piezas en luz tenue y cifras tabulares; al pasar el cursor el borde se completa y aparece un velo del 8 %.
-- **Insignias:** pastillas sobre la esquina superior izquierda de la foto, con anillo de papel de 2px. Nuevo = metal; Oferta = insignia-oferta; Agotado = insignia-agotado (la foto agotada se desatura al 85 % y baja a 65 % de opacidad).
+- **Categorías del escaparate:** contorno de vinil de 2px, 700, con el conteo en cifras tabulares; en hover se rellenan de vinil con texto vidrio.
 
 ### Cards / Containers
-- **Hueco:** marco de 6px en terciopelo-hueco, esquinas de 12px, sombra «Hundido». La foto se acerca a 1.03 al pasar el cursor (0.5s) y una lupa de papel en la esquina indica que abre la foto grande. Sin foto: estrella de cuatro puntas y «Foto pronto».
-- **Tarjeta de presentación (contacto):** papel de etiqueta, esquinas de 10px, sombra «Tarjeta apoyada», relleno 1.5rem × 1.25rem (2.25rem × 2.5rem desde 720px), dos columnas desde 900px. La dirección en fuente de títulos encabeza; el horario es una lista con filetes punteados de tinta al 22 %.
-- **Mostrador:** borde de 1px de luz al 20 %, esquinas de 18px, velo diagonal y sombra «Borde de vidrio».
+No hay tarjetas. Las piezas viven sobre el vidrio, cada foto sobre una repisa de aluminio de 0.45rem.
+- **Pieza:** foto cuadrada, nombre y precio en vinil, «Lo quiero» al pie.
+- **Pieza destacada:** vertical en todos los anchos, con foto apaisada 16:9 que la cortina tapa en parte al abrir la tienda; nombre y precio un escalón más grandes.
+- **Al presionar o enfocar «Lo quiero»:** la pieza se llena de cortina desde abajo (scaleY, 140ms → 200ms) y el texto pasa a sobre-cortina. Con movimiento reducido el relleno y el cambio de color son inmediatos.
+- **Agotado:** foto en gris al 85 % y opacidad 0.7, calcomanía de vinil invertida.
 
 ### Navigation
-- **Encabezado:** fijo, en terciopelo-profundo, con una línea de luz inferior. Emblema del logo sobre un círculo de papel y nombre en fuente de títulos. La navegación aparece desde 860px en luz tenue a 0.9375rem; al pasar el cursor el texto se aclara y un subrayado de 1px crece de izquierda a derecha (0.25s).
-- **Foco:** anillo de 3px en sobre-terciopelo con 3px de separación; dentro del papel (etiqueta, tarjeta) el anillo cambia a boton.
+- **Encabezado:** franja de pared de 3.5rem con filete inferior de tinta al 22 %; nombre en rótulo chico recortado con elipsis, enlaces sans 600 desde 640px con la sección actual subrayada 3px en color boton, botón de WhatsApp a la derecha.
+- **Riel:** perfil de aluminio de 7px con cantos de tinta al 45 %; el avance en color boton crece con el scroll. Cada sección es una ficha de aluminio de 0.9rem con borde de tinta, como un remache sobre el perfil; la de la sección actual se alarga ×1.5 y toma el color boton (200ms). Desde 1400px cada ficha lleva su nombre en letras de vinil a la izquierda del perfil, y el de la sección actual se rotula sobre una franja boton.
 
-### Placa (signature)
-El nombre del negocio grabado en metal: degradado a 160° de metal-claro a metal-oscuro, esquinas de 6px, relleno 0.6rem × 1.1rem (0.85rem × 1.4rem desde 900px), sombra «Metal pulido» y texto con sombra de grabado. Entra con un fundido corto (0.5s, desde 0.4 de opacidad). Es la única aparición del tamaño Display.
+### La cortina (signature)
+Caja de aluminio arriba con filete de tinta, láminas en `repeating-linear-gradient` de luz, cortina y sombra (0.1 / 0.4 / 0.3rem), travesaño en cortina con rótulo «Pedidos al WhatsApp», botón invertido y cerrojo colgante. Las láminas miden `clamp(8rem, 22svh, 24rem)` en celular y `clamp(11rem, 28svh, 18rem)` desde 900px, y cubren la parte alta de las bahías del frente. Con `animation-timeline` sube de −45 % a −100 % en los primeros 28svh de scroll, antes de que su borde llegue al encabezado. Por defecto (sin soporte o con movimiento reducido) ya está subida, y sube del todo en cuanto hay foco de teclado dentro del frente, para que nada enfocado quede tapado (WCAG 2.4.11). El travesaño queda siempre visible y alcanzable.
 
-### Etiqueta colgante (signature)
-Papel de 86 % del ancho del hueco, centrado y subido 0.6rem sobre su borde, colgado de un hilo y un ojal. Reposa inclinada (−1°, +1.2° en los huecos pares) y se endereza al pasar el cursor o al recibir foco (0.45s). Lleva, en este orden: nombre (dos líneas reservadas), precio (con el anterior tachado si hay oferta), precio secundario opcional y «Lo quiero» empujado al fondo para que todas las etiquetas de una fila alineen su botón.
+### Cartel colgante
+Uno solo por página. Placa de cartel con borde de vinil, ancha a su contenido (nunca más que la marquesina), con el reloj y el texto en label chico. Sin JS dice «Horario»; con JS se calcula del horario («Abierto ahora · cierra a las 6», «Cerrado · abre a las 9»). En todos los anchos cuelga de la marquesina, centrado 0.7rem bajo la frase, recto, sin cordones y fuera del recorrido de la cortina. Al presionar escala a 0.97. La puerta del frente no lleva cartel: solo su marco, la jaladera y el horario rotulado en vinil.
 
-### Destello del vidrio
-Una franja de luz al 9 %, inclinada −18°, cruza el mostrador una sola vez al cargar (1.6s, 0.2s de retraso). Con `prefers-reduced-motion: reduce` se anulan todas las animaciones y transiciones y el desplazamiento suave.
+### Letrero, placa y acera
+- **Letrero de Nosotros:** doble filete en color precio (0.3rem exterior, 2px interior a 0.35rem), título en precio. Los destacados son letras de vinil sueltas en color precio, sin relleno ni borde, separadas 1.5rem.
+- **Placa de dirección:** cortina con filete interior sobre-cortina a −0.6rem, dirección en rótulo (en sans 700 si es larga).
+- **Horario de la puerta:** cartel con renglones punteados y horas en cifras tabulares.
+- **Pie:** acera de concreto con borde superior de 0.6rem y juntas cada 7rem; el texto va sobre una losa lisa sin juntas, con canto de 2px de tinta de acera al 35 %.
+
+### Movimiento y JavaScript
+Todo el movimiento es transform u opacidad de color y respeta `prefers-reduced-motion`: con movimiento reducido las animaciones ligadas al scroll no se activan y las transiciones de presión, del relleno de la pieza y de las fichas del riel son inmediatas. Animaciones CSS ligadas al scroll: subida de la cortina, barrido del reflejo del vidrio (±5 % mientras cruza la pantalla) y avance del riel. El JS es mejora progresiva con CSP estricta (`script-src 'self'`, `style-src 'self'`, sin inline): Lenis con `syncTouch` (no se crea con movimiento reducido y se destruye si la preferencia cambia), el cartel calculado del horario y las fichas del riel por sección (posiciones medidas solo al cargar y al cambiar el tamaño). Sin JS la página usa scroll nativo y se lee completa.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** tomar todo color de un token de `/tema.css` (terciopelo, sobre-terciopelo, metal, etiqueta, tinta, precio, boton, insignia-*) y derivar los nuevos en `crearPaleta` con `ajustar`, registrándolos en `paresDeContraste`.
-- **Do** mantener el texto principal sobre el terciopelo a ≥7:1 y la tinta sobre el papel a ≥7:1; los textos secundarios a ≥4.5:1; botón y placa a ≥3:1 contra su fondo.
-- **Do** poner nombre, precio y «Lo quiero» siempre en papel de etiqueta, y el nombre del negocio siempre en la placa de metal.
-- **Do** usar la fuente de títulos sólo por medio de `--fuente-titulos`, `--peso-titulos` y `--tracking-titulos`, para que las tres combinaciones funcionen sin tocar CSS.
-- **Do** escribir todo estilo en `src/styles/global.css` (o en `/tema.css` si depende del cliente) e íconos como SVG en línea desde `Icono.astro`.
-- **Do** dar a todo objetivo táctil al menos 44px y anillo de foco visible.
+- **Do** derivar todo color nuevo en `crearPaleta` y registrarlo en `paresDeContraste` con su mínimo (4.5:1 texto, 3:1 no texto).
+- **Do** usar `--fuente-titulos`, `--peso-titulos` y `--tracking-titulos` para todo lo rotulado, en mayúsculas.
+- **Do** reservar el marco de aluminio grueso para los vidrios: escaparate, bahías, puerta y ventana de Nosotros.
+- **Do** invertir el botón sobre la cortina (fondo sobre-cortina, texto cortina) y dejar que su texto se parta en líneas, reservando el alto del travesaño según el largo.
+- **Do** dejar cada animación con su estado final legible por defecto y activarla solo dentro de `prefers-reduced-motion: no-preference` y `@supports (animation-timeline: view())`.
+- **Do** subir la cortina del todo cuando el foco de teclado entra en el frente.
+- **Do** mantener objetivos táctiles de al menos 2.75rem y la retroalimentación de presión en scale(0.97), 120ms.
 
 ### Don't:
-- **Don't** escribir valores hex de un cliente en el CSS ni fijar una paleta para la plantilla.
-- **Don't** usar estilos en línea, `<style>` en la página, scripts en línea ni JavaScript de navegador; la CSP es `style-src 'self'` y `script-src 'self'`.
-- **Don't** cargar fuentes desde Google Fonts u otro CDN; se sirven desde el sitio.
-- **Don't** marcar ofertas con rojo: la oferta es precio tachado e insignia en el color de la marca.
-- **Don't** convertir el papel en tarjetas blancas de ancho completo en rejilla, ni partir la portada en dos mitades con imagen: el papel es del tamaño de una etiqueta y los productos viven en huecos dentro de un único mostrador.
-- **Don't** separar secciones con fondos de otro color; se separan con filetes de luz sobre el mismo terciopelo.
-- **Don't** usar sombras sólidas desplazadas ni resplandores de color; la profundidad es hundido o apoyado.
+- **Don't** escribir un hex de cliente en CSS o en un `<style>` en línea; la CSP lo bloquea y rompe la plantilla.
+- **Don't** marcar ofertas en rojo ni con colores fuera de la paleta.
+- **Don't** poner sombra al vinil, las calcomanías, los botones o los letreros.
+- **Don't** enmarcar en aluminio algo que no sea vidrio (texto, letreros, placas).
+- **Don't** poner bajo la cortina nada que haya que leer al llegar: la cabecera de la vitrina y el cartel van fuera de su recorrido.
+- **Don't** recortar con elipsis el botón del travesaño.
+- **Don't** convertir las piezas en tarjetas blancas ni poner una foto de portada en lugar de la fachada.
+- **Don't** depender de JS para leer precios, horario o contacto: el JS solo mejora.

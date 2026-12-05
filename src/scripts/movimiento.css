@@ -1,0 +1,4 @@
+/* El encabezado es sticky: los anclajes (Lenis y el navegador) frenan debajo de él. */
+html {
+  scroll-padding-top: var(--alto-encabezado, 4rem);
+}

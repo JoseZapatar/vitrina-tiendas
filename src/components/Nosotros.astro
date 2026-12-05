@@ -1,18 +1,21 @@
 ---
+// El letrero pintado en la pared lateral de la tienda; los destacados son letreros pequeños.
 import { Picture } from 'astro:assets';
 import Icono from './Icono.astro';
 import { config, imagenNosotros } from '../plantilla/sitio';
 const { nosotros } = config;
 ---
 
-<section class:list={['seccion', 'nosotros', { 'nosotros--sin-imagen': !imagenNosotros }]} id="nosotros" aria-labelledby="titulo-nosotros">
+<section class:list={['nosotros', { 'nosotros--sin-imagen': !imagenNosotros }]} id="nosotros" data-seccion aria-labelledby="titulo-nosotros">
   <div class="contenedor nosotros__rejilla">
-    <div class="nosotros__texto">
-      <h2 id="titulo-nosotros" class="seccion__titulo">{nosotros.titulo}</h2>
-      {nosotros.parrafos.map((p) => <p>{p}</p>)}
+    <div class="letrero">
+      <h2 id="titulo-nosotros" class="letrero__titulo">{nosotros.titulo}</h2>
+      <div class="letrero__texto">
+        {nosotros.parrafos.map((p) => <p>{p}</p>)}
+      </div>
       {
         nosotros.destacados && nosotros.destacados.length > 0 && (
-          <ul class="nosotros__destacados" role="list">
+          <ul class="letrero__chicos" role="list">
             {nosotros.destacados.map((d) => (
               <li>
                 <Icono nombre="estrella" tamano={14} />
@@ -25,7 +28,7 @@ const { nosotros } = config;
     </div>
     {
       imagenNosotros && (
-        <figure class="nosotros__imagen">
+        <figure class="nosotros__ventana">
           <Picture
             src={imagenNosotros}
             alt={nosotros.imagenAlt ?? ''}

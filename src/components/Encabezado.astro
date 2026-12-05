@@ -20,15 +20,15 @@ const mostrarNombre = !imagenLogo || !config.negocio.logoIncluyeNombre;
 <header class="encabezado">
   <div class="contenedor encabezado__fila">
     <a class:list={['marca', { 'marca--con-logo': imagenLogo }]} href="#inicio" aria-label={`${config.negocio.nombre}, ir al inicio`}>
-      {imagenLogo && <Image src={imagenLogo} alt="" height={40} class="marca__logo" loading="eager" />}
+      {imagenLogo && <Image src={imagenLogo} alt="" height={32} class="marca__logo" loading="eager" />}
       {mostrarNombre && <span class="marca__nombre">{config.negocio.nombre}</span>}
     </a>
     <nav class="navegacion" aria-label="Secciones">
-      <a href="#vitrina">Vitrina</a>
+      <a href="#escaparate">Escaparate</a>
       <a href="#nosotros">Nosotros</a>
-      <a href="#contacto">Horario y dirección</a>
+      <a href="#contacto">Contacto</a>
     </nav>
-    <a class="boton boton--claro boton--chico" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener">
+    <a class="encabezado__whatsapp" href={enlaceWhatsApp(config.whatsapp.mensajeGeneral)} target="_blank" rel="noopener" aria-label="Escribir por WhatsApp (abre WhatsApp)">
       <Icono nombre="whatsapp" tamano={18} />
       <span>WhatsApp</span>
     </a>

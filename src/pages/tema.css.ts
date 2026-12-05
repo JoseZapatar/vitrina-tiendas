@@ -23,8 +23,8 @@ ${variables}
   --fuente-texto: "${f.texto.familia}", ${f.texto.respaldo};
   --peso-titulos: ${f.titulos.peso};
   --tracking-titulos: ${f.titulos.tracking};
-  color-scheme: ${config.marca.fondo === 'oscuro' ? 'dark' : 'light'};
+  color-scheme: light;
 }
-`;
+${config.marca.fondo === 'oscuro' ? '.vidrio { color-scheme: dark; }\n' : ''}`;
   return new Response(css, { headers: { 'Content-Type': 'text/css; charset=utf-8' } });
 };

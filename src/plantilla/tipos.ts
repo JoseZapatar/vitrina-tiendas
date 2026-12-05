@@ -17,6 +17,8 @@ export interface ConfigCliente {
 
   negocio: {
     nombre: string;
+    /** Texto corto del rótulo de la fachada, p. ej. «CASA LUCERO». Opcional: por defecto, el nombre. */
+    rotulo?: string;
     /** Frase corta bajo el nombre en la portada. */
     frase: string;
     /** Dato corto bajo los botones de la portada, p. ej. «Granada, Nicaragua · Desde 2016». Opcional. */
@@ -43,7 +45,7 @@ export interface ConfigCliente {
     color: string;
     /** Segundo color (detalles y etiqueta «Nuevo»). Opcional. */
     acento?: string;
-    /** Terciopelo de la vitrina: 'oscuro' (tono profundo del color de marca) o 'claro' (gamuza clara). */
+    /** Vidrio del escaparate: 'oscuro' (ahumado, casi neutro) o 'claro' (cristal claro). La pared es siempre clara. */
     fondo: 'claro' | 'oscuro';
     /** Combinación tipográfica: 'elegante' | 'calida' | 'moderna'. */
     fuentes: IdFuentes;
@@ -103,6 +105,15 @@ export interface ConfigCliente {
     /** Enlace de Google Maps. Opcional: si falta, se busca la dirección. */
     mapa?: string;
     horario: { dias: string; horas: string }[];
+    /**
+     * Opcional: el mismo horario en forma que entiende el cartel «Abierto ahora».
+     * `dia`: 0 = domingo … 6 = sábado. `abre` y `cierra` en 'HH:MM' de 24 horas.
+     * Un día sin entrada cuenta como cerrado. Si cierra es antes que abre, cruza la medianoche.
+     * Para un horario partido (mañana y tarde) pon dos entradas con el mismo día.
+     */
+    horarioSemanal?: { dia: 0 | 1 | 2 | 3 | 4 | 5 | 6; abre: string; cierra: string }[];
+    /** Opcional: zona horaria de la tienda (nombre IANA). Por defecto 'America/Managua'. */
+    zonaHoraria?: string;
     /** Opcional: teléfono para llamar, solo dígitos con código de país. Si falta, se usa el de WhatsApp. */
     telefono?: string;
     /** Solo las redes que existan. Pega el enlace completo. */
