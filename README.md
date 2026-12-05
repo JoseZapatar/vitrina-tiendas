@@ -108,10 +108,12 @@ Cambia cada valor. Los más importantes:
 
 ```
 ◆ Vitrina — Casa Lucero (EJEMPLO)
-  Color de marca #6E2C3A → botón #6e2c3a, títulos #6e2c3a
+  Color de marca #6E2C3A → cortina #6e2c3a, botón #6e2c3a, vidrio #201819, vinil #f9f4f4
   Contraste (WCAG AA):
-  ✓ Texto / pared                        13.33:1  (mín. 4.5)
+  ✓ Texto / pared                        14.10:1  (mín. 4.5)
   ✓ Texto del botón / botón              10.07:1  (mín. 4.5)
+  ✓ Vinil / vidrio                       15.98:1  (mín. 4.5)
+  ✓ Texto del cartel / cartel             4.63:1  (mín. 4.5)
   …
 ```
 
@@ -211,7 +213,7 @@ netlify deploy --dir=dist --prod    # publicación final
 | `node --test pruebas/cartel.test.mjs` | Prueba el cálculo del cartel «Abierto ahora» / «Cerrado». |
 | `npm run probar-csp` | Sirve `dist/` con las mismas cabeceras de `netlify.toml` (<http://localhost:4322>). |
 | `npm run check` | Revisión de tipos (detecta errores en `config.ts` y `productos.ts`). |
-| `npm run capturas` | Toma capturas en celular y escritorio en `docs/capturas/` y revisa la consola en busca de errores de CSP. Requiere Playwright: `npm i -D playwright && npx playwright install chromium`. |
+| `npm run capturas` | Toma capturas en celular y escritorio en `docs/capturas/` y revisa la consola en busca de errores de CSP. Instala el navegador una sola vez con `npx playwright install chromium`. |
 | `npm run fotos-ejemplo` | Vuelve a generar las imágenes del cliente de ejemplo. No se usa con clientes reales. |
 
 > **Windows (PowerShell):** `dev:extremo` y `dev:uno` usan la sintaxis `VAR=valor comando`, que PowerShell no entiende. Ahí corre el equivalente a mano:
@@ -222,7 +224,7 @@ netlify deploy --dir=dist --prod    # publicación final
 > Remove-Item Env:VITRINA_DATOS                   # para volver a los datos normales
 > ```
 
-> **Capturas:** `npm run capturas` necesita Playwright, que no viene instalado. Instálalo una vez con `npm i -D playwright` y `npx playwright install chromium`.
+> **Capturas:** `npm run capturas` usa Playwright, que ya viene con `npm install`. Solo corre una vez `npx playwright install chromium` para bajar el navegador.
 
 ## Estructura del proyecto
 
