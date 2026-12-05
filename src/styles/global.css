@@ -1469,8 +1469,11 @@ a {
   @supports (animation-timeline: view()) {
     /* La cortina sube con el scroll: de 45 % subida a subida del todo en 28 svh de recorrido, antes de que su
        borde llegue al encabezado. */
+    /* Solo propiedades sueltas: con el atajo `animation:` el minificador mete el timeline dentro y Chrome lo descarta. */
     .cortina {
-      animation: subir-cortina linear both;
+      animation-name: subir-cortina;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
       animation-range: 0 28svh;
       will-change: transform;
@@ -1478,14 +1481,18 @@ a {
 
     /* El reflejo del vidrio se desliza apenas mientras el escaparate cruza la pantalla. */
     .vidrio::before {
-      animation: barrer-reflejo linear both;
+      animation-name: barrer-reflejo;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view(block);
       animation-range: cover;
     }
 
     /* El riel de la cortina crece por el borde mientras bajas por la página. */
     .riel__avance {
-      animation: avanzar-riel linear both;
+      animation-name: avanzar-riel;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: scroll(root block);
     }
   }
